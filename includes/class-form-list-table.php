@@ -97,7 +97,18 @@ class FPLANT_Form_List_Table extends WP_List_Table {
 
 		$columns['date'] = __( 'Date', 'form-plant' );
 
-		return $columns;
+		/**
+		 * Filters the columns of the form list.
+		 *
+		 * Add a column here and output its cells with the
+		 * fplant_form_list_column_content filter.
+		 *
+		 * @since 1.5.3
+		 * @param array $columns Column key => label ('cb' and 'title' first, 'date' last).
+		 */
+		$columns = apply_filters( 'fplant_form_list_columns', $columns );
+
+		return is_array( $columns ) ? $columns : array();
 	}
 
 	/**
@@ -762,7 +773,22 @@ class FPLANT_Form_List_Table extends WP_List_Table {
 	 * @return string
 	 */
 	public function column_default( $item, $column_name ) {
-		return isset( $item[ $column_name ] ) ? esc_html( $item[ $column_name ] ) : '';
+		$content = isset( $item[ $column_name ] ) && is_scalar( $item[ $column_name ] ) ? esc_html( (string) $item[ $column_name ] ) : '';
+
+		/**
+		 * Filters the cell content of a form list column without a renderer of
+		 * its own — in practice a column added through fplant_form_list_columns.
+		 *
+		 * The returned HTML is passed through wp_kses_post().
+		 *
+		 * @since 1.5.3
+		 * @param string $content     Cell HTML.
+		 * @param string $column_name Column key.
+		 * @param array  $item        Row data: 'id' (form ID), 'title', 'status', 'author', 'date'.
+		 */
+		$content = apply_filters( 'fplant_form_list_column_content', $content, $column_name, $item );
+
+		return is_scalar( $content ) ? wp_kses_post( (string) $content ) : '';
 	}
 
 	/**

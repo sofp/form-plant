@@ -176,14 +176,7 @@ class FPLANT_Submission_Manager {
 			$save_data = apply_filters( 'fplant_before_save_submission_data', $sanitized_data, $form_id );
 
 			// Mask password fields for database save
-			foreach ( $form['fields'] as $pw_field ) {
-				if ( 'password' === $pw_field['type'] && ! empty( $pw_field['password_mask_save'] ) ) {
-					$pw_name = $pw_field['name'];
-					if ( isset( $save_data[ $pw_name ] ) && is_string( $save_data[ $pw_name ] ) && '' !== $save_data[ $pw_name ] ) {
-						$save_data[ $pw_name ] = str_repeat( '*', max( mb_strlen( $save_data[ $pw_name ] ), 8 ) );
-					}
-				}
-			}
+			$save_data = self::mask_saved_passwords( $save_data, $form['fields'] );
 
 			// Clear input data for 'metadata_only'
 			if ( 'metadata_only' === $save_submission ) {
@@ -742,7 +735,7 @@ class FPLANT_Submission_Manager {
 				foreach ( $addr_subs as $sub_key ) {
 					$expanded_key = $field_name . '_' . $sub_key;
 					if ( isset( $data[ $expanded_key ] ) ) {
-						$sanitized[ $expanded_key ] = sanitize_text_field( $data[ $expanded_key ] );
+						$sanitized[ $expanded_key ] = FPLANT_Form_Manager::sanitize_text( $data[ $expanded_key ] );
 					}
 				}
 				continue;
@@ -769,13 +762,13 @@ class FPLANT_Submission_Manager {
 					break;
 
 				case 'textarea':
-					$sanitized[ $field_name ] = sanitize_textarea_field( $value );
+					$sanitized[ $field_name ] = FPLANT_Form_Manager::sanitize_text( $value, true );
 					break;
 
 				case 'checkbox':
 					$sanitized[ $field_name ] = is_array( $value )
-						? array_map( 'sanitize_text_field', $value )
-						: sanitize_text_field( $value );
+						? array_map( array( 'FPLANT_Form_Manager', 'sanitize_text' ), $value )
+						: FPLANT_Form_Manager::sanitize_text( $value );
 					break;
 
 				case 'file':
@@ -791,7 +784,8 @@ class FPLANT_Submission_Manager {
 					break;
 
 				case 'password':
-					$sanitized[ $field_name ] = sanitize_text_field( $value );
+					// sanitize_text() keeps "%xx" sequences, so the password is not altered.
+					$sanitized[ $field_name ] = FPLANT_Form_Manager::sanitize_text( $value );
 					break;
 
 				case 'acceptance':
@@ -808,8 +802,9 @@ class FPLANT_Submission_Manager {
 					 * The default sanitizes recursively (map_deep), so array
 					 * values from extension field types survive submission
 					 * instead of being flattened to '' by sanitize_text_field.
-					 * Scalar values keep the previous sanitize_text_field
-					 * behavior. Return a replacement to apply type-appropriate
+					 * Scalar values are text-sanitized the same way (since 1.5.3
+					 * percent-encoded octets such as "%e3%81%82" are kept, see
+					 * FPLANT_Form_Manager::sanitize_text()). Return a replacement to apply type-appropriate
 					 * sanitization to the raw value.
 					 *
 					 * @since 1.4.0
@@ -820,7 +815,7 @@ class FPLANT_Submission_Manager {
 					 */
 					$sanitized[ $field_name ] = apply_filters(
 						'fplant_sanitize_field_value',
-						map_deep( $value, 'sanitize_text_field' ),
+						map_deep( $value, array( 'FPLANT_Form_Manager', 'sanitize_text' ) ),
 						$value,
 						$field,
 						$form_id
@@ -1563,6 +1558,156 @@ class FPLANT_Submission_Manager {
 	}
 
 	/**
+	 * Length of the random token in a form's upload directory name.
+	 *
+	 * @since 1.5.3
+	 * @var int
+	 */
+	const UPLOAD_DIR_TOKEN_LENGTH = 32;
+
+	/**
+	 * Whether an upload directory name ("fplant_{form_id}_{token}_uploads")
+	 * carries a full-length random token.
+	 *
+	 * @since 1.5.3
+	 * @param string $dir_name Directory base name.
+	 * @param int    $form_id  Form ID.
+	 * @return bool
+	 */
+	public static function has_strong_upload_dir_token( $dir_name, $form_id ) {
+		$prefix = 'fplant_' . $form_id . '_';
+		$suffix = '_uploads';
+
+		if ( 0 !== strpos( $dir_name, $prefix ) || substr( $dir_name, -strlen( $suffix ) ) !== $suffix ) {
+			return false;
+		}
+
+		$token = substr( $dir_name, strlen( $prefix ), -strlen( $suffix ) );
+
+		return strlen( $token ) >= self::UPLOAD_DIR_TOKEN_LENGTH && 1 === preg_match( '/^[A-Za-z0-9]+$/', $token );
+	}
+
+	/**
+	 * .htaccess content that blocks every request to an upload directory.
+	 *
+	 * Covers Apache 2.4 (mod_authz_core) and 2.2. Servers that do not read
+	 * .htaccess (nginx) need their own rule; the Site Health test reports it.
+	 *
+	 * @since 1.5.3
+	 * @return string
+	 */
+	public static function get_upload_protection_htaccess() {
+		return "Options -Indexes\n"
+			. "<IfModule mod_authz_core.c>\n  Require all denied\n</IfModule>\n"
+			. "<IfModule !mod_authz_core.c>\n  Order Allow,Deny\n  Deny from all\n</IfModule>\n";
+	}
+
+	/**
+	 * Write the files that keep an upload directory private.
+	 *
+	 * @since 1.5.3
+	 * @param string $dir_path Absolute directory path (must exist).
+	 */
+	public static function write_upload_protection_files( $dir_path ) {
+		// phpcs:disable WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- Small static files next to the uploads.
+		file_put_contents( $dir_path . '/.htaccess', self::get_upload_protection_htaccess() );
+		file_put_contents( $dir_path . '/index.php', '<?php // Silence is golden' );
+		// phpcs:enable
+	}
+
+	/**
+	 * Whether a path is a file stored by a submission: an existing file inside
+	 * uploads/fplant_uploads/, outside the public assets directory.
+	 *
+	 * Compares resolved paths including the directory separator, so a sibling
+	 * such as "fplant_uploads_x/" or a "../" detour does not pass.
+	 *
+	 * @since 1.5.3
+	 * @param mixed $path Absolute file path.
+	 * @return bool
+	 */
+	public static function is_stored_upload_path( $path ) {
+		if ( ! is_string( $path ) || '' === $path ) {
+			return false;
+		}
+
+		$upload_dir = wp_upload_dir();
+		$base_real  = realpath( $upload_dir['basedir'] . '/fplant_uploads' );
+		$file_real  = realpath( $path );
+
+		if ( false === $base_real || false === $file_real || ! is_file( $file_real ) ) {
+			return false;
+		}
+
+		$base_real = trailingslashit( wp_normalize_path( $base_real ) );
+		$file_real = wp_normalize_path( $file_real );
+
+		if ( 0 !== strpos( $file_real, $base_real ) ) {
+			return false;
+		}
+
+		// Custom CSS lives here and is public; it is never submission storage.
+		return 0 !== strpos( $file_real, $base_real . 'assets/' );
+	}
+
+	/**
+	 * Collect the stored file paths in submission data.
+	 *
+	 * A stored file is an array with 'url', 'file', 'type' and 'filename'
+	 * (see handle_file_upload()). Values are walked recursively, so files kept
+	 * inside structured values (group / repeater rows of extensions) are found
+	 * without knowing the form definition — which may be gone by now.
+	 *
+	 * @since 1.5.3
+	 * @param mixed $data Submission data (or a part of it).
+	 * @return string[] File paths as stored (not validated).
+	 */
+	public static function collect_file_paths( $data ) {
+		if ( ! is_array( $data ) ) {
+			return array();
+		}
+
+		if ( isset( $data['url'], $data['file'], $data['type'], $data['filename'] ) ) {
+			return is_string( $data['file'] ) && '' !== $data['file'] ? array( $data['file'] ) : array();
+		}
+
+		$paths = array();
+		foreach ( $data as $value ) {
+			if ( is_array( $value ) ) {
+				$paths = array_merge( $paths, self::collect_file_paths( $value ) );
+			}
+		}
+
+		return $paths;
+	}
+
+	/**
+	 * Delete the files a submission stored.
+	 *
+	 * Only files that pass is_stored_upload_path() are removed, so a tampered
+	 * path in the stored data cannot reach anything else.
+	 *
+	 * @since 1.5.3
+	 * @param mixed $data Submission data.
+	 * @return int Number of files removed.
+	 */
+	public static function delete_submission_files( $data ) {
+		$deleted = 0;
+
+		foreach ( array_unique( self::collect_file_paths( $data ) ) as $path ) {
+			if ( ! self::is_stored_upload_path( $path ) ) {
+				continue;
+			}
+			wp_delete_file( $path );
+			if ( ! file_exists( $path ) ) {
+				++$deleted;
+			}
+		}
+
+		return $deleted;
+	}
+
+	/**
 	 * Create custom upload directory
 	 *
 	 * @param int $form_id Form ID.
@@ -1572,21 +1717,27 @@ class FPLANT_Submission_Manager {
 		$upload_dir = wp_upload_dir();
 		$base_dir   = $upload_dir['basedir'] . '/fplant_uploads';
 
-		// Reuse existing directory for the same form ID
+		// Reuse the form's directory, but only one whose random token has the
+		// full length. Directories made before 1.5.3 carry a 6-character token:
+		// their files stay where they are (the stored paths keep working) and
+		// new uploads go to a new directory. On servers that ignore .htaccess
+		// (nginx) the unguessable name is the only thing that keeps the files
+		// private, so it has to be long.
 		$existing_dirs = glob( $base_dir . '/fplant_' . $form_id . '_*_uploads', GLOB_ONLYDIR );
-		if ( ! empty( $existing_dirs ) ) {
-			$custom_dir_path = $existing_dirs[0];
-			$custom_dir_name = basename( $custom_dir_path );
-			$custom_dir_url  = $upload_dir['baseurl'] . '/fplant_uploads/' . $custom_dir_name;
+		foreach ( (array) $existing_dirs as $fplant_existing_dir ) {
+			if ( ! self::has_strong_upload_dir_token( basename( $fplant_existing_dir ), $form_id ) ) {
+				continue;
+			}
+			$custom_dir_name = basename( $fplant_existing_dir );
 
 			return array(
-				'path' => $custom_dir_path,
-				'url'  => $custom_dir_url,
+				'path' => $fplant_existing_dir,
+				'url'  => $upload_dir['baseurl'] . '/fplant_uploads/' . $custom_dir_name,
 			);
 		}
 
 		// Create new directory with random string for security
-		$random_string   = wp_generate_password( 6, false, false );
+		$random_string   = wp_generate_password( self::UPLOAD_DIR_TOKEN_LENGTH, false, false );
 		$custom_dir_name = 'fplant_' . $form_id . '_' . $random_string . '_uploads';
 		$custom_dir_path = $base_dir . '/' . $custom_dir_name;
 		$custom_dir_url  = $upload_dir['baseurl'] . '/fplant_uploads/' . $custom_dir_name;
@@ -1600,14 +1751,8 @@ class FPLANT_Submission_Manager {
 				);
 			}
 
-			// Create .htaccess to prevent directory listing
-			$htaccess_file    = $custom_dir_path . '/.htaccess';
-			$htaccess_content = "Options -Indexes\n<Files *>\n  Order Allow,Deny\n  Deny from all\n</Files>\n";
-			file_put_contents( $htaccess_file, $htaccess_content );
-
-			// Create index.php
-			$index_file = $custom_dir_path . '/index.php';
-			file_put_contents( $index_file, '<?php // Silence is golden' );
+			// Block direct access and directory listing.
+			self::write_upload_protection_files( $custom_dir_path );
 		}
 
 		return array(
@@ -1657,9 +1802,7 @@ class FPLANT_Submission_Manager {
 			}
 
 			// Prevent directory listing and direct access (same protection as the default directory).
-			$htaccess_content = "Options -Indexes\n<Files *>\n  Order Allow,Deny\n  Deny from all\n</Files>\n";
-			file_put_contents( $custom_dir['path'] . '/.htaccess', $htaccess_content );
-			file_put_contents( $custom_dir['path'] . '/index.php', '<?php // Silence is golden' );
+			self::write_upload_protection_files( $custom_dir['path'] );
 		}
 
 		return $custom_dir;
@@ -2190,6 +2333,36 @@ class FPLANT_Submission_Manager {
 	 */
 	private static function is_valid_complete_token_format( $token ) {
 		return is_string( $token ) && 1 === preg_match( '/^[A-Za-z0-9]{' . self::COMPLETE_TOKEN_LENGTH . '}$/', $token );
+	}
+
+	/**
+	 * Mask the password fields that are set to "mask on save".
+	 *
+	 * Used for the database record and for webhook payloads, so a retry (which
+	 * is rebuilt from the saved record) sends the same value as the first
+	 * delivery.
+	 *
+	 * @since 1.5.3
+	 * @param mixed $data   Submitted data.
+	 * @param mixed $fields Field definitions.
+	 * @return mixed Data with the configured password values replaced by asterisks.
+	 */
+	public static function mask_saved_passwords( $data, $fields ) {
+		if ( ! is_array( $data ) ) {
+			return $data;
+		}
+
+		foreach ( (array) $fields as $field ) {
+			if ( ! is_array( $field ) || 'password' !== ( $field['type'] ?? '' ) || empty( $field['password_mask_save'] ) || empty( $field['name'] ) ) {
+				continue;
+			}
+			$name = $field['name'];
+			if ( isset( $data[ $name ] ) && is_string( $data[ $name ] ) && '' !== $data[ $name ] ) {
+				$data[ $name ] = str_repeat( '*', max( mb_strlen( $data[ $name ] ), 8 ) );
+			}
+		}
+
+		return $data;
 	}
 
 	/**

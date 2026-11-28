@@ -154,7 +154,12 @@ class FPLANT_Webhook {
 			return;
 		}
 
-		$payload = self::build_payload( $form, $form_id, $sanitized_data, $submission_id );
+		// Password fields set to "mask on save" leave masked, like the stored
+		// record. The retry is rebuilt from that record, so without this the
+		// first delivery carried the typed password and the retry asterisks.
+		$payload_data = FPLANT_Submission_Manager::mask_saved_passwords( $sanitized_data, isset( $form['fields'] ) ? $form['fields'] : array() );
+
+		$payload = self::build_payload( $form, $form_id, $payload_data, $submission_id );
 		$results = array();
 
 		foreach ( $webhooks as $webhook ) {

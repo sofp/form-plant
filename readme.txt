@@ -3,7 +3,7 @@ Contributors: reiji-sato
 Tags: contact form, confirmation, mw wp form, csv export, recaptcha
 Requires at least: 6.0
 Tested up to: 7.1
-Stable tag: 1.5.2
+Stable tag: 1.5.3
 Requires PHP: 8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -162,6 +162,9 @@ Yes, the File Upload field type allows users to upload files with configurable s
 
 == Upgrade Notice ==
 
+= 1.5.3 =
+Fixes percent-encoded characters (e.g. a URL with Japanese text) being removed on save, clicks lost while a validation message appears, and uploaded files left behind after a submission is deleted. Re-enter any redirect URL that lost part of its address.
+
 = 1.5.2 =
 Fixes HTML fields not rendering in iframe / JavaScript embeds and hidden fields not being output with the default layout. Also adds extension APIs for add-ons. No settings change is needed.
 
@@ -169,6 +172,19 @@ Fixes HTML fields not rendering in iframe / JavaScript embeds and hidden fields 
 Security fix for forms with a file upload field: a crafted submission could attach an arbitrary server-side file to the admin notification email. Also restores date (dropdown) fields, which lost their value, and the per-field file size limit. Updating is recommended.
 
 == Changelog ==
+
+= 1.5.3 =
+* Fixed: Percent-encoded characters were removed when a form or a submission was saved. A redirect URL such as `https://example.com/%e3%83%96%e3%83%ad%e3%82%b0/` (a page with a non-ASCII name) was stored as `https://example.com//`, and a URL pasted into a text or textarea field lost the same part. Password fields were affected too: a password containing `%` followed by two hexadecimal characters was stored and sent altered. Values that were already saved without those characters cannot be restored — please re-enter the redirect URL, the `[fplant_complete]` fallback URL and webhook URLs that contain such characters.
+* Fixed: A click could be lost when a validation message appeared or disappeared at that moment — for example pressing the submit button while a required field above it was still empty, or right after correcting a field that showed an error. The message is now updated after the click has been delivered.
+* Fixed: Deleting a submission left its uploaded files on the server. They are now deleted together with the submission. Use the `fplant_delete_submission_files` filter to keep them.
+* Fixed: With "Mask value when saving data" enabled on a password field, the first webhook delivery still carried the password as typed, while the automatic retry sent the masked value. Both now send the masked value.
+* Fixed: A form using an HTML template could not be saved when the tag of a required field carried another attribute, such as `[fplant_field name="email" class="my-input"]` — the editor recognized only the bare `[fplant_field name="email"]` and reported the field as missing. Attributes in any order, single quotes and unquoted values are now recognized.
+* Fixed: When a postal code field filled a prefecture shown as radio buttons, no option was selected and the value of the first option was overwritten with the looked-up prefecture, so choosing that option afterwards submitted the wrong prefecture.
+* Security: The folder that stores uploaded files now gets a 32-character random name (previously 6). Existing folders and files stay where they are; new uploads go to a new folder. On servers that do not read `.htaccess` (nginx), this name is what keeps the files private.
+* Security: New Site Health test "Form Plant upload protection". It requests a test file and reports when uploaded files can be opened directly by URL, with the nginx rule that blocks it.
+* Security: The `.htaccess` file protecting upload folders now uses both the Apache 2.4 and 2.2 syntax, and the download link in the submission screen checks the stored file path more strictly.
+* Developer: New `fplant_submission_deleted` action (after a submission and its files are deleted) and `fplant_delete_submission_files` filter. New `fplant_form_list_columns` and `fplant_form_list_column_content` filters add a column to the form list.
+* Developer: New front-end helpers `window.fplant.afterPress( callback )` — runs the callback right after the click in progress, for validation that changes the layout on blur — and `window.fplant.lookupAddress( postalCode )`, the address lookup the postal code field uses, returning a Promise.
 
 = 1.5.2 =
 * Fixed: HTML fields were not rendered in iframe and JavaScript embeds. With the default layout they appeared only when the form was placed with the shortcode or the block.

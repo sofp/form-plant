@@ -908,7 +908,9 @@ class FPLANT_Admin {
 		}
 
 		$form_id = isset( $_POST['form_id'] ) ? absint( wp_unslash( $_POST['form_id'] ) ) : 0;
-		$url     = isset( $_POST['url'] ) ? esc_url_raw( trim( (string) sanitize_text_field( wp_unslash( $_POST['url'] ) ) ) ) : '';
+		// esc_url_raw() is the sanitizer here: sanitize_text_field() would strip percent-encoded octets from the URL.
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized by esc_url_raw(); trim() only drops surrounding whitespace first.
+		$url     = isset( $_POST['url'] ) && is_string( $_POST['url'] ) ? esc_url_raw( trim( wp_unslash( $_POST['url'] ) ) ) : '';
 		$secret  = isset( $_POST['secret'] ) ? preg_replace( '/[^A-Za-z0-9]/', '', sanitize_text_field( wp_unslash( $_POST['secret'] ) ) ) : '';
 
 		if ( '' === $url || '' === $secret ) {
@@ -1283,13 +1285,9 @@ class FPLANT_Admin {
 		$filename  = $file_data['filename'];
 		$mime_type = isset( $file_data['type'] ) ? $file_data['type'] : 'application/octet-stream';
 
-		// Security check: verify file path is within fplant_uploads
-		$upload_dir    = wp_upload_dir();
-		$allowed_path  = $upload_dir['basedir'] . '/fplant_uploads/';
-		$real_path     = realpath( $file_path );
-		$real_allowed  = realpath( $allowed_path );
-
-		if ( false === $real_path || false === $real_allowed || strpos( $real_path, $real_allowed ) !== 0 ) {
+		// Security check: the file must be one a submission stored (inside
+		// uploads/fplant_uploads/, resolved path compared with the separator).
+		if ( ! FPLANT_Submission_Manager::is_stored_upload_path( $file_path ) ) {
 			wp_die( esc_html__( 'Access denied', 'form-plant' ), 403 );
 		}
 

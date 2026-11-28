@@ -120,6 +120,7 @@ class FPLANT_Form_Plant {
 		require_once FPLANT_PLUGIN_DIR . 'includes/class-shortcode.php';
 		require_once FPLANT_PLUGIN_DIR . 'includes/class-database.php';
 		require_once FPLANT_PLUGIN_DIR . 'includes/class-design-options.php';
+		require_once FPLANT_PLUGIN_DIR . 'includes/class-site-health.php';
 
 		// Admin
 		if ( is_admin() ) {
@@ -156,6 +157,9 @@ class FPLANT_Form_Plant {
 
 		// Webhook retry cron callback (must be registered on every load)
 		FPLANT_Webhook::init();
+
+		// Site Health test for the upload directories (also runs in the weekly cron check).
+		FPLANT_Site_Health::init();
 
 		// Register custom post types
 		add_action( 'init', array( $this, 'register_post_types' ) );
@@ -971,10 +975,11 @@ class FPLANT_Form_Plant {
 				return false;
 			}
 
-			// Disable PHP execution via .htaccess
-			$htaccess_content = "# Form Plant - Disable PHP execution\n";
+			// Disable PHP execution via .htaccess (Apache 2.4 and 2.2 syntax).
+			$htaccess_content  = "# Form Plant - Disable PHP execution\n";
 			$htaccess_content .= "<Files *.php>\n";
-			$htaccess_content .= "deny from all\n";
+			$htaccess_content .= "<IfModule mod_authz_core.c>\n  Require all denied\n</IfModule>\n";
+			$htaccess_content .= "<IfModule !mod_authz_core.c>\n  Order Allow,Deny\n  Deny from all\n</IfModule>\n";
 			$htaccess_content .= "</Files>\n";
 			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
 			file_put_contents( $dir_path . '/.htaccess', $htaccess_content );

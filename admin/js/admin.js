@@ -3166,6 +3166,28 @@
 	}
 
 	/**
+	 * Whether an HTML template contains the [fplant_field] tag of a field.
+	 *
+	 * Accepts every form the shortcode parser accepts, not only the bare
+	 * [fplant_field name="x"]: other attributes before or after the name
+	 * (class, placeholder), single quotes, no quotes, spaces around "=" and
+	 * line breaks inside the tag. [fplant_field_error name="x"] and attributes
+	 * that merely end in "name" (data-name) do not count.
+	 *
+	 * @param {string} template  HTML template.
+	 * @param {string} fieldName Field name.
+	 * @returns {boolean}
+	 */
+	function templateHasFieldTag(template, fieldName) {
+		var escaped = String(fieldName).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+		var pattern = new RegExp(
+			'\\[fplant_field(?=\\s)[^\\]]*?\\s[Nn][Aa][Mm][Ee]\\s*=\\s*' +
+			'(?:"' + escaped + '"|\'' + escaped + '\'|' + escaped + '(?=[\\s\\]/]))'
+		);
+		return pattern.test(String(template));
+	}
+
+	/**
 	 * Validate HTML template for required fields
 	 * @returns {Object} Validation result with success flag and error message
 	 */
@@ -3198,8 +3220,7 @@
 		for (var i = 0; i < formFields.length; i++) {
 			var field = formFields[i];
 			if (field.required) {
-				var tagPattern = '[fplant_field name="' + field.name + '"]';
-				if (template.indexOf(tagPattern) === -1) {
+				if (!templateHasFieldTag(template, field.name)) {
 					missingItems.push(field.label || field.name);
 				}
 			}

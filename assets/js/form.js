@@ -65,6 +65,87 @@
 		return handler ? handler.validateField(String(fieldName)) : null;
 	};
 
+	// Look up a Japanese address by postal code — the lookup the built-in postal
+	// code / address fields use, for extensions that fill fields of their own.
+	// Resolves with { postalCode, prefecture, city, town } (town may be ''), or
+	// null when the code is not 7 digits or matches nothing. Rejects when the
+	// request fails. (Since 1.5.3)
+	window.fplant.lookupAddress = function(postalCode) {
+		const zipcode = String(postalCode === null || postalCode === undefined ? '' : postalCode).replace(/[^0-9]/g, '');
+		if (zipcode.length !== 7) {
+			return Promise.resolve(null);
+		}
+		return fetch('https://zipcloud.ibsnet.co.jp/api/search?zipcode=' + zipcode)
+			.then(function(res) {
+				return res.json();
+			})
+			.then(function(data) {
+				if (!data || !data.results || !data.results.length) {
+					return null;
+				}
+				const first = data.results[0];
+				return {
+					postalCode: zipcode,
+					prefecture: first.address1 || '',
+					city: first.address2 || '',
+					town: first.address3 || ''
+				};
+			});
+	};
+
+	// Press tracking. A click is "press, then release on the same element". When
+	// the press moves focus out of a field, validating it right away shows or
+	// clears an error message, the layout shifts under the pointer, and the
+	// release lands somewhere else: the click is lost (a submit button that
+	// seems to need two clicks). So work triggered by a blur during a press is
+	// held back until the click has been delivered.
+	const press = window.fplant._press = window.fplant._press || { down: false, queue: [], bound: false };
+	function flushPress() {
+		press.down = false;
+		if (!press.queue.length) {
+			return;
+		}
+		const queued = press.queue.splice(0);
+		// pointerup comes before click; a timer runs after both.
+		setTimeout(function() {
+			queued.forEach(function(callback) {
+				try {
+					callback();
+				} catch (err) {
+					if (window.console && console.error) {
+						console.error(err);
+					}
+				}
+			});
+		}, 0);
+	}
+	if (!press.bound) {
+		press.bound = true;
+		const downEvent = window.PointerEvent ? 'pointerdown' : 'mousedown';
+		const upEvents = window.PointerEvent ? ['pointerup', 'pointercancel'] : ['mouseup'];
+		document.addEventListener(downEvent, function() {
+			press.down = true;
+		}, true);
+		upEvents.forEach(function(type) {
+			document.addEventListener(type, flushPress, true);
+		});
+		// The release can happen outside the window (no pointerup then).
+		window.addEventListener('blur', flushPress);
+	}
+	// Run a callback now, or — while a mouse / touch press is in progress —
+	// right after the click it belongs to. For validation that changes the
+	// layout in response to blur / change. (Since 1.5.3)
+	window.fplant.afterPress = function(callback) {
+		if (typeof callback !== 'function') {
+			return;
+		}
+		if (press.down) {
+			press.queue.push(callback);
+		} else {
+			callback();
+		}
+	};
+
 	/**
 	 * Form handler
 	 */
@@ -213,7 +294,12 @@
 			const fieldName = this.getFieldName(field);
 
 			if (fieldName) {
-				this.validateField(fieldName);
+				// Deferred while a press is in progress, so the error message
+				// appearing or disappearing does not move the element being
+				// clicked (see window.fplant.afterPress).
+				window.fplant.afterPress(() => {
+					this.validateField(fieldName);
+				});
 			}
 		}
 
@@ -456,14 +542,16 @@
 				msgEl.className = 'fplant-postal-code-message';
 			}
 
-			fetch('https://zipcloud.ibsnet.co.jp/api/search?zipcode=' + zipcode)
-				.then(res => res.json())
-				.then(data => {
+			window.fplant.lookupAddress(zipcode)
+				.then(found => {
 					if (searchBtn) searchBtn.disabled = false;
 
-					if (data.results && data.results.length > 0) {
-						const result = data.results[0];
-						this.fillAddressFromPostalCode(wrapper, result);
+					if (found) {
+						this.fillAddressFromPostalCode(wrapper, {
+							address1: found.prefecture,
+							address2: found.city,
+							address3: found.town
+						});
 						if (msgEl) msgEl.style.display = 'none';
 					} else {
 						if (msgEl) {
@@ -525,14 +613,10 @@
 				if (hasPref && !hasAddr1 && !hasAddr2) {
 					// Field 1 only
 					const prefField = formEl.querySelector('[name="' + targets.pref + '"]');
-					if (!prefField) {
-						// Try radio buttons — select type, prefecture only
-						const prefRadio = formEl.querySelector('[name="' + targets.pref + '"][value="' + result.address1 + '"]');
-						if (prefRadio) prefRadio.checked = true;
-					} else if (prefField.tagName === 'SELECT') {
-						// Select type — prefecture only
-						prefField.value = result.address1;
-					} else if (prefField.tagName === 'INPUT' && (prefField.type === 'text' || prefField.type === 'search' || !prefField.type)) {
+					if (prefField && (prefField.tagName === 'SELECT' || (prefField.tagName === 'INPUT' && prefField.type === 'radio'))) {
+						// Select or radio buttons — prefecture only
+						this.fillTargetField(formEl, targets.pref, result.address1);
+					} else if (prefField && prefField.tagName === 'INPUT' && (prefField.type === 'text' || prefField.type === 'search' || !prefField.type)) {
 						// Text input — all address info combined
 						const parts = [result.address1, result.address2, result.address3].filter(Boolean);
 						prefField.value = parts.join('');
@@ -560,18 +644,25 @@
 		 * Fill a target field by name — handles select, radio, and text inputs
 		 */
 		fillTargetField(formEl, fieldName, value) {
-			const field = formEl.querySelector('[name="' + fieldName + '"]');
-			if (field) {
-				if (field.tagName === 'SELECT') {
-					field.value = value;
-				} else {
-					field.value = value;
-				}
-			} else {
-				// Try radio buttons
-				const radio = formEl.querySelector('[name="' + fieldName + '"][value="' + value + '"]');
-				if (radio) radio.checked = true;
+			const fields = formEl.querySelectorAll('[name="' + fieldName + '"]');
+			if (!fields.length) {
+				return;
 			}
+
+			const first = fields[0];
+			if (first.tagName === 'INPUT' && first.type === 'radio') {
+				// Radio buttons share one name: select the option carrying the
+				// value. Writing to .value (as for a text input) would overwrite
+				// the first option's own value and select nothing.
+				fields.forEach(function(option) {
+					if (option.value === value) {
+						option.checked = true;
+					}
+				});
+				return;
+			}
+
+			first.value = value;
 		}
 
 		handleSubmit(e) {

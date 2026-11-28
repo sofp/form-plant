@@ -601,6 +601,9 @@ class FPLANT_Database {
 	/**
 	 * Delete submission data
 	 *
+	 * Since 1.5.3 the files the submission stored (file fields, including the
+	 * ones inside structured values) are deleted with it.
+	 *
 	 * @param int $submission_id Submission ID
 	 * @return bool
 	 */
@@ -609,12 +612,39 @@ class FPLANT_Database {
 
 		$table_name = self::get_table_name();
 
+		// Read it first: the stored file paths are gone once the row is deleted.
+		$submission = self::get_submission( $submission_id );
+
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		$result = $wpdb->delete(
 			$table_name,
 			array( 'id' => $submission_id ),
 			array( '%d' )
 		);
+
+		if ( $result && $submission ) {
+			/**
+			 * Filters whether the files stored by a submission are deleted
+			 * together with it.
+			 *
+			 * @since 1.5.3
+			 * @param bool  $delete_files  Whether to delete the files. Default true.
+			 * @param int   $submission_id Submission ID.
+			 * @param array $submission    The deleted submission (see FPLANT_Database::get_submission()).
+			 */
+			if ( apply_filters( 'fplant_delete_submission_files', true, (int) $submission_id, $submission ) ) {
+				FPLANT_Submission_Manager::delete_submission_files( isset( $submission['data'] ) ? $submission['data'] : array() );
+			}
+
+			/**
+			 * Fires after a submission has been deleted.
+			 *
+			 * @since 1.5.3
+			 * @param int   $submission_id Submission ID.
+			 * @param array $submission    The deleted submission (see FPLANT_Database::get_submission()).
+			 */
+			do_action( 'fplant_submission_deleted', (int) $submission_id, $submission );
+		}
 
 		return false !== $result;
 	}

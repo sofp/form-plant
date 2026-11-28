@@ -200,11 +200,65 @@ class FPLANT_Form_Manager {
 			}
 			return $sanitized;
 		} elseif ( is_string( $data ) ) {
-			return sanitize_textarea_field( $data );
+			return self::sanitize_text( $data, true );
 		} elseif ( is_bool( $data ) || is_int( $data ) || is_float( $data ) ) {
 			return $data;
 		}
 		return '';
+	}
+
+	/**
+	 * Placeholder that stands in for the "%" of a percent-encoded octet while a
+	 * value passes through the WordPress text sanitizers.
+	 *
+	 * @var string
+	 */
+	private static $percent_shield = '';
+
+	/**
+	 * sanitize_text_field() / sanitize_textarea_field() that keep percent-encoded
+	 * octets.
+	 *
+	 * The WordPress functions remove every "%" followed by two hex digits. That
+	 * silently breaks URLs with non-ASCII paths ("/%e3%83%96%e3%83%ad%e3%82%b0/"
+	 * becomes "//") in form settings and in visitor input alike, and alters
+	 * passwords that happen to contain such a sequence. Everything else (tags,
+	 * invalid UTF-8, whitespace) is sanitized exactly as core does.
+	 *
+	 * Keeping the octets is safe here: stored values are escaped on output and
+	 * are never URL-decoded, so "%3Cscript%3E" stays literal text.
+	 *
+	 * @since 1.5.3
+	 * @param mixed $value         Value to sanitize.
+	 * @param bool  $keep_newlines Keep line breaks (sanitize_textarea_field() behavior).
+	 * @return string Sanitized string ('' for arrays and objects, as in core).
+	 */
+	public static function sanitize_text( $value, $keep_newlines = false ) {
+		if ( is_array( $value ) || is_object( $value ) ) {
+			return '';
+		}
+
+		$value = (string) $value;
+
+		if ( false === strpos( $value, '%' ) ) {
+			return $keep_newlines ? sanitize_textarea_field( $value ) : sanitize_text_field( $value );
+		}
+
+		if ( '' === self::$percent_shield ) {
+			// Letters and digits only, so the sanitizers leave it untouched;
+			// random per request, so input cannot contain it on purpose.
+			self::$percent_shield = 'fplantpct' . wp_generate_password( 16, false, false ) . 'x';
+		}
+
+		$shielded = preg_replace( '/%(?=[0-9a-f]{2})/i', self::$percent_shield, $value );
+		if ( null === $shielded ) {
+			// Malformed UTF-8 etc.: fall back to the core behavior.
+			return $keep_newlines ? sanitize_textarea_field( $value ) : sanitize_text_field( $value );
+		}
+
+		$clean = $keep_newlines ? sanitize_textarea_field( $shielded ) : sanitize_text_field( $shielded );
+
+		return str_replace( self::$percent_shield, '%', $clean );
 	}
 
 	/**
