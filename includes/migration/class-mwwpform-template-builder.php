@@ -122,6 +122,17 @@ class FPLANT_MWWPForm_Template_Builder {
 					} else {
 						$input_replacement   = sprintf( '[fplant_field name="%s"]', $translated_name );
 						$confirm_replacement = sprintf( '[fplant_value name="%s"]', $translated_name );
+						// MW WP Form does not print a hidden field's value on the confirmation
+						// screen unless echo="true"; printing it would expose internal values.
+						if ( 'mwform_hidden' === ( isset( $token['shortcode'] ) ? $token['shortcode'] : '' )
+							&& ! ( isset( $attrs['echo'] ) && 'true' === (string) $attrs['echo'] ) ) {
+							$confirm_replacement = '';
+						}
+						// MW WP Form prints a field's error right after it unless show_error="false".
+						// Without a placeholder the error position is left to the form script.
+						if ( $this->shows_error_after_field( $token ) ) {
+							$input_replacement .= sprintf( '[fplant_field_error name="%s"]', $translated_name );
+						}
 					}
 					break;
 
@@ -221,6 +232,25 @@ class FPLANT_MWWPForm_Template_Builder {
 		}
 
 		return $this->ensure_buttons( $result, $use_confirmation );
+	}
+
+	/**
+	 * Whether MW WP Form prints the error of this field right after it.
+	 *
+	 * Every field shortcode does so unless show_error="false"; hidden fields and
+	 * custom mail tags are never validated on screen.
+	 *
+	 * @since 1.6.0
+	 * @param array $token Field token from the parser.
+	 * @return bool
+	 */
+	private function shows_error_after_field( array $token ) {
+		$shortcode = isset( $token['shortcode'] ) ? (string) $token['shortcode'] : '';
+		if ( in_array( $shortcode, array( 'mwform_hidden', 'mwform_custom_mail_tag' ), true ) ) {
+			return false;
+		}
+		$attrs = isset( $token['attrs'] ) ? (array) $token['attrs'] : array();
+		return ! ( isset( $attrs['show_error'] ) && 'false' === (string) $attrs['show_error'] );
 	}
 
 	/**

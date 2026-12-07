@@ -169,11 +169,16 @@ class FPLANT_Validator {
 				}
 
 				if ( $is_empty ) {
-					$message = sprintf(
-						/* translators: %s: field label */
-						__( '%s is required', 'form-plant' ),
-						$field['label']
-					);
+					// The field's own "validation message" wins over the default.
+					// The client-side check already uses it; the server did not, so
+					// forms validated only here (HTML template layout) ignored it.
+					$message = ( isset( $field['validation_message'] ) && '' !== trim( (string) $field['validation_message'] ) )
+						? $field['validation_message']
+						: sprintf(
+							/* translators: %s: field label */
+							__( '%s is required', 'form-plant' ),
+							$field['label']
+						);
 					$errors[ $field_name ] = apply_filters(
 						'fplant_validation_required_message',
 						$message,
@@ -247,10 +252,13 @@ class FPLANT_Validator {
 		switch ( $field['type'] ) {
 			case 'email':
 				if ( ! is_email( $value ) ) {
-					$message = sprintf(
-						/* translators: %s: field label */
-						__( '%s format is invalid', 'form-plant' ),
-						$field['label']
+					$message = $this->format_error_message(
+						$field,
+						sprintf(
+							/* translators: %s: field label */
+							__( '%s format is invalid', 'form-plant' ),
+							$field['label']
+						)
 					);
 					return apply_filters( 'fplant_validation_message_email', $message, $field, $value, array( 'type' => 'format' ) );
 				}
@@ -258,10 +266,13 @@ class FPLANT_Validator {
 
 			case 'url':
 				if ( ! filter_var( $value, FILTER_VALIDATE_URL ) ) {
-					$message = sprintf(
-						/* translators: %s: field label */
-						__( '%s format is invalid', 'form-plant' ),
-						$field['label']
+					$message = $this->format_error_message(
+						$field,
+						sprintf(
+							/* translators: %s: field label */
+							__( '%s format is invalid', 'form-plant' ),
+							$field['label']
+						)
 					);
 					return apply_filters( 'fplant_validation_message_url', $message, $field, $value, array( 'type' => 'format' ) );
 				}
@@ -271,10 +282,13 @@ class FPLANT_Validator {
 				// Check Japanese phone number format (with or without hyphens)
 				$tel = preg_replace( '/[^0-9]/', '', $value );
 				if ( ! preg_match( '/^0\d{9,10}$/', $tel ) ) {
-					$message = sprintf(
-						/* translators: %s: field label */
-						__( '%s format is invalid', 'form-plant' ),
-						$field['label']
+					$message = $this->format_error_message(
+						$field,
+						sprintf(
+							/* translators: %s: field label */
+							__( '%s format is invalid', 'form-plant' ),
+							$field['label']
+						)
 					);
 					return apply_filters( 'fplant_validation_message_tel', $message, $field, $value, array( 'type' => 'format' ) );
 				}
@@ -282,10 +296,13 @@ class FPLANT_Validator {
 
 			case 'number':
 				if ( ! is_numeric( $value ) ) {
-					$message = sprintf(
-						/* translators: %s: field label */
-						__( '%s must be a number', 'form-plant' ),
-						$field['label']
+					$message = $this->format_error_message(
+						$field,
+						sprintf(
+							/* translators: %s: field label */
+							__( '%s must be a number', 'form-plant' ),
+							$field['label']
+						)
 					);
 					return apply_filters( 'fplant_validation_message_number', $message, $field, $value, array( 'type' => 'format' ) );
 				}
@@ -310,6 +327,24 @@ class FPLANT_Validator {
 						$field['max']
 					);
 					return apply_filters( 'fplant_validation_message_number', $message, $field, $value, array( 'type' => 'max', 'max' => $field['max'] ) );
+				}
+
+				// Step check. Browsers enforced this on <input type="number"> until
+				// forms were rendered with novalidate (1.6.0); keep the same rule
+				// here: whole numbers unless a step is configured.
+				$step_error = $this->validate_number_step( $field, $value );
+				if ( $step_error ) {
+					return $step_error;
+				}
+				break;
+
+			case 'date':
+				// Year range check. The date input carries min / max for the
+				// configured year range, which browsers enforced until forms were
+				// rendered with novalidate (1.6.0).
+				$date_error = $this->validate_date_range( $field, $value );
+				if ( $date_error ) {
+					return $date_error;
 				}
 				break;
 
@@ -374,10 +409,13 @@ class FPLANT_Validator {
 				if ( $is_ja ) {
 					$postal_clean = preg_replace( '/[^0-9]/', '', $value );
 					if ( 7 !== strlen( $postal_clean ) ) {
-						$message = sprintf(
-							/* translators: %s: field label */
-							__( '%s format is invalid', 'form-plant' ),
-							$field['label']
+						$message = $this->format_error_message(
+							$field,
+							sprintf(
+								/* translators: %s: field label */
+								__( '%s format is invalid', 'form-plant' ),
+								$field['label']
+							)
 						);
 						return apply_filters( 'fplant_validation_message_postal_code', $message, $field, $value, array( 'type' => 'format' ) );
 					}
@@ -437,6 +475,188 @@ class FPLANT_Validator {
 	}
 
 	/**
+	 * Message for a "wrong format" failure of a typed field.
+	 *
+	 * The field's own format_message (email / url / tel / postal_code / number)
+	 * wins over the default; the fplant_validation_message_{type} filter still
+	 * runs on the result.
+	 *
+	 * @since 1.6.0
+	 * @param array  $field           Field configuration.
+	 * @param string $default_message Default message.
+	 * @return string
+	 */
+	private function format_error_message( $field, $default_message ) {
+		if ( isset( $field['format_message'] ) && '' !== trim( (string) $field['format_message'] ) ) {
+			return $field['format_message'];
+		}
+		return $default_message;
+	}
+
+	/**
+	 * Messages for inputs whose typed text the browser cannot turn into a value.
+	 *
+	 * A number input holding letters, or a half-typed date or time, reports an
+	 * empty value. Forms are rendered with novalidate (1.6.0), so the browser no
+	 * longer stops such a submission; the form scripts read these messages from
+	 * the form tag and report the field instead of letting the text be dropped.
+	 *
+	 * @since 1.6.0
+	 * @param array $fields Form field definitions.
+	 * @return array Field name => message. The '' key is the fallback for an
+	 *               input that is not listed (e.g. one inside an extension field).
+	 */
+	public static function get_bad_input_messages( $fields ) {
+		$validator = new self();
+		$messages  = array(
+			'' => __( 'There are errors in your input', 'form-plant' ),
+		);
+
+		foreach ( (array) $fields as $field ) {
+			if ( ! isset( $field['type'], $field['name'] ) || ! in_array( $field['type'], array( 'number', 'date', 'time' ), true ) ) {
+				continue;
+			}
+			$label = isset( $field['label'] ) ? $field['label'] : $field['name'];
+
+			if ( 'number' === $field['type'] ) {
+				$message = $validator->format_error_message(
+					$field,
+					sprintf(
+						/* translators: %s: field label */
+						__( '%s must be a number', 'form-plant' ),
+						$label
+					)
+				);
+				$message = apply_filters( 'fplant_validation_message_number', $message, $field, '', array( 'type' => 'format' ) );
+			} else {
+				$message = sprintf(
+					/* translators: %s: field label */
+					__( '%s format is invalid', 'form-plant' ),
+					$label
+				);
+				if ( 'date' === $field['type'] ) {
+					/** This filter is documented in includes/class-validator.php */
+					$message = apply_filters( 'fplant_validation_message_date', $message, $field, '', array( 'type' => 'format' ) );
+				}
+			}
+
+			$messages[ $field['name'] ] = (string) $message;
+		}
+
+		return $messages;
+	}
+
+	/**
+	 * Check a number against the field's step.
+	 *
+	 * Mirrors the HTML rule for <input type="number">: the value must be the
+	 * step base (min, else the default value, else 0) plus a whole multiple of
+	 * the step. No step means 1 (whole numbers); "any" disables the check.
+	 *
+	 * @since 1.6.0
+	 * @param array  $field Field configuration.
+	 * @param string $value Submitted value (already known to be numeric).
+	 * @return string|false Error message, or false when valid.
+	 */
+	private function validate_number_step( $field, $value ) {
+		$step = isset( $field['step'] ) ? $field['step'] : '';
+		if ( is_string( $step ) && 'any' === strtolower( trim( $step ) ) ) {
+			return false;
+		}
+		// An unusable step falls back to 1, as browsers do.
+		$step = ( is_numeric( $step ) && (float) $step > 0 ) ? (float) $step : 1.0;
+
+		$base = 0.0;
+		if ( isset( $field['min'] ) && is_numeric( $field['min'] ) ) {
+			$base = (float) $field['min'];
+		} elseif ( isset( $field['default'] ) && is_numeric( $field['default'] ) ) {
+			$base = (float) $field['default'];
+		}
+
+		$steps = ( (float) $value - $base ) / $step;
+		if ( abs( $steps - round( $steps ) ) < 1e-7 ) {
+			return false;
+		}
+
+		if ( 1.0 === $step && floor( $base ) === $base ) {
+			$message = sprintf(
+				/* translators: %s: field label */
+				__( '%s must be a whole number', 'form-plant' ),
+				$field['label']
+			);
+		} else {
+			$message = sprintf(
+				/* translators: 1: field label, 2: step value */
+				__( '%1$s must be entered in steps of %2$s', 'form-plant' ),
+				$field['label'],
+				$step
+			);
+		}
+
+		return apply_filters( 'fplant_validation_message_number', $message, $field, $value, array( 'type' => 'step', 'step' => $step ) );
+	}
+
+	/**
+	 * Check a calendar date against the field's year range.
+	 *
+	 * Uses the same range as the date template (year_start years back to
+	 * year_end years ahead). A value that is not in YYYY-MM-DD form is left
+	 * alone: only the range the input itself advertises is enforced.
+	 *
+	 * @since 1.6.0
+	 * @param array  $field Field configuration.
+	 * @param string $value Submitted value.
+	 * @return string|false Error message, or false when valid.
+	 */
+	private function validate_date_range( $field, $value ) {
+		if ( ! is_string( $value ) || ! preg_match( '/^(\d{4})-(\d{2})-(\d{2})$/', $value, $m ) ) {
+			return false;
+		}
+
+		$current_year = (int) gmdate( 'Y' );
+		$min_date     = ( $current_year - ( isset( $field['year_start'] ) ? (int) $field['year_start'] : 100 ) ) . '-01-01';
+		$max_date     = ( $current_year + ( isset( $field['year_end'] ) ? (int) $field['year_end'] : 10 ) ) . '-12-31';
+
+		if ( checkdate( (int) $m[2], (int) $m[3], (int) $m[1] ) && $value >= $min_date && $value <= $max_date ) {
+			return false;
+		}
+
+		$message = sprintf(
+			/* translators: 1: field label, 2: earliest date, 3: latest date */
+			__( '%1$s must be between %2$s and %3$s', 'form-plant' ),
+			$field['label'],
+			$min_date,
+			$max_date
+		);
+
+		/**
+		 * Filters the validation message for a date field.
+		 *
+		 * Follows the fplant_validation_message_{type} convention. The context
+		 * type is 'range' for a date outside the field's year range (with the
+		 * allowed 'min' and 'max'), or 'format' for text the browser could not
+		 * read as a date (see get_bad_input_messages(); the value is then '').
+		 *
+		 * @since 1.6.0
+		 * @param string $message Validation message.
+		 * @param array  $field   Field configuration.
+		 * @param string $value   Submitted value.
+		 * @param array  $context Context (type of failure and its details).
+		 */
+		return apply_filters(
+			'fplant_validation_message_date',
+			$message,
+			$field,
+			$value,
+			array(
+				'type' => 'range',
+				'min'  => $min_date,
+				'max'  => $max_date,
+			)
+		);
+	}
+
+	/**
 	 * Custom validation rules
 	 *
 	 * @param array  $field Field configuration
@@ -448,12 +668,14 @@ class FPLANT_Validator {
 
 		// Minimum character length
 		if ( isset( $validation['min_length'] ) && mb_strlen( $value ) < $validation['min_length'] ) {
-			$message = sprintf(
-				/* translators: 1: field label, 2: minimum length */
-				__( '%1$s must be at least %2$s characters', 'form-plant' ),
-				$field['label'],
-				$validation['min_length']
-			);
+			$message = ! empty( $validation['min_length_message'] )
+				? $validation['min_length_message']
+				: sprintf(
+					/* translators: 1: field label, 2: minimum length */
+					__( '%1$s must be at least %2$s characters', 'form-plant' ),
+					$field['label'],
+					$validation['min_length']
+				);
 			return apply_filters( 'fplant_validation_message_min_length', $message, $field, $value, $validation );
 		}
 

@@ -34,7 +34,31 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<?php echo wp_kses( $fields_html, fplant_get_allowed_form_html() ); ?>
 </div>
 <div class="fplant-confirmation-footer">
-	<?php // No whitespace inside the button tags: themes styling buttons with white-space: pre-wrap would render it. ?>
-	<button type="button" class="fplant-back-button <?php echo esc_attr( $back_class ); ?>"<?php echo ! empty( $back_id ) ? ' id="' . esc_attr( $back_id ) . '"' : ''; ?>><?php echo esc_html( $back_text ); ?></button>
-	<button type="button" class="fplant-confirm-submit-button <?php echo esc_attr( $submit_class ); ?>"<?php echo ! empty( $submit_id ) ? ' id="' . esc_attr( $submit_id ) . '"' : ''; ?>><?php echo esc_html( $submit_text ); ?></button>
+	<?php
+	// The tag (<button> or <input type="submit">) follows the button_tag form setting.
+	echo wp_kses(
+		FPLANT_Field_Manager::render_button(
+			'back',
+			$back_text,
+			$settings,
+			array(
+				'class' => $back_class,
+				'id'    => $back_id,
+			)
+		),
+		fplant_get_allowed_form_html()
+	);
+	echo wp_kses(
+		FPLANT_Field_Manager::render_button(
+			'confirm_submit',
+			$submit_text,
+			$settings,
+			array(
+				'class' => $submit_class,
+				'id'    => $submit_id,
+			)
+		),
+		fplant_get_allowed_form_html()
+	);
+	?>
 </div>

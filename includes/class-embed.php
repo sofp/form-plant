@@ -202,6 +202,12 @@ class FPLANT_Embed extends FPLANT_Rewrite_Endpoint {
 		$settings = $form['settings'] ?? array();
 		$fields   = $form['fields'] ?? array();
 
+		// MW WP Form compatibility mode CSS. First, as the lowest layer: the design
+		// CSS and the form's custom CSS (attached to the handles below) override it.
+		if ( FPLANT_Field_Manager::is_mwwpform_compat( $settings ) ) {
+			wp_enqueue_style( 'fplant-mwwpform-compat', FPLANT_PLUGIN_URL . 'assets/css/mwwpform-compat.css', array(), FPLANT_VERSION );
+		}
+
 		// Design CSS
 		$fplant_embed_design = $settings['design_type'] ?? 'simple1';
 		// Backward compatibility: 'default' maps to 'simple1'

@@ -314,6 +314,19 @@ class FPLANT_Form_Plant {
 				continue;
 			}
 
+			// --- MW WP Form compatibility mode CSS ---
+			// First, as the lowest layer: the design CSS and the form's custom
+			// CSS (enqueued below) override it.
+
+			if ( FPLANT_Field_Manager::is_mwwpform_compat( $form['settings'] ?? array() ) ) {
+				wp_enqueue_style(
+					'fplant-mwwpform-compat',
+					FPLANT_PLUGIN_URL . 'assets/css/mwwpform-compat.css',
+					array(),
+					FPLANT_VERSION
+				);
+			}
+
 			// --- Design CSS ---
 
 			$fplant_design_type = $form['settings']['design_type'] ?? 'simple1';

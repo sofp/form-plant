@@ -41,7 +41,8 @@ $nonce = wp_create_nonce( 'fplant_form_nonce' );
 </head>
 <body>
 	<?php
-	$fplant_embed_wrapper_class = 'fplant-form-wrapper';
+	$fplant_embed_wrapper_class = FPLANT_Field_Manager::get_wrapper_class( $settings );
+	$fplant_embed_error_class   = FPLANT_Field_Manager::get_error_class( $settings );
 	// Buffered so the fplant_form_output filter sees the wrapper as a whole.
 	ob_start();
 	?>
@@ -62,6 +63,12 @@ $nonce = wp_create_nonce( 'fplant_form_nonce' );
 			enctype="multipart/form-data"
 			data-form-id="<?php echo esc_attr( $form_id ); ?>"
 			data-use-confirmation="<?php echo esc_attr( $use_confirmation ? '1' : '0' ); ?>"
+			data-confirmation-empty-text="<?php echo esc_attr( FPLANT_Field_Manager::resolve_confirm_empty_text( $settings ) ); ?>"
+			data-bad-input-messages="<?php echo esc_attr( wp_json_encode( FPLANT_Validator::get_bad_input_messages( $fields ) ) ); ?>"
+			<?php if ( 'input' === FPLANT_Field_Manager::get_button_tag( $settings ) ) : ?>
+				data-button-tag="input"
+			<?php endif; ?>
+			novalidate
 		>
 			<!-- Messages must be inside form for form.js to find them -->
 			<div class="fplant-messages">
@@ -133,7 +140,7 @@ $nonce = wp_create_nonce( 'fplant_form_nonce' );
 						// Render using template via render_field() method
 						echo wp_kses( $field_manager->render_field( $field, $field_value, $form_id, $settings ), fplant_get_allowed_form_html() );
 						?>
-						<div class="fplant-field-error" style="display: none;"></div>
+						<div class="<?php echo esc_attr( $fplant_embed_error_class ); ?>" style="display: none;"></div>
 						<?php echo wp_kses_post( $field_manager->render_field_description( $field, 'after_input' ) ); ?>
 					</div>
 					<?php
@@ -142,18 +149,19 @@ $nonce = wp_create_nonce( 'fplant_form_nonce' );
 
 				<div class="fplant-submit-wrapper">
 					<?php
-					$submit_text  = $settings['input_submit_text'] ?? __( 'Submit', 'form-plant' );
-					$submit_class = 'fplant-submit-button';
-					if ( ! empty( $settings['input_submit_class'] ) ) {
-						$submit_class .= ' ' . $settings['input_submit_class'];
-					}
-					$submit_id = $settings['input_submit_id'] ?? '';
+					echo wp_kses(
+						FPLANT_Field_Manager::render_button(
+							'submit',
+							$settings['input_submit_text'] ?? __( 'Submit', 'form-plant' ),
+							$settings,
+							array(
+								'class' => $settings['input_submit_class'] ?? '',
+								'id'    => $settings['input_submit_id'] ?? '',
+							)
+						),
+						fplant_get_allowed_form_html()
+					);
 					?>
-					<button
-						type="submit"
-						class="<?php echo esc_attr( $submit_class ); ?>"
-						<?php echo ! empty( $submit_id ) ? 'id="' . esc_attr( $submit_id ) . '"' : ''; ?>
-					><?php echo esc_html( $submit_text ); ?></button>
 				</div>
 			<?php endif; ?>
 			<input type="hidden" name="fplant_form_ts" class="fplant-form-ts" value="">

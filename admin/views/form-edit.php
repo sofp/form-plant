@@ -197,6 +197,16 @@ if ( ! $fplant_is_new && ! empty( $fplant_form['fields'] ) ) {
 				</div>
 
 				<div class="fplant-form-group">
+					<?php $fplant_button_tag = FPLANT_Field_Manager::get_button_tag( $fplant_form['settings'] ?? array() ); ?>
+					<label for="fplant-setting-button-tag"><?php esc_html_e( 'Button Tag', 'form-plant' ); ?></label>
+					<select id="fplant-setting-button-tag" class="fplant-setting-button-tag">
+						<option value="button" <?php selected( $fplant_button_tag, 'button' ); ?>>&lt;button&gt;</option>
+						<option value="input" <?php selected( $fplant_button_tag, 'input' ); ?>>&lt;input type="submit"&gt;</option>
+					</select>
+					<p class="description"><?php esc_html_e( 'HTML tag of the submit button, the back button and the submit button on the confirmation screen. Choose input when the CSS of your theme is written for input[type="submit"].', 'form-plant' ); ?></p>
+				</div>
+
+				<div class="fplant-form-group">
 					<label><?php esc_html_e( 'Required Mark', 'form-plant' ); ?></label>
 					<input
 						type="text"
@@ -310,6 +320,18 @@ if ( ! $fplant_is_new && ! empty( $fplant_form['fields'] ) ) {
 						><?php echo esc_textarea( $fplant_form['settings']['confirmation_message'] ?? __( 'If the information below is correct, please click the "Submit" button.', 'form-plant' ) ); ?></textarea>
 					</div>
 
+					<div class="fplant-form-group">
+						<label><?php esc_html_e( 'Text for Empty Fields', 'form-plant' ); ?></label>
+						<input
+							type="text"
+							class="fplant-form-control fplant-setting-confirmation-empty-text"
+							style="width: 200px;"
+							value="<?php echo esc_attr( FPLANT_Field_Manager::resolve_confirm_empty_text( $fplant_form['settings'] ?? array() ) ); ?>"
+							<?php echo empty( $fplant_form['settings']['use_confirmation'] ) ? 'readonly' : ''; ?>
+						>
+						<p class="description"><?php esc_html_e( 'Shown on the confirmation screen for fields the visitor left empty. Leave blank to show nothing.', 'form-plant' ); ?></p>
+					</div>
+
 					<div class="fplant-checkbox" style="margin-top: 20px;">
 						<input
 							type="checkbox"
@@ -389,6 +411,25 @@ if ( ! $fplant_is_new && ! empty( $fplant_form['fields'] ) ) {
 						<p class="description"><?php esc_html_e( 'Configure submit button text, CSS class, and ID', 'form-plant' ); ?></p>
 					</div>
 				</div>
+			</div>
+
+			<div class="fplant-card">
+				<div class="fplant-card-header">
+					<?php esc_html_e( 'MW WP Form Compatibility', 'form-plant' ); ?>
+				</div>
+
+				<div class="fplant-checkbox">
+					<input
+						type="checkbox"
+						id="fplant-setting-mwwpform-compat"
+						class="fplant-setting-mwwpform-compat"
+						<?php checked( FPLANT_Field_Manager::is_mwwpform_compat( $fplant_form['settings'] ?? array() ) ); ?>
+					>
+					<label for="fplant-setting-mwwpform-compat">
+						<?php esc_html_e( 'Enable MW WP Form compatibility mode', 'form-plant' ); ?>
+					</label>
+				</div>
+				<p class="description"><?php esc_html_e( 'For forms migrated from MW WP Form. The form is output with the class names of MW WP Form (mw_wp_form, error, mwform-checkbox-field and so on), so that the CSS your theme has for MW WP Form keeps applying. Leave this off for other forms.', 'form-plant' ); ?></p>
 			</div>
 
 		</div>
@@ -1730,6 +1771,15 @@ if ( ! $fplant_is_new && ! empty( $fplant_form['fields'] ) ) {
 				<p class="description"><?php esc_html_e( 'Enter one option per line. Use "value:label" format to set different value and label. If no colon, the text becomes both value and label.', 'form-plant' ); ?></p>
 			</div>
 
+			<!-- Empty first option (for select) -->
+			<div id="fplant-field-empty-option-section" class="fplant-form-group" style="display: none;">
+				<label class="fplant-checkbox">
+					<input type="checkbox" id="fplant-field-show-empty-option" checked>
+					<?php esc_html_e( 'Show an empty option at the top', 'form-plant' ); ?>
+				</label>
+				<p class="description"><?php esc_html_e( 'The empty option shows the placeholder text ("Please select" if blank). When turned off, the first option is selected initially.', 'form-plant' ); ?></p>
+			</div>
+
 			<!-- Layout Settings (for radio/checkbox) -->
 			<div id="fplant-field-layout-section" class="fplant-form-group" style="display: none;">
 				<label><?php esc_html_e( 'Layout', 'form-plant' ); ?></label>
@@ -1814,6 +1864,15 @@ if ( ! $fplant_is_new && ! empty( $fplant_form['fields'] ) ) {
 					max="200"
 				>
 				<p class="description"><?php esc_html_e( 'Display width of the input field (number of characters)', 'form-plant' ); ?></p>
+			</div>
+
+			<!-- Full-width to half-width conversion (for text / email / url) -->
+			<div id="fplant-field-halfwidth-section" class="fplant-form-group" style="display: none;">
+				<label class="fplant-checkbox">
+					<input type="checkbox" id="fplant-field-convert-halfwidth">
+					<?php esc_html_e( 'Convert full-width alphanumeric characters to half-width', 'form-plant' ); ?>
+				</label>
+				<p class="description"><?php esc_html_e( 'Full-width letters and digits are converted to half-width when the visitor leaves the field, and again when the form is submitted.', 'form-plant' ); ?></p>
 			</div>
 
 			<!-- Textarea Field Settings (for textarea) -->
@@ -2183,6 +2242,30 @@ if ( ! $fplant_is_new && ! empty( $fplant_form['fields'] ) ) {
 				<label for="fplant-field-validation-message"><?php esc_html_e( 'Validation Message', 'form-plant' ); ?></label>
 				<input type="text" id="fplant-field-validation-message" class="fplant-form-control" placeholder="<?php esc_attr_e( 'This field is required. Please enter a value.', 'form-plant' ); ?>">
 				<p class="description"><?php esc_html_e( 'Message to display when required field is empty (default message used if blank)', 'form-plant' ); ?></p>
+			</div>
+
+			<!-- Format Error Message (for email / url / tel / postal_code / number) -->
+			<div id="fplant-field-format-message-section" class="fplant-form-group" style="display: none;">
+				<label for="fplant-field-format-message"><?php esc_html_e( 'Format Error Message', 'form-plant' ); ?></label>
+				<input type="text" id="fplant-field-format-message" class="fplant-form-control">
+				<p class="description"><?php esc_html_e( 'Message to display when the value is not in the expected format (default message used if blank)', 'form-plant' ); ?></p>
+			</div>
+
+			<!-- Min Length Settings (for text / textarea) -->
+			<div id="fplant-field-minlength-section" class="fplant-form-group" style="display: none;">
+				<label for="fplant-field-minlength"><?php esc_html_e( 'Min Length', 'form-plant' ); ?></label>
+				<input
+					type="number"
+					id="fplant-field-minlength"
+					class="fplant-form-control"
+					min="1"
+					max="10000"
+				>
+				<p class="description"><?php esc_html_e( 'Minimum number of characters required', 'form-plant' ); ?></p>
+
+				<label for="fplant-field-minlength-message" style="margin-top: 12px;"><?php esc_html_e( 'Min Length Error Message', 'form-plant' ); ?></label>
+				<input type="text" id="fplant-field-minlength-message" class="fplant-form-control">
+				<p class="description"><?php esc_html_e( 'Message to display when the value is shorter than the minimum length (default message used if blank)', 'form-plant' ); ?></p>
 			</div>
 
 			<!-- Max Length Settings (for textarea) -->

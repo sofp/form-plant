@@ -11,6 +11,11 @@
  *     ['target' => 'file',    'fileSize' => ['bytes' => 1000000], 'fileType' => ['types' => 'jpg,png']],
  *   ]
  *
+ * Since 1.6.0 the migrated fields also get MW WP Form's own error messages, so a
+ * migrated form reports errors in the wording its visitors already know. The
+ * msgids are MW WP Form's original English strings; the translation in effect at
+ * migration time is what gets stored on the field.
+ *
  * @package Form_Plant
  * @since   1.2.0
  */
@@ -60,7 +65,7 @@ class FPLANT_MWWPForm_Validation_Merger {
 	 */
 	public function merge( array $fields, array $mw_validation ) {
 		if ( empty( $mw_validation ) ) {
-			return $fields;
+			return $this->apply_format_messages( $fields );
 		}
 
 		$by_name = array();
@@ -101,6 +106,37 @@ class FPLANT_MWWPForm_Validation_Merger {
 			$fields[ $idx ]     = $this->apply_rules( $fields[ $idx ], $entry, $target_original );
 		}
 
+		return $this->apply_format_messages( $fields );
+	}
+
+	/**
+	 * Sets MW WP Form's format error message on fields whose type is format-checked.
+	 *
+	 * Runs after the rules are merged because a rule can change the type (a text
+	 * field with the "mail" rule becomes an email field). Form Plant always checks
+	 * the format of these types, so the message is set whether or not the MW WP
+	 * Form field had the matching rule.
+	 *
+	 * @since 1.6.0
+	 * @param array $fields Form Plant field array.
+	 * @return array
+	 */
+	private function apply_format_messages( array $fields ) {
+		$messages = array(
+			'email'       => __( 'This is not the format of a mail address.', 'form-plant' ),
+			'tel'         => __( 'This is not the format of a tel number.', 'form-plant' ),
+			'postal_code' => __( 'This is not the format of a zip code.', 'form-plant' ),
+			'url'         => __( 'This is not the format of a url.', 'form-plant' ),
+			'number'      => __( 'Please enter with a half-width number.', 'form-plant' ),
+		);
+
+		foreach ( $fields as $idx => $field ) {
+			$type = isset( $field['type'] ) ? $field['type'] : '';
+			if ( isset( $messages[ $type ] ) && empty( $field['format_message'] ) ) {
+				$fields[ $idx ]['format_message'] = $messages[ $type ];
+			}
+		}
+
 		return $fields;
 	}
 
@@ -120,8 +156,13 @@ class FPLANT_MWWPForm_Validation_Merger {
 
 			switch ( $rule_key ) {
 				case 'noempty':
+					$field['required']           = true;
+					$field['validation_message'] = __( 'Please enter.', 'form-plant' );
+					break;
+
 				case 'required':
-					$field['required'] = true;
+					$field['required']           = true;
+					$field['validation_message'] = __( 'This is required.', 'form-plant' );
 					break;
 
 				case 'mail':
@@ -164,12 +205,12 @@ class FPLANT_MWWPForm_Validation_Merger {
 
 				case 'alpha':
 					$field['validation']['pattern']         = '/^[a-zA-Z]+$/';
-					$field['validation']['pattern_message'] = __( 'Please enter half-width letters only.', 'form-plant' );
+					$field['validation']['pattern_message'] = __( 'Please enter with a half-width alphabetic character.', 'form-plant' );
 					break;
 
 				case 'alphanumeric':
 					$field['validation']['pattern']         = '/^[a-zA-Z0-9]+$/';
-					$field['validation']['pattern_message'] = __( 'Please enter half-width alphanumeric characters only.', 'form-plant' );
+					$field['validation']['pattern_message'] = __( 'Please enter with a half-width alphanumeric character.', 'form-plant' );
 					break;
 
 				case 'katakana':
@@ -177,7 +218,7 @@ class FPLANT_MWWPForm_Validation_Merger {
 						$field['kana_validation'] = 'katakana';
 					} else {
 						$field['validation']['pattern']         = '/^[\p{Katakana}\x{30FC}\s]+$/u';
-						$field['validation']['pattern_message'] = __( 'Please enter katakana characters.', 'form-plant' );
+						$field['validation']['pattern_message'] = __( 'Please enter with a Japanese Katakana.', 'form-plant' );
 					}
 					break;
 
@@ -186,44 +227,62 @@ class FPLANT_MWWPForm_Validation_Merger {
 						$field['kana_validation'] = 'hiragana';
 					} else {
 						$field['validation']['pattern']         = '/^[\p{Hiragana}\x{30FC}\s]+$/u';
-						$field['validation']['pattern_message'] = __( 'Please enter hiragana characters.', 'form-plant' );
+						$field['validation']['pattern_message'] = __( 'Please enter with a Japanese Hiragana.', 'form-plant' );
 					}
 					break;
 
 				case 'kana':
 					$field['validation']['pattern']         = '/^[\p{Katakana}\p{Hiragana}\x{30FC}\s]+$/u';
-					$field['validation']['pattern_message'] = __( 'Please enter full-width kana characters.', 'form-plant' );
+					$field['validation']['pattern_message'] = __( 'Please enter with a Japanese Hiragana or Katakana.', 'form-plant' );
 					break;
 
 				case 'between':
 					if ( is_array( $rule_value ) ) {
+						$between_message = __( 'The number of characters is invalid.', 'form-plant' );
 						if ( isset( $rule_value['min'] ) && '' !== $rule_value['min'] ) {
-							$field['validation']['min_length'] = (int) $rule_value['min'];
+							$field['validation']['min_length']         = (int) $rule_value['min'];
+							$field['validation']['min_length_message'] = $between_message;
 						}
 						if ( isset( $rule_value['max'] ) && '' !== $rule_value['max'] ) {
-							$field['validation']['max_length'] = (int) $rule_value['max'];
+							$field['validation']['max_length']         = (int) $rule_value['max'];
+							$field['validation']['max_length_message'] = $between_message;
 						}
 					}
 					break;
 
 				case 'minlength':
-					if ( is_array( $rule_value ) && isset( $rule_value['length'] ) ) {
-						$field['validation']['min_length'] = (int) $rule_value['length'];
-					} elseif ( ! is_array( $rule_value ) ) {
-						$field['validation']['min_length'] = (int) $rule_value;
+					// MW WP Form stores the length as ['min' => N]. 'length' and a bare
+					// number are accepted too, as earlier versions of this tool read them.
+					$min_length = null;
+					if ( is_array( $rule_value ) ) {
+						if ( isset( $rule_value['min'] ) && '' !== $rule_value['min'] ) {
+							$min_length = (int) $rule_value['min'];
+						} elseif ( isset( $rule_value['length'] ) && '' !== $rule_value['length'] ) {
+							$min_length = (int) $rule_value['length'];
+						}
+					} elseif ( '' !== $rule_value ) {
+						$min_length = (int) $rule_value;
+					}
+					if ( null !== $min_length ) {
+						$field['validation']['min_length']         = $min_length;
+						$field['validation']['min_length_message'] = __( 'The number of characters is a few.', 'form-plant' );
 					}
 					break;
 
 				case 'eq':
-					if ( is_array( $rule_value ) && isset( $rule_value['equal_to'] ) ) {
-						$value                                  = (string) $rule_value['equal_to'];
-						$field['validation']['pattern']         = '/^' . preg_quote( $value, '/' ) . '$/';
-						$field['validation']['pattern_message'] = sprintf(
-							/* translators: %s: required value. */
-							__( 'Please enter "%s".', 'form-plant' ),
-							$value
-						);
-					}
+					// "Same value as another field" (e.g. an email confirmation box).
+					// Form Plant has no such rule, so say so instead of dropping it silently.
+					$this->logger->add_warning(
+						FPLANT_Migrator_Base::LEVEL_WARNING,
+						'eq_rule_not_migrated',
+						sprintf(
+							/* translators: 1: target field name, 2: name of the field it must match. */
+							__( 'The rule that "%1$s" must match "%2$s" could not be migrated because Form Plant has no such check. The two fields are no longer compared.', 'form-plant' ),
+							$target_original,
+							( is_array( $rule_value ) && isset( $rule_value['target'] ) ) ? (string) $rule_value['target'] : ''
+						),
+						array( 'target' => $target_original )
+					);
 					break;
 
 				case 'filetype':

@@ -3,7 +3,7 @@ Contributors: reiji-sato
 Tags: contact form, confirmation, mw wp form, csv export, recaptcha
 Requires at least: 6.0
 Tested up to: 7.1
-Stable tag: 1.5.3
+Stable tag: 1.6.0
 Requires PHP: 8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -162,6 +162,9 @@ Yes, the File Upload field type allows users to upload files with configurable s
 
 == Upgrade Notice ==
 
+= 1.6.0 =
+Format errors now appear under the field, not in a browser balloon. Fixes scrolling after errors, required messages in HTML-template forms, split, date, name and address values lost in JavaScript embeds, and addresses missing from emails, CSV and webhooks. Empty number fields are now sent as empty.
+
 = 1.5.3 =
 Fixes percent-encoded characters (e.g. a URL with Japanese text) being removed on save, clicks lost while a validation message appears, and uploaded files left behind after a submission is deleted. Re-enter any redirect URL that lost part of its address.
 
@@ -172,6 +175,29 @@ Fixes HTML fields not rendering in iframe / JavaScript embeds and hidden fields 
 Security fix for forms with a file upload field: a crafted submission could attach an arbitrary server-side file to the admin notification email. Also restores date (dropdown) fields, which lost their value, and the per-field file size limit. Updating is recommended.
 
 == Changelog ==
+
+= 1.6.0 =
+* Changed: Forms are now output with the `novalidate` attribute, so format errors — an invalid email address or URL, a number outside its minimum / maximum, a password that is too short — are shown under the field in the same style as the other messages, instead of in the browser's own balloon. The rules themselves are the same. Two checks that only the browser used to make are now made by Form Plant: the step of a number field (whole numbers when no step is set) and the year range of a calendar-type date field. Text the browser cannot read as a value (letters in a number field, a half-typed date or time) is reported under the field as well.
+* Fixed: After a validation error, the confirmation screen or the completion message appeared, the page did not always scroll to it — the first error could be left above the visible area. The position is now set with `scroll-margin-top` (100px unless your theme sets its own), and in HTML-template forms the page scrolls to the field itself rather than to the message below it.
+* Fixed: The "Validation message" of a required field was ignored in forms that use an HTML template; the default "… is required" was shown instead.
+* Fixed: In HTML-template forms without an error placeholder, the error of a checkbox, radio or acceptance field was inserted inside the label of the last choice. It is now placed after the whole group.
+* Fixed: An optional number field left empty was saved, emailed and sent to webhooks as `0`. It is now empty, as on the confirmation screen. If a webhook receiver or a script of yours relies on `0`, please adjust it.
+* Fixed: A value of `0` was shown as "-" on the confirmation screen.
+* Fixed: Opening a field in the form editor and saving it removed validation rules that have no input in the editor — the pattern and minimum length set by the MW WP Form migration tool, and the maximum length of text fields.
+* Fixed: In forms embedded with JavaScript, the values of fields made of several inputs were not sent — phone numbers in three boxes, postal codes in two boxes, dates as year / month / day dropdowns, names and kana in separate boxes, and address fields. When such a field was required, the form could not be submitted at all. They are now sent, shown on the confirmation screen and saved as in forms placed on a page.
+* Fixed: The value of an address field was missing from emails and completion messages: `{all_fields}` and the default email bodies showed the label with nothing after it, and the `{field:…}` tag of an address field was empty. The address is now output on one line, in the order shown on the confirmation screen. The tags of the individual parts (such as `{field:address_city}`) work as before.
+* Fixed: The value of an address field was missing from the CSV export of a single form (its column was empty) and from webhook payloads (the field was not included). Both now carry the address on one line, as in emails. The number of CSV columns does not change.
+* Fixed: In a confirmation screen HTML template, `[fplant_value name="…"]` for an address field showed the text for empty fields ("-") even when the address had been entered. It now shows the address as the standard confirmation screen does.
+* New: "Text for Empty Fields" (confirmation screen settings): the text shown on the confirmation screen for fields left empty. The default stays "-"; leave it blank to show nothing.
+* New: Select fields can turn off the empty first option ("Show an empty option at the top"). When turned off, the first option is selected initially.
+* New: Text, email and URL fields can convert full-width alphanumeric characters (Ａ-Ｚ, ａ-ｚ, ０-９) to half-width as they are entered ("Convert full-width alphanumeric characters to half-width").
+* New: "Format Error Message" for email, URL, phone number, postal code and number fields, and a minimum length with its own message for text and textarea fields.
+* New: "Button Tag" (layout settings). Outputs the submit, back and confirmation-screen submit buttons as `<input type="submit">` instead of `<button>`, for themes whose CSS is written for `input[type="submit"]`.
+* New: MW WP Form compatibility mode (layout settings), for forms migrated from MW WP Form. The form gets MW WP Form's class names — `mw_wp_form` with `mw_wp_form_input` / `mw_wp_form_confirm` / `mw_wp_form_complete` on the wrapper, `error` on messages, `mwform-checkbox-field`, `horizontal-item` and so on around choices — and the IDs of choices count from 1, so the CSS your theme has for MW WP Form keeps applying.
+* MW WP Form migration: You can now choose the layout of the migrated form — Form Plant's standard design (as before), or "Keep the original layout", which turns on the converted HTML templates, sets the design to "None", turns on compatibility mode and keeps the button tag.
+* MW WP Form migration: Fixed choices written as `value:label` being read the wrong way round (`children="1:Yes,2:No"` showed "1" and "2"). `post_raw` and `::` are handled as MW WP Form does.
+* MW WP Form migration: Migrated fields now carry MW WP Form's own error messages. The "Save inquiry data in database" setting, the checkbox separator (`,`), the full-width to half-width conversion and the position of error messages (right after each field) are carried over, the `minlength` rule is migrated, and a hidden field's value is no longer shown on the confirmation screen. Rules and settings that cannot be migrated (the `eq` rule, checkboxes checked by default) are reported in the migration log. Forms that were already migrated are not changed.
+* Developer: New `fplant_validation_message_date` filter. `fplant_validation_message_number` is also called with `type => 'step'`.
 
 = 1.5.3 =
 * Fixed: Percent-encoded characters were removed when a form or a submission was saved. A redirect URL such as `https://example.com/%e3%83%96%e3%83%ad%e3%82%b0/` (a page with a non-ASCII name) was stored as `https://example.com//`, and a URL pasted into a text or textarea field lost the same part. Password fields were affected too: a password containing `%` followed by two hexadecimal characters was stored and sent altered. Values that were already saved without those characters cannot be restored — please re-enter the redirect URL, the `[fplant_complete]` fallback URL and webhook URLs that contain such characters.

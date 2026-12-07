@@ -48,5 +48,5 @@ if ( ! empty( $fplant_bldg ) ) {
 if ( ! empty( $fplant_lines ) ) {
 	echo nl2br( esc_html( implode( "\n", $fplant_lines ) ) );
 } else {
-	echo esc_html( '-' );
+	echo esc_html( FPLANT_Field_Manager::confirm_empty_text() );
 }

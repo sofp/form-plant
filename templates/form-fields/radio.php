@@ -22,16 +22,25 @@ if ( ! empty( $field['custom_class'] ) ) {
 	$field_class .= ' ' . esc_attr( $field['custom_class'] );
 }
 $options = ! empty( $field['options'] ) ? $field['options'] : array();
+
+// MW WP Form compatibility mode: each choice gets MW's wrapper span and text
+// class, and the choice IDs count from 1 as MW's do.
+$fplant_compat    = FPLANT_Field_Manager::is_mwwpform_compat( isset( $form_settings ) ? $form_settings : array() );
+$fplant_choice_no = 0;
 ?>
 
 <div class="<?php echo esc_attr( $field_class ); ?>">
 	<?php if ( ! empty( $options ) ) : ?>
 		<?php foreach ( $options as $index => $option ) : ?>
 			<?php
-			$option_id    = $field_id_base . '-' . $index;
+			$fplant_choice_no++;
+			$option_id    = $field_id_base . '-' . ( $fplant_compat ? $fplant_choice_no : $index );
 			$option_value = isset( $option['value'] ) ? $option['value'] : '';
 			$option_label = isset( $option['label'] ) ? $option['label'] : $option_value;
 			?>
+			<?php if ( $fplant_compat ) : ?>
+				<span class="mwform-radio-field <?php echo 'vertical' === $layout ? 'vertical-item' : 'horizontal-item'; ?>">
+			<?php endif; ?>
 			<label class="fplant-radio-label">
 				<input
 					type="radio"
@@ -40,8 +49,11 @@ $options = ! empty( $field['options'] ) ? $field['options'] : array();
 					value="<?php echo esc_attr( $option_value ); ?>"
 					<?php checked( $value, $option_value ); ?>
 				>
-				<span><?php echo esc_html( $option_label ); ?></span>
+				<span<?php echo $fplant_compat ? ' class="mwform-radio-field-text"' : ''; ?>><?php echo esc_html( $option_label ); ?></span>
 			</label>
+			<?php if ( $fplant_compat ) : ?>
+				</span>
+			<?php endif; ?>
 		<?php endforeach; ?>
 	<?php endif; ?>
 </div>

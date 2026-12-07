@@ -24,6 +24,11 @@
 		cssLoaded: false,
 
 		/**
+		 * Whether the MW WP Form compatibility mode CSS has been loaded
+		 */
+		compatCssLoaded: false,
+
+		/**
 		 * Whether reCAPTCHA v3 script has been loaded
 		 */
 		recaptchaLoaded: false,
@@ -115,6 +120,17 @@
 
 				// Render form HTML
 				target.innerHTML = response.data.html;
+
+				// MW WP Form compatibility mode: its stylesheet, once per page. Put
+				// first in <head>, so the CSS the host site has for MW WP Form
+				// overrides it (as it overrode MW WP Form's own stylesheet).
+				if (!self.compatCssLoaded && options.loadCss !== false && target.querySelector('.fplant-form-wrapper.mw_wp_form')) {
+					var compatLink = document.createElement('link');
+					compatLink.rel = 'stylesheet';
+					compatLink.href = siteUrl + '/wp-content/plugins/form-plant/assets/css/mwwpform-compat.css';
+					document.head.insertBefore(compatLink, document.head.firstChild);
+					self.compatCssLoaded = true;
+				}
 
 				// Save CAPTCHA configuration
 				if (response.captcha) {
@@ -289,7 +305,7 @@
 			container.style.marginBottom = '15px';
 
 			// Insert before submit button
-			var submitButton = parentElement.querySelector('.fplant-confirm-submit-button, .fplant-submit-button, button[type="submit"]');
+			var submitButton = parentElement.querySelector('.fplant-confirm-submit-button, .fplant-submit-button, button[type="submit"], input[type="submit"]');
 			var footer = parentElement.querySelector('.fplant-confirmation-footer');
 			if (footer) {
 				footer.parentNode.insertBefore(container, footer);
@@ -457,7 +473,7 @@
 			container.style.marginBottom = '15px';
 
 			// Insert before submit button
-			var submitButton = parentElement.querySelector('.fplant-confirm-submit-button, .fplant-submit-button, button[type="submit"]');
+			var submitButton = parentElement.querySelector('.fplant-confirm-submit-button, .fplant-submit-button, button[type="submit"], input[type="submit"]');
 			var footer = parentElement.querySelector('.fplant-confirmation-footer');
 			if (footer) {
 				footer.parentNode.insertBefore(container, footer);
@@ -674,6 +690,89 @@
 				e.preventDefault();
 				self.handleSubmit(formId);
 			});
+
+			// Full-width → half-width alphanumerics (convert_halfwidth field setting).
+			// Same range as form.js and the server-side conversion.
+			form.addEventListener('change', function(e) {
+				var target = e.target;
+				if (!target || !target.classList || !target.classList.contains('fplant-convert-halfwidth')) {
+					return;
+				}
+				var converted = String(target.value).replace(/[\uFF10-\uFF19\uFF21-\uFF3A\uFF41-\uFF5A]/g, function(ch) {
+					return String.fromCharCode(ch.charCodeAt(0) - 0xFEE0);
+				});
+				if (converted !== target.value) {
+					target.value = converted;
+				}
+			});
+		},
+
+		/**
+		 * Inputs whose typed text the browser cannot turn into a value: letters
+		 * in a number input, a half-typed date or time. They report an empty
+		 * value, and because the form is rendered with novalidate the browser no
+		 * longer stops the submission, so the text would be dropped without a
+		 * word. The messages come from the server (data-bad-input-messages).
+		 *
+		 * @param {HTMLFormElement} form Form element
+		 * @return {Object} Field name => message
+		 */
+		collectBadInputErrors: function(form) {
+			var errors = {};
+			var messages = {};
+			try {
+				messages = JSON.parse(form.getAttribute('data-bad-input-messages') || '{}') || {};
+			} catch (e) {
+				messages = {};
+			}
+
+			Array.prototype.forEach.call(form.querySelectorAll('input'), function(input) {
+				if (!input.name || input.disabled || !input.validity || !input.validity.badInput) {
+					return;
+				}
+				if (!errors[input.name]) {
+					errors[input.name] = messages[input.name] || messages[''] || 'There are errors in your input';
+				}
+			});
+
+			return errors;
+		},
+
+		/**
+		 * MW WP Form compatibility mode (form setting): mirror MW's state class
+		 * on the wrapper (mw_wp_form_input / mw_wp_form_confirm +
+		 * mw_wp_form_preview / mw_wp_form_complete) so theme CSS written for
+		 * MW WP Form keeps applying. Does nothing when the mode is off.
+		 *
+		 * @param {number} formId Form ID
+		 * @param {string} state  'input', 'confirm' or 'complete'
+		 */
+		setCompatState: function(formId, state) {
+			var formInfo = this.forms[formId];
+			var wrapper = formInfo ? formInfo.target.querySelector('.fplant-form-wrapper.mw_wp_form') : null;
+			if (!wrapper) {
+				return;
+			}
+			wrapper.classList.remove('mw_wp_form_input', 'mw_wp_form_confirm', 'mw_wp_form_preview', 'mw_wp_form_complete');
+			wrapper.classList.add('mw_wp_form_' + state);
+			if (state === 'confirm') {
+				wrapper.classList.add('mw_wp_form_preview');
+			}
+		},
+
+		/**
+		 * Set a button's label: the text of a <button>, or the value of an
+		 * <input type="submit"> ("button tag" form setting)
+		 *
+		 * @param {HTMLElement} button Button element
+		 * @param {string}      text   Label
+		 */
+		setButtonText: function(button, text) {
+			if (button.tagName === 'INPUT') {
+				button.value = text;
+			} else {
+				button.textContent = text;
+			}
 		},
 
 		/**
@@ -692,6 +791,16 @@
 			// Check if confirmation screen is enabled
 			var useConfirmation = form.getAttribute('data-use-confirmation') === '1';
 
+			this.setCompatState(formId, 'input');
+
+			// Text the browser cannot turn into a value (see collectBadInputErrors)
+			var badInputErrors = this.collectBadInputErrors(form);
+			if (Object.keys(badInputErrors).length > 0) {
+				this.clearErrors(formId);
+				this.showFieldErrors(formId, badInputErrors);
+				return;
+			}
+
 			// Dispatch beforeSubmit event (cancelable)
 			if (!this.dispatchFplantEvent(formId, 'fplant:beforeSubmit', { formId: formId }, true)) {
 				return;
@@ -699,7 +808,7 @@
 
 			// Set to submitting state
 			submitButton.disabled = true;
-			submitButton.textContent = 'Submitting...';
+			self.setButtonText(submitButton, 'Submitting...');
 
 			// Dispatch loading event (loading started)
 			this.dispatchFplantEvent(formId, 'fplant:loading', { formId: formId, loading: true });
@@ -722,7 +831,7 @@
 
 				self.postFormData(apiUrl, fd, function(error, response) {
 					submitButton.disabled = false;
-					submitButton.textContent = formInfo.formData.settings.input_submit_text || 'Confirm';
+					self.setButtonText(submitButton, formInfo.formData.settings.input_submit_text || 'Confirm');
 
 					// Dispatch loading event (loading ended)
 					self.dispatchFplantEvent(formId, 'fplant:loading', { formId: formId, loading: false });
@@ -773,6 +882,7 @@
 
 			// Save reference to confirmation screen
 			formInfo.confirmation = confirmation;
+			self.setCompatState(formId, 'confirm');
 
 			// Back button event listener
 			var backButton = confirmation.querySelector('.fplant-back-button');
@@ -835,6 +945,7 @@
 
 			// Show form
 			form.style.display = '';
+			this.setCompatState(formId, 'input');
 
 			// Re-render reCAPTCHA v2 widget on form (for non-confirmation retry)
 			if (this.recaptchaV2Config[formId]) {
@@ -873,10 +984,10 @@
 			var confirmSubmitButton = formInfo.confirmation ? formInfo.confirmation.querySelector('.fplant-confirm-submit-button') : null;
 			if (confirmSubmitButton) {
 				confirmSubmitButton.disabled = true;
-				confirmSubmitButton.textContent = 'Submitting...';
+				self.setButtonText(confirmSubmitButton, 'Submitting...');
 			} else {
 				submitButton.disabled = true;
-				submitButton.textContent = 'Submitting...';
+				self.setButtonText(submitButton, 'Submitting...');
 			}
 
 			// Dispatch loading event (loading started)
@@ -907,10 +1018,10 @@
 				if (captchaError) {
 					if (confirmSubmitButton) {
 						confirmSubmitButton.disabled = false;
-						confirmSubmitButton.textContent = formInfo.formData.settings.input_submit_text || 'Submit';
+						self.setButtonText(confirmSubmitButton, formInfo.formData.settings.input_submit_text || 'Submit');
 					} else {
 						submitButton.disabled = false;
-						submitButton.textContent = formInfo.formData.settings.input_submit_text || 'Submit';
+						self.setButtonText(submitButton, formInfo.formData.settings.input_submit_text || 'Submit');
 					}
 					self.showError(formId, 'CAPTCHA verification failed. Please reload the page.');
 					return;
@@ -929,10 +1040,10 @@
 				self.postFormData(apiUrl, fd, function(error, response) {
 					if (confirmSubmitButton) {
 						confirmSubmitButton.disabled = false;
-						confirmSubmitButton.textContent = formInfo.formData.settings.input_submit_text || 'Submit';
+						self.setButtonText(confirmSubmitButton, formInfo.formData.settings.input_submit_text || 'Submit');
 					} else {
 						submitButton.disabled = false;
-						submitButton.textContent = formInfo.formData.settings.input_submit_text || 'Submit';
+						self.setButtonText(submitButton, formInfo.formData.settings.input_submit_text || 'Submit');
 					}
 
 					// Dispatch loading event (loading ended)
@@ -1000,6 +1111,10 @@
 		collectFormData: function(form) {
 			var data = {};
 			var files = {};
+
+			// Fill the hidden inputs of composite fields before reading the form
+			this.syncCompositeFields(form);
+
 			var formData = new FormData(form);
 
 			formData.forEach(function(value, key) {
@@ -1008,7 +1123,35 @@
 					if (value.name && value.size > 0) {
 						files[key] = value;
 					}
-				} else if (key.endsWith('[]')) {
+					return;
+				}
+
+				// Composite fields are sent in the same shape as form.js getFormData().
+				// The boxes of a split value are left out: the hidden input filled by
+				// syncCompositeFields() carries the combined value.
+				if (/\[(year|month|day|part1|part2|part3|postal_code_part1|postal_code_part2)\]$/.test(key)) {
+					return;
+				}
+
+				// Name parts: flat keys for the server-side check of each part
+				var nameMatch = key.match(/^([^\[]+)\[(family|given|middle)\]$/);
+				if (nameMatch) {
+					data[nameMatch[1] + '_' + nameMatch[2]] = value;
+					return;
+				}
+
+				// Address sub-fields: one object per address field
+				var addressMatch = key.match(/^([^\[]+)\[(postal_code|prefecture|city|street|building|address2|state|country)\]$/);
+				if (addressMatch) {
+					var parentName = addressMatch[1];
+					if (!data[parentName] || typeof data[parentName] !== 'object' || Array.isArray(data[parentName])) {
+						data[parentName] = {};
+					}
+					data[parentName][addressMatch[2]] = value;
+					return;
+				}
+
+				if (key.endsWith('[]')) {
 					// Array case (checkboxes, etc.)
 					var arrayKey = key.slice(0, -2);
 					if (!data[arrayKey]) {
@@ -1021,6 +1164,79 @@
 			});
 
 			return { data: data, files: files };
+		},
+
+		/**
+		 * Fill the hidden input of each composite field with its combined value:
+		 * split phone number and postal code boxes, year / month / day dropdowns
+		 * and name parts.
+		 *
+		 * form.js keeps these hidden inputs up to date on every input event. An
+		 * embedded form does it once, right before the data is collected, which
+		 * also covers values that never fired an event (browser autofill).
+		 * The rules for combining are the same as in form.js.
+		 *
+		 * @since 1.6.0
+		 * @param {HTMLFormElement} form Form element
+		 */
+		syncCompositeFields: function(form) {
+			var each = function(root, selector, callback) {
+				Array.prototype.forEach.call(root.querySelectorAll(selector), callback);
+			};
+			var digits = function(input) {
+				return input ? String(input.value).replace(/[^0-9]/g, '') : '';
+			};
+
+			// Phone number in three boxes: part1-part2-part3
+			each(form, '.fplant-tel-split', function(container) {
+				var wrapper = container.closest('.fplant-field-tel');
+				var hidden = wrapper ? wrapper.querySelector('.fplant-tel-value') : null;
+				if (!hidden) return;
+
+				var parts = [
+					digits(container.querySelector('.fplant-tel-part1')),
+					digits(container.querySelector('.fplant-tel-part2')),
+					digits(container.querySelector('.fplant-tel-part3'))
+				];
+				hidden.value = (parts[0] || parts[1] || parts[2]) ? parts.join('-') : '';
+			});
+
+			// Postal code in two boxes (the standalone field and the one inside an address field)
+			each(form, '.fplant-postal-code-split', function(container) {
+				var wrapper = container.closest('.fplant-field-postal-code, .fplant-address-postal-code');
+				var hidden = wrapper ? wrapper.querySelector('.fplant-postal-code-value, .fplant-address-postal-code-value') : null;
+				if (!hidden) return;
+
+				var part1 = digits(container.querySelector('.fplant-postal-code-part1'));
+				var part2 = digits(container.querySelector('.fplant-postal-code-part2'));
+				hidden.value = (part1 && part2) ? part1 + '-' + part2 : part1;
+			});
+
+			// Date as year / month / day dropdowns: only a complete date counts
+			each(form, '.fplant-field-date-select', function(group) {
+				var year = group.querySelector('.fplant-date-select-year');
+				var month = group.querySelector('.fplant-date-select-month');
+				var day = group.querySelector('.fplant-date-select-day');
+				var hidden = group.querySelector('.fplant-date-select-value');
+				if (!year || !month || !day || !hidden) return;
+
+				hidden.value = (year.value && month.value && day.value) ? year.value + '-' + month.value + '-' + day.value : '';
+			});
+
+			// Name / kana in separate boxes: the parts in DOM order, joined by a space
+			each(form, '.fplant-field-name-parts, .fplant-field-name-kana', function(group) {
+				var hidden = group.querySelector('.fplant-name-parts-value');
+				if (!hidden) return;
+
+				var parts = [];
+				each(group, '.fplant-name-input', function(input) {
+					var value = String(input.value).trim();
+					if (value) {
+						parts.push(value);
+					}
+				});
+				hidden.value = parts.join(' ');
+			});
 		},
 
 		/**
@@ -1174,13 +1390,18 @@
 						var fields = formInfo.target.querySelectorAll('[name="' + fieldName + '"], [name="' + fieldName + '[]"]');
 						var lastField = fields[fields.length - 1];
 						if (lastField) {
+							// Checkbox / radio / acceptance inputs sit inside a <label>, so
+							// "after the last input" would put the error inside the last
+							// choice. Insert after the wrapper of the whole choice list.
+							var anchor = lastField.closest('.fplant-field-checkbox, .fplant-field-radio, .fplant-field-acceptance, .fplant-field-prefecture') || lastField;
 							// Reuse existing dynamic error element if present
-							var dynamicError = lastField.nextElementSibling;
+							var dynamicError = anchor.nextElementSibling;
 							if (!dynamicError || !dynamicError.classList.contains('fplant-field-error-dynamic')) {
 								dynamicError = document.createElement('div');
-								dynamicError.className = 'fplant-field-error fplant-field-error-dynamic';
+								dynamicError.className = 'fplant-field-error fplant-field-error-dynamic'
+									+ (formInfo.target.querySelector('.fplant-form-wrapper.mw_wp_form') ? ' error' : '');
 								dynamicError.setAttribute('data-field-error', fieldName);
-								lastField.insertAdjacentElement('afterend', dynamicError);
+								anchor.insertAdjacentElement('afterend', dynamicError);
 							}
 							dynamicError.textContent = errors[fieldName];
 							dynamicError.style.display = 'block';
@@ -1252,6 +1473,7 @@
 			if (form) {
 				form.style.display = 'none';
 			}
+			this.setCompatState(formId, 'complete');
 
 			if (isHtml) {
 				// Show custom completion page HTML (same behavior as form.js)

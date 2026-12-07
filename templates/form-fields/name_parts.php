@@ -13,6 +13,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 
+// 'fplant-field-error', plus MW WP Form's 'error' class in its compatibility mode.
+$fplant_error_class = FPLANT_Field_Manager::get_error_class( isset( $form_settings ) ? $form_settings : array() );
+
 $fplant_field_name  = esc_attr( $field['name'] );
 $fplant_field_id    = ! empty( $field['custom_id'] ) ? esc_attr( $field['custom_id'] ) : 'fplant-field-' . $fplant_field_name;
 $fplant_field_class = 'fplant-field fplant-field-name-parts';
@@ -100,7 +103,7 @@ if ( ! empty( $value ) && '1' !== $fplant_name_format ) {
 					placeholder="<?php echo esc_attr( $fplant_name_placeholders[ $fplant_part_key ] ); ?>"
 				<?php endif; ?>
 			>
-			<div class="fplant-field-error fplant-name-sub-error" data-field-error="<?php echo esc_attr( $fplant_field_name . '.' . $fplant_part_key ); ?>" style="display: none;"></div>
+			<div class="<?php echo esc_attr( $fplant_error_class ); ?> fplant-name-sub-error" data-field-error="<?php echo esc_attr( $fplant_field_name . '.' . $fplant_part_key ); ?>" style="display: none;"></div>
 		</div>
 	<?php $fplant_first_part = false; ?>
 	<?php endforeach; ?>

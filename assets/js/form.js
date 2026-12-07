@@ -156,6 +156,12 @@
 			this.useConfirmation = form.dataset.useConfirmation === 'true' || form.dataset.useConfirmation === '1';
 			this.isConfirmationStep = false;
 			this.confirmation = null;
+			// MW WP Form compatibility mode (form setting): the wrapper carries
+			// MW's classes, and setCompatState() keeps its state class current.
+			this.wrapper = form.closest('.fplant-form-wrapper');
+			this.compatMode = !!(this.wrapper && this.wrapper.classList.contains('mw_wp_form'));
+			// "Button tag" form setting: <input type="submit"> instead of <button>.
+			this.buttonTag = form.dataset.buttonTag === 'input' ? 'input' : 'button';
 			// i18n messages
 			this.i18n = (window.fplantData && window.fplantData.i18n) ? window.fplantData.i18n : {};
 			// CAPTCHA settings
@@ -184,6 +190,14 @@
 			}, true);
 
 			this.form.addEventListener('change', (e) => {
+				// Full-width → half-width alphanumerics (convert_halfwidth field
+				// setting). Done first so everything below sees the converted value.
+				if (this.wantsHalfwidth(e.target)) {
+					const converted = WPFPLANTFormHandler.toHalfwidthAlphanumeric(e.target.value);
+					if (converted !== e.target.value) {
+						e.target.value = converted;
+					}
+				}
 				if (e.target.matches('input[type="checkbox"], input[type="radio"], input[type="file"]')) {
 					this.handleFieldChange(e);
 				}
@@ -675,6 +689,7 @@
 
 			// Clear error messages
 			this.clearMessages();
+			this.setCompatState('input');
 
 			// Run client-side validation
 			if (!this.validateForm()) {
@@ -723,6 +738,22 @@
 				}
 			});
 
+			// Text the browser cannot turn into a value, where validateField() did
+			// not report it above: inputs outside a field group (HTML template
+			// layout) and inputs of extension field types.
+			const badInputErrors = this.collectBadInputErrors();
+			const unreportedErrors = {};
+			Object.keys(badInputErrors).forEach((name) => {
+				if (!fieldErrors[name]) {
+					unreportedErrors[name] = badInputErrors[name];
+					fieldErrors[name] = badInputErrors[name];
+				}
+			});
+			if (Object.keys(unreportedErrors).length > 0) {
+				isValid = false;
+				this.showFieldErrors(unreportedErrors);
+			}
+
 			// If there are errors
 			if (!isValid) {
 				// Only show error list if [fplant_errors] exists
@@ -733,10 +764,7 @@
 				// Scroll to first error field
 				const firstError = this.form.querySelector('.fplant-field-error[style*="block"]');
 				if (firstError) {
-					const fieldGroup = firstError.closest('.fplant-field-group');
-					if (fieldGroup) {
-						this.scrollToMessage(fieldGroup);
-					}
+					this.scrollToMessage(this.getErrorScrollTarget(firstError));
 				}
 
 				// Dispatched after the errors are on screen, whether or not the
@@ -942,6 +970,37 @@
 		// cancelable fplant:validateField hook runs. detail.value carries the
 		// structured value from getFormData(); detail.field is null because there
 		// is no single input that represents the field.
+		/**
+		 * Inputs whose typed text the browser cannot turn into a value: letters
+		 * in a number input, a half-typed date or time. They report an empty
+		 * value, and because the form is rendered with novalidate the browser no
+		 * longer stops the submission, so the text would be dropped without a
+		 * word. The messages come from the server (data-bad-input-messages).
+		 *
+		 * @param {Element} [root] Limit the search to this element (default: the form).
+		 * @return {Object} Field name => message.
+		 */
+		collectBadInputErrors(root) {
+			const errors = {};
+			let messages = {};
+			try {
+				messages = JSON.parse(this.form.dataset.badInputMessages || '{}') || {};
+			} catch (e) {
+				messages = {};
+			}
+
+			(root || this.form).querySelectorAll('input').forEach((input) => {
+				if (!input.name || input.disabled || !input.validity || !input.validity.badInput) {
+					return;
+				}
+				if (!errors[input.name]) {
+					errors[input.name] = messages[input.name] || messages[''] || fplantData.i18n.validationError;
+				}
+			});
+
+			return errors;
+		}
+
 		validateExtensionField(fieldName, group, errorContainer, standaloneErrors) {
 			const eventDetail = {
 				fieldName: fieldName,
@@ -1033,10 +1092,12 @@
 			const firstField = fields[0];
 			const fieldType = firstField.getAttribute('type') || firstField.tagName.toLowerCase();
 			let value = null;
-			let errorMessage = null;
+			// Text the browser cannot turn into a value reads as empty: report it
+			// as a format error rather than "required" (or nothing at all).
+			let errorMessage = this.collectBadInputErrors(group)[fieldName] || null;
 
 			// Required field validation
-			if (isRequired) {
+			if (!errorMessage && isRequired) {
 				// Get custom validation message
 				const customMessage = this.getCustomValidationMessage(fieldName);
 
@@ -1359,13 +1420,17 @@
 					const fields = this.form.querySelectorAll('[name="' + fieldName + '"], [name="' + fieldName + '[]"]');
 					const lastField = fields[fields.length - 1];
 					if (lastField) {
+						// Checkbox / radio / acceptance inputs sit inside a <label>, so
+						// "after the last input" would put the error inside the last
+						// choice. Insert after the wrapper of the whole choice list.
+						const anchor = lastField.closest('.fplant-field-checkbox, .fplant-field-radio, .fplant-field-acceptance, .fplant-field-prefecture') || lastField;
 						// Reuse existing dynamically added error element if present
-						let dynamicError = lastField.nextElementSibling;
+						let dynamicError = anchor.nextElementSibling;
 						if (!dynamicError || !dynamicError.classList.contains('fplant-field-error-dynamic')) {
 							dynamicError = document.createElement('div');
-							dynamicError.className = 'fplant-field-error fplant-field-error-dynamic';
+							dynamicError.className = 'fplant-field-error fplant-field-error-dynamic' + (this.compatMode ? ' error' : '');
 							dynamicError.dataset.fieldError = fieldName;
-							lastField.insertAdjacentElement('afterend', dynamicError);
+							anchor.insertAdjacentElement('afterend', dynamicError);
 						}
 						dynamicError.textContent = fieldErrors[fieldName];
 						dynamicError.style.display = 'block';
@@ -1376,8 +1441,7 @@
 			// Scroll to first error field
 			const firstError = this.form.querySelector('.fplant-field-error[style*="block"]');
 			if (firstError) {
-				const fieldGroup = firstError.closest('.fplant-field-group');
-				this.scrollToMessage(fieldGroup || firstError);
+				this.scrollToMessage(this.getErrorScrollTarget(firstError));
 			}
 		}
 
@@ -1398,18 +1462,23 @@
 			this.confirmation.innerHTML = confirmationHtml;
 			this.form.insertAdjacentElement('afterend', this.confirmation);
 			this.form.style.display = 'none';
+			this.setCompatState('confirm');
 
-			// Set up event listeners for confirmation screen buttons
+			// Set up event listeners for confirmation screen buttons. With the
+			// "input" button tag these are <input type="submit">: they sit outside
+			// the form, but never let a click submit anything on its own.
 			const backButton = this.confirmation.querySelector('.fplant-back-button');
 			if (backButton) {
-				backButton.addEventListener('click', () => {
+				backButton.addEventListener('click', (e) => {
+					e.preventDefault();
 					this.hideConfirmation();
 				});
 			}
 
 			const submitButton = this.confirmation.querySelector('.fplant-confirm-submit-button');
 			if (submitButton) {
-				submitButton.addEventListener('click', () => {
+				submitButton.addEventListener('click', (e) => {
+					e.preventDefault();
 					// Set confirmation step to true before executing submission
 					this.isConfirmationStep = true;
 					// Execute submission while keeping confirmation screen (removed on completion)
@@ -1451,6 +1520,7 @@
 				this.confirmation = null;
 			}
 			this.form.style.display = '';
+			this.setCompatState('input');
 
 			// Dispatch confirmationHide event
 			this.dispatchFplantEvent('fplant:confirmationHide', {
@@ -1616,7 +1686,7 @@
 			container.style.marginBottom = '15px';
 
 			// Insert before submit button
-			const submitButton = parentElement.querySelector('.fplant-confirm-submit-button, .fplant-submit-button, button[type="submit"]');
+			const submitButton = parentElement.querySelector('.fplant-confirm-submit-button, .fplant-submit-button, button[type="submit"], input[type="submit"]');
 			const footer = parentElement.querySelector('.fplant-confirmation-footer');
 			if (footer) {
 				footer.parentNode.insertBefore(container, footer);
@@ -1691,7 +1761,7 @@
 			container.style.marginBottom = '15px';
 
 			// Insert before submit button
-			const submitButton = parentElement.querySelector('.fplant-confirm-submit-button, .fplant-submit-button, button[type="submit"]');
+			const submitButton = parentElement.querySelector('.fplant-confirm-submit-button, .fplant-submit-button, button[type="submit"], input[type="submit"]');
 			const footer = parentElement.querySelector('.fplant-confirmation-footer');
 			if (footer) {
 				footer.parentNode.insertBefore(container, footer);
@@ -1860,7 +1930,7 @@
 				}
 
 				// Escape value then convert newlines to <br>
-				const escapedValue = this.escapeHtml(fieldValue || '-');
+				const escapedValue = this.escapeHtml(fieldValue || this.getConfirmEmptyText());
 				const displayValue = escapedValue.replace(/\n/g, '<br>');
 
 				html += `
@@ -2186,6 +2256,7 @@
 
 			// Show form
 			this.form.style.display = '';
+			this.setCompatState('complete');
 
 			const successEl = this.form.querySelector('.fplant-success');
 			if (successEl) {
@@ -2206,6 +2277,7 @@
 
 			// Hide form
 			this.form.style.display = 'none';
+			this.setCompatState('complete');
 
 			// Show custom success page
 			const customPage = document.createElement('div');
@@ -2223,6 +2295,7 @@
 				this.confirmation.remove();
 				this.confirmation = null;
 				this.form.style.display = '';
+				this.setCompatState('input');
 			}
 
 			const errorsEl = this.form.querySelector('.fplant-errors');
@@ -2287,6 +2360,20 @@
 			});
 		}
 
+		// MW WP Form compatibility mode: mirror MW's state class on the wrapper
+		// (mw_wp_form_input / mw_wp_form_confirm + mw_wp_form_preview /
+		// mw_wp_form_complete) so theme CSS written for MW WP Form keeps applying.
+		setCompatState(state) {
+			if (!this.compatMode) {
+				return;
+			}
+			this.wrapper.classList.remove('mw_wp_form_input', 'mw_wp_form_confirm', 'mw_wp_form_preview', 'mw_wp_form_complete');
+			this.wrapper.classList.add('mw_wp_form_' + state);
+			if (state === 'confirm') {
+				this.wrapper.classList.add('mw_wp_form_preview');
+			}
+		}
+
 		setLoading(loading) {
 			if (loading) {
 				this.form.classList.add('fplant-loading');
@@ -2306,13 +2393,72 @@
 			this.dispatchFplantEvent('fplant:loading', { loading: loading });
 		}
 
+		// Text shown on the client-built confirmation screen for a field left
+		// empty (confirmation_empty_text form setting; "-" when not provided).
+		getConfirmEmptyText() {
+			const text = this.form.dataset.confirmationEmptyText;
+			return text === undefined ? '-' : text;
+		}
+
+		// True when the input's field asks for full-width → half-width conversion.
+		// The class comes from the bundled field templates; the config lookup
+		// covers themes that override a field template.
+		wantsHalfwidth(input) {
+			if (!input.matches('input')) {
+				return false;
+			}
+			if (input.classList.contains('fplant-convert-halfwidth')) {
+				return true;
+			}
+			const name = input.getAttribute('name');
+			const cfg = window.fplantFieldsConfig && window.fplantFieldsConfig[this.formId];
+			if (!name || !Array.isArray(cfg)) {
+				return false;
+			}
+			const field = cfg.find(f => f && f.name === name);
+			return !!(field && field.convert_halfwidth && ['text', 'email', 'url'].indexOf(field.type) !== -1);
+		}
+
+		// Full-width A-Z, a-z, 0-9 → half-width. Same range as the server-side
+		// FPLANT_Submission_Manager::to_halfwidth_alphanumeric().
+		static toHalfwidthAlphanumeric(text) {
+			return String(text).replace(/[\uFF10-\uFF19\uFF21-\uFF3A\uFF41-\uFF5A]/g, (ch) => {
+				return String.fromCharCode(ch.charCodeAt(0) - 0xFEE0);
+			});
+		}
+
 		scrollToMessage(element) {
 			if (!element) return;
+			// Leave room above the target (fixed headers etc.) with scroll-margin-top,
+			// so the offset is part of the one smooth scroll. A follow-up scrollBy()
+			// cancels a smooth scroll that is still running and leaves the page where
+			// it was. Set from JS because the "none" design loads no stylesheet; a
+			// theme can override the offset with its own scroll-margin-top.
+			if (parseFloat(window.getComputedStyle(element).scrollMarginTop) === 0) {
+				element.style.scrollMarginTop = '100px';
+			}
 			element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-			// Adjust offset (for fixed headers, etc.)
-			setTimeout(() => {
-				window.scrollBy(0, -100);
-			}, 100);
+		}
+
+		// Element to scroll to for a visible field error. The field group when the
+		// default layout provides one; otherwise (HTML template) the first input of
+		// that field, because the error sits below the inputs and scrolling to it
+		// would push them above the viewport.
+		getErrorScrollTarget(errorEl) {
+			const fieldGroup = errorEl.closest('.fplant-field-group');
+			if (fieldGroup) {
+				return fieldGroup;
+			}
+			const fieldName = errorEl.dataset.fieldError ? errorEl.dataset.fieldError.split('.')[0] : '';
+			if (fieldName) {
+				const input = Array.from(this.form.elements).find((el) => {
+					return el.type !== 'hidden' && (el.name === fieldName || el.name === fieldName + '[]' || el.name.indexOf(fieldName + '[') === 0);
+				});
+				if (input) {
+					return input;
+				}
+			}
+			return errorEl;
 		}
 
 		escapeHtml(text) {
@@ -2533,13 +2679,22 @@
 				classList += ' ' + this.escapeHtml(customClass);
 			}
 
-			let html = '<button type="button" class="' + classList + '"';
-			if (customId) {
-				html += ' id="' + this.escapeHtml(customId) + '"';
+			let attrs = '';
+			// MW WP Form compatibility mode: MW names its back button.
+			if (this.compatMode && baseClass === 'fplant-back-button') {
+				attrs += ' name="submitBack"';
 			}
-			html += '>' + this.escapeHtml(text) + '</button>';
+			attrs += ' class="' + classList + '"';
+			if (customId) {
+				attrs += ' id="' + this.escapeHtml(customId) + '"';
+			}
 
-			return html;
+			// "Button tag" form setting (same output as FPLANT_Field_Manager::render_button()).
+			if (this.buttonTag === 'input') {
+				return '<input type="submit"' + attrs + ' value="' + this.escapeHtml(text).replace(/"/g, '&quot;') + '">';
+			}
+
+			return '<button type="button"' + attrs + '>' + this.escapeHtml(text) + '</button>';
 		}
 
 		buildAllFieldsHtml(formData) {
@@ -2592,7 +2747,7 @@
 				}
 
 				// Escape value then convert newlines to <br>
-				const escapedValue = this.escapeHtml(fieldValue || '-');
+				const escapedValue = this.escapeHtml(fieldValue || this.getConfirmEmptyText());
 				const displayValue = escapedValue.replace(/\n/g, '<br>');
 
 				fieldsHtml += `

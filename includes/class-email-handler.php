@@ -414,11 +414,15 @@ class FPLANT_Email_Handler {
 			$text            = str_replace( '{all_fields}', $escape ? nl2br( esc_html( $all_fields_text ) ) : $all_fields_text, $text );
 		}
 
+		// Address fields store their parts as {name}_{part}; the field tags below
+		// output those parts on one line under the field's own name.
+		$tag_data = self::with_address_values( $data, $form );
+
 		// Process {field:fieldname} tag
 		preg_match_all( '/\{field:([^\}]+)\}/', $text, $matches );
 		if ( ! empty( $matches[1] ) ) {
 			foreach ( $matches[1] as $field_name ) {
-				$value = isset( $data[ $field_name ] ) ? $data[ $field_name ] : '';
+				$value = isset( $tag_data[ $field_name ] ) ? $tag_data[ $field_name ] : '';
 
 				// Mask password / translate acceptance field values in email
 				if ( ! empty( $form['fields'] ) && is_string( $value ) && ! empty( $value ) ) {
@@ -457,7 +461,7 @@ class FPLANT_Email_Handler {
 		}
 
 		// Replace field values (for backward compatibility)
-		foreach ( $data as $key => $value ) {
+		foreach ( $tag_data as $key => $value ) {
 			// Use filename only for file fields
 			if ( is_array( $value ) && isset( $value['filename'] ) ) {
 				$value = $value['filename'];
@@ -517,7 +521,8 @@ class FPLANT_Email_Handler {
 	 * @return string
 	 */
 	private static function generate_all_fields_text( $data, $form, $mask_password = false, $context = 'email', $submission_id = 0 ) {
-		$lines = array();
+		$lines  = array();
+		$values = self::with_address_values( $data, $form );
 
 		foreach ( self::get_display_fields( $data, $form, $context ) as $field ) {
 			if ( 'hidden' === $field['type'] || FPLANT_Field_Manager::is_layout_type( $field['type'] ) ) {
@@ -530,7 +535,7 @@ class FPLANT_Email_Handler {
 				continue;
 			}
 
-			$value = isset( $data[ $field['name'] ] ) ? $data[ $field['name'] ] : '';
+			$value = isset( $values[ $field['name'] ] ) ? $values[ $field['name'] ] : '';
 
 			// Mask password field value in email (always on completion screens)
 			if ( 'password' === $field['type'] && ( $mask_password || ! empty( $field['password_mask_email'] ) ) && ! empty( $value ) && is_string( $value ) ) {
@@ -573,6 +578,7 @@ class FPLANT_Email_Handler {
 	 */
 	private function generate_default_message( $data, $form, $submission_id = 0 ) {
 		$message = __( 'The following submission was received:', 'form-plant' ) . "\n\n";
+		$values  = self::with_address_values( $data, $form );
 
 		foreach ( self::get_display_fields( $data, $form ) as $field ) {
 			if ( 'hidden' === $field['type'] || FPLANT_Field_Manager::is_layout_type( $field['type'] ) ) {
@@ -585,7 +591,7 @@ class FPLANT_Email_Handler {
 				continue;
 			}
 
-			$value = isset( $data[ $field['name'] ] ) ? $data[ $field['name'] ] : '';
+			$value = isset( $values[ $field['name'] ] ) ? $values[ $field['name'] ] : '';
 
 			// Mask password field value in email
 			if ( 'password' === $field['type'] && ! empty( $field['password_mask_email'] ) && ! empty( $value ) && is_string( $value ) ) {
@@ -627,6 +633,7 @@ class FPLANT_Email_Handler {
 	private function generate_default_user_message( $data, $form, $submission_id = 0 ) {
 		$message = __( 'Thank you for your inquiry.', 'form-plant' ) . "\n";
 		$message .= __( 'We have received the following:', 'form-plant' ) . "\n\n";
+		$values   = self::with_address_values( $data, $form );
 
 		foreach ( self::get_display_fields( $data, $form ) as $field ) {
 			if ( 'hidden' === $field['type'] || FPLANT_Field_Manager::is_layout_type( $field['type'] ) ) {
@@ -639,7 +646,7 @@ class FPLANT_Email_Handler {
 				continue;
 			}
 
-			$value = isset( $data[ $field['name'] ] ) ? $data[ $field['name'] ] : '';
+			$value = isset( $values[ $field['name'] ] ) ? $values[ $field['name'] ] : '';
 
 			// Mask password field value in email
 			if ( 'password' === $field['type'] && ! empty( $field['password_mask_email'] ) && ! empty( $value ) && is_string( $value ) ) {
@@ -678,6 +685,36 @@ class FPLANT_Email_Handler {
 		$fields = apply_filters( 'fplant_display_fields', $form['fields'], $data, $form, $context );
 
 		return is_array( $fields ) ? $fields : $form['fields'];
+	}
+
+	/**
+	 * Submission data with the one-line value of each address field added
+	 * under the field's own name.
+	 *
+	 * An address is stored part by part as {name}_{part}, so reading the data by
+	 * field name finds nothing. The copy returned here is only for reading
+	 * values; filters keep receiving the data as stored.
+	 *
+	 * @since 1.6.0
+	 * @param array $data Submission data.
+	 * @param array $form Form data.
+	 * @return array
+	 */
+	private static function with_address_values( $data, $form ) {
+		if ( ! is_array( $data ) || empty( $form['fields'] ) || ! is_array( $form['fields'] ) ) {
+			return $data;
+		}
+
+		foreach ( $form['fields'] as $field ) {
+			if ( ! is_array( $field ) || ! isset( $field['type'], $field['name'] ) || 'address' !== $field['type'] ) {
+				continue;
+			}
+			if ( ! isset( $data[ $field['name'] ] ) ) {
+				$data[ $field['name'] ] = FPLANT_Field_Manager::address_display_value( $field, $data );
+			}
+		}
+
+		return $data;
 	}
 
 	/**

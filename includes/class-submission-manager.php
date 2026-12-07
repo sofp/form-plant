@@ -89,6 +89,9 @@ class FPLANT_Submission_Manager {
 		// Expand address composite field sub-values into individual keys
 		$data = self::expand_address_fields( $data, $form['fields'] );
 
+		// Full-width → half-width alphanumerics for fields that ask for it
+		$data = self::convert_halfwidth_fields( $data, $form['fields'] );
+
 		// Hook: before submission (suppressed in preview so third-party
 		// integrations see no side effects from editor test runs)
 		if ( ! $is_preview ) {
@@ -652,6 +655,9 @@ class FPLANT_Submission_Manager {
 		// Expand address composite field sub-values
 		$data = self::expand_address_fields( $data, $form['fields'] );
 
+		// Full-width → half-width alphanumerics for fields that ask for it
+		$data = self::convert_halfwidth_fields( $data, $form['fields'] );
+
 		// Run validation
 		$validator = new FPLANT_Validator();
 		$validation_result = $validator->validate( $form['fields'], $data, $form_id );
@@ -758,7 +764,9 @@ class FPLANT_Submission_Manager {
 					break;
 
 				case 'number':
-					$sanitized[ $field_name ] = floatval( $value );
+					// A number field left empty stays empty: floatval( '' ) would
+					// store (and mail) 0 for a field the visitor never filled in.
+					$sanitized[ $field_name ] = ( is_scalar( $value ) && '' === trim( (string) $value ) ) ? '' : floatval( $value );
 					break;
 
 				case 'textarea':
@@ -976,7 +984,15 @@ class FPLANT_Submission_Manager {
 
 				foreach ( $form['fields'] as $field ) {
 					if ( ! FPLANT_Field_Manager::is_layout_type( $field['type'] ) ) {
-						$value = isset( $submission['data'][ $field['name'] ] ) ? $submission['data'][ $field['name'] ] : '';
+						if ( isset( $submission['data'][ $field['name'] ] ) ) {
+							$value = $submission['data'][ $field['name'] ];
+						} elseif ( 'address' === $field['type'] && is_array( $submission['data'] ) ) {
+							// An address is stored part by part ({name}_{part}), with nothing
+							// under its own name: export the parts on one line.
+							$value = FPLANT_Field_Manager::address_display_value( $field, $submission['data'] );
+						} else {
+							$value = '';
+						}
 
 						// Acceptance stores '1'; export the shared wording instead.
 						if ( 'acceptance' === $field['type'] && ! empty( $value ) ) {
@@ -1854,13 +1870,20 @@ class FPLANT_Submission_Manager {
 		$use_custom_template = ! empty( $settings['use_confirmation_template'] );
 		$custom_template     = isset( $settings['confirmation_template'] ) ? $settings['confirmation_template'] : '';
 
-		if ( $use_custom_template && ! empty( $custom_template ) ) {
-			// Use custom HTML template.
-			return $this->render_custom_confirmation_template( $form, $data, $custom_template );
-		}
+		// Text for fields left empty, read by the confirm-fields templates.
+		FPLANT_Field_Manager::set_confirm_empty_text( $settings );
 
-		// Use default template.
-		return $this->render_default_confirmation( $form, $data );
+		try {
+			if ( $use_custom_template && ! empty( $custom_template ) ) {
+				// Use custom HTML template.
+				return $this->render_custom_confirmation_template( $form, $data, $custom_template );
+			}
+
+			// Use default template.
+			return $this->render_default_confirmation( $form, $data );
+		} finally {
+			FPLANT_Field_Manager::set_confirm_empty_text( null );
+		}
 	}
 
 	/**
@@ -1949,7 +1972,7 @@ class FPLANT_Submission_Manager {
 		$html = $this->replace_value_shortcodes( $html, $form, $data, $filenames );
 
 		// Replace button shortcodes.
-		$html = $this->replace_button_shortcodes( $html, $settings );
+		$html = FPLANT_Field_Manager::replace_confirmation_button_tags( $html, $settings );
 
 		return $html;
 	}
@@ -2031,88 +2054,13 @@ class FPLANT_Submission_Manager {
 				$filename = isset( $filenames[ $field_name ] ) ? $filenames[ $field_name ] : '';
 
 				// Render the field value using confirm-fields/{type}.php template.
-				$field_html = $field_manager->render_confirm_field( $field, $value, $filename );
+				$field_html = $field_manager->render_confirm_field( $field, $value, $filename, $data );
 				$html       = str_replace( $shortcode, $field_html, $html );
 			} else {
 				// Field not found, remove the shortcode.
 				$html = str_replace( $shortcode, '', $html );
 			}
 		}
-
-		return $html;
-	}
-
-	/**
-	 * Replace button shortcodes
-	 *
-	 * @param string $html     HTML template.
-	 * @param array  $settings Form settings.
-	 * @return string HTML with shortcodes replaced.
-	 */
-	private function replace_button_shortcodes( $html, $settings ) {
-		// Default values.
-		$back_text    = isset( $settings['confirmation_back_text'] ) && '' !== $settings['confirmation_back_text']
-			? $settings['confirmation_back_text']
-			: __( 'Back', 'form-plant' );
-		$back_class   = isset( $settings['confirmation_back_class'] ) ? $settings['confirmation_back_class'] : '';
-		$back_id      = isset( $settings['confirmation_back_id'] ) ? $settings['confirmation_back_id'] : '';
-		$submit_text  = isset( $settings['confirmation_submit_text'] ) && '' !== $settings['confirmation_submit_text']
-			? $settings['confirmation_submit_text']
-			: __( 'Submit', 'form-plant' );
-		$submit_class = isset( $settings['confirmation_submit_class'] ) ? $settings['confirmation_submit_class'] : '';
-		$submit_id    = isset( $settings['confirmation_submit_id'] ) ? $settings['confirmation_submit_id'] : '';
-
-		// Replace [fplant_back] or [fplant_back text="..." class="..." id="..."].
-		$html = preg_replace_callback(
-			'/\[fplant_back(?:\s+([^\]]*))?\]/',
-			function ( $matches ) use ( $back_text, $back_class, $back_id ) {
-				$attrs = isset( $matches[1] ) ? $matches[1] : '';
-				$text  = $back_text;
-				$class = $back_class;
-				$id    = $back_id;
-
-				// Parse attributes.
-				if ( preg_match( '/text="([^"]*)"/', $attrs, $m ) ) {
-					$text = $m[1];
-				}
-				if ( preg_match( '/class="([^"]*)"/', $attrs, $m ) ) {
-					$class = $m[1];
-				}
-				if ( preg_match( '/id="([^"]*)"/', $attrs, $m ) ) {
-					$id = $m[1];
-				}
-
-				$id_attr = ! empty( $id ) ? ' id="' . esc_attr( $id ) . '"' : '';
-				return '<button type="button" class="fplant-back-button ' . esc_attr( $class ) . '"' . $id_attr . '>' . esc_html( $text ) . '</button>';
-			},
-			$html
-		);
-
-		// Replace [fplant_confirm_submit] or [fplant_confirm_submit text="..." class="..." id="..."].
-		$html = preg_replace_callback(
-			'/\[fplant_confirm_submit(?:\s+([^\]]*))?\]/',
-			function ( $matches ) use ( $submit_text, $submit_class, $submit_id ) {
-				$attrs = isset( $matches[1] ) ? $matches[1] : '';
-				$text  = $submit_text;
-				$class = $submit_class;
-				$id    = $submit_id;
-
-				// Parse attributes.
-				if ( preg_match( '/text="([^"]*)"/', $attrs, $m ) ) {
-					$text = $m[1];
-				}
-				if ( preg_match( '/class="([^"]*)"/', $attrs, $m ) ) {
-					$class = $m[1];
-				}
-				if ( preg_match( '/id="([^"]*)"/', $attrs, $m ) ) {
-					$id = $m[1];
-				}
-
-				$id_attr = ! empty( $id ) ? ' id="' . esc_attr( $id ) . '"' : '';
-				return '<button type="button" class="fplant-confirm-submit-button ' . esc_attr( $class ) . '"' . $id_attr . '>' . esc_html( $text ) . '</button>';
-			},
-			$html
-		);
 
 		return $html;
 	}
@@ -2436,5 +2384,70 @@ class FPLANT_Submission_Manager {
 		}
 
 		return $data;
+	}
+
+	/**
+	 * Types whose value can be converted from full-width to half-width
+	 * alphanumerics (the convert_halfwidth field setting).
+	 *
+	 * @since 1.6.0
+	 * @return string[]
+	 */
+	public static function get_halfwidth_field_types() {
+		return array( 'text', 'email', 'url' );
+	}
+
+	/**
+	 * Convert full-width alphanumerics to half-width for fields that ask for it.
+	 *
+	 * The form script does the same on the change event; this is the server-side
+	 * counterpart for values that never fired one (autofill, no JavaScript). It
+	 * runs before validation so a full-width email address is judged after the
+	 * conversion. Only A-Z, a-z and 0-9 are converted, as MW WP Form does.
+	 *
+	 * @since 1.6.0
+	 * @param array $data   Submitted form data.
+	 * @param array $fields Form field definitions.
+	 * @return array Data with the converted values.
+	 */
+	public static function convert_halfwidth_fields( $data, $fields ) {
+		foreach ( $fields as $field ) {
+			if ( empty( $field['convert_halfwidth'] ) || ! isset( $field['name'], $field['type'] ) ) {
+				continue;
+			}
+			if ( ! in_array( $field['type'], self::get_halfwidth_field_types(), true ) ) {
+				continue;
+			}
+			$name = $field['name'];
+			if ( isset( $data[ $name ] ) && is_string( $data[ $name ] ) && '' !== $data[ $name ] ) {
+				$data[ $name ] = self::to_halfwidth_alphanumeric( $data[ $name ] );
+			}
+		}
+
+		return $data;
+	}
+
+	/**
+	 * Convert full-width A-Z, a-z and 0-9 to their half-width forms.
+	 *
+	 * @since 1.6.0
+	 * @param string $value Text.
+	 * @return string
+	 */
+	public static function to_halfwidth_alphanumeric( $value ) {
+		static $map = null;
+
+		if ( null === $map ) {
+			$map = array();
+			foreach ( array_merge( range( 0x30, 0x39 ), range( 0x41, 0x5A ), range( 0x61, 0x7A ) ) as $ascii ) {
+				// Full-width forms sit exactly 0xFEE0 above their ASCII counterparts
+				// (U+FF10-FF19, U+FF21-FF3A, U+FF41-FF5A): 3-byte UTF-8 sequences.
+				$code                = $ascii + 0xFEE0;
+				$full_width          = chr( 0xE0 | ( $code >> 12 ) ) . chr( 0x80 | ( ( $code >> 6 ) & 0x3F ) ) . chr( 0x80 | ( $code & 0x3F ) );
+				$map[ $full_width ] = chr( $ascii );
+			}
+		}
+
+		return strtr( (string) $value, $map );
 	}
 }

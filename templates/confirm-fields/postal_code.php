@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $fplant_is_ja = ( 0 === strpos( get_locale(), 'ja' ) );
 
-if ( ! empty( $value ) ) {
+if ( ! FPLANT_Field_Manager::is_blank_value( $value ) ) {
 	$display_value = $value;
 	// Format with hyphen for Japanese postal codes
 	if ( $fplant_is_ja ) {
@@ -26,5 +26,5 @@ if ( ! empty( $value ) ) {
 	}
 	echo esc_html( $display_value );
 } else {
-	echo esc_html( '-' );
+	echo esc_html( FPLANT_Field_Manager::confirm_empty_text() );
 }

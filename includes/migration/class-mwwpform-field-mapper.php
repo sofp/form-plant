@@ -57,6 +57,7 @@ class FPLANT_MWWPForm_Field_Mapper {
 		switch ( $shortcode ) {
 			case 'mwform_text':
 				$field = $this->build_field( 'text', $attrs );
+				$field = $this->apply_halfwidth_conversion( $attrs, $field, false );
 				return $this->apply_size_attributes( $attrs, $field, 'text' );
 
 			case 'mwform_textarea':
@@ -65,6 +66,7 @@ class FPLANT_MWWPForm_Field_Mapper {
 
 			case 'mwform_email':
 				$field = $this->build_field( 'email', $attrs );
+				$field = $this->apply_halfwidth_conversion( $attrs, $field, true );
 				return $this->apply_size_attributes( $attrs, $field, 'email' );
 
 			case 'mwform_password':
@@ -79,6 +81,7 @@ class FPLANT_MWWPForm_Field_Mapper {
 
 			case 'mwform_url':
 				$field = $this->build_field( 'url', $attrs );
+				$field = $this->apply_halfwidth_conversion( $attrs, $field, true );
 				return $this->apply_size_attributes( $attrs, $field, 'url' );
 
 			case 'mwform_zip':
@@ -123,11 +126,15 @@ class FPLANT_MWWPForm_Field_Mapper {
 			case 'mwform_select':
 				$field            = $this->build_field( 'select', $attrs );
 				$field['options'] = $this->parse_children( $attrs );
+				$field['default'] = $this->map_choice_default( $attrs, $field['default'] );
+				// MW WP Form outputs only the choices, with the first one selected.
+				$field['hide_empty_option'] = true;
 				return $field;
 
 			case 'mwform_radio':
 				$field            = $this->build_field( 'radio', $attrs );
 				$field['options'] = $this->parse_children( $attrs );
+				$field['default'] = $this->map_choice_default( $attrs, $field['default'] );
 				$field['layout']  = ( ! empty( $attrs['vertically'] ) && 'true' === (string) $attrs['vertically'] )
 					? 'vertical'
 					: 'horizontal';
@@ -139,8 +146,25 @@ class FPLANT_MWWPForm_Field_Mapper {
 				$field['layout']  = ( ! empty( $attrs['vertically'] ) && 'true' === (string) $attrs['vertically'] )
 					? 'vertical'
 					: 'horizontal';
-				if ( isset( $attrs['separator'] ) && '' !== $attrs['separator'] ) {
-					$field['delimiter'] = $attrs['separator'];
+				// MW WP Form joins the checked values with "," unless a separator is given
+				// (Form Plant's own default is ", ").
+				$field['delimiter'] = ( isset( $attrs['separator'] ) && '' !== $attrs['separator'] )
+					? $attrs['separator']
+					: ',';
+				if ( '' !== $field['default'] ) {
+					// Form Plant checkboxes have no "checked by default" setting.
+					$this->logger->add_warning(
+						FPLANT_Migrator_Base::LEVEL_WARNING,
+						'checkbox_default_not_migrated',
+						sprintf(
+							/* translators: 1: field name, 2: the value attribute of the shortcode. */
+							__( 'The default selection (value="%2$s") of checkbox field "%1$s" was not migrated. Form Plant checkboxes start unchecked.', 'form-plant' ),
+							isset( $attrs['name'] ) ? $attrs['name'] : '',
+							$field['default']
+						),
+						array( 'name' => $attrs['name'] ?? '', 'value' => $field['default'] )
+					);
+					$field['default'] = '';
 				}
 				return $field;
 
@@ -250,58 +274,142 @@ class FPLANT_MWWPForm_Field_Mapper {
 			),
 		);
 
-		$this->maybe_warn_unsupported_attrs( $attrs, $original_name );
+		$this->maybe_warn_unsupported_attrs( $attrs, $original_name, $type );
 
 		return $field;
 	}
 
 	/**
-	 * Converts MW WP Form's children="A:1,B:2,C" attribute into a Form Plant options array.
+	 * Converts MW WP Form's children="1:Yes,2:No,Other" attribute into a Form Plant options array.
 	 *
+	 * In MW WP Form the part before ":" is the submitted value and the part after
+	 * it is the displayed text; "::" stands for a literal colon (see
+	 * MW_WP_Form_Abstract_Form_Field::get_children()). Unless post_raw="true",
+	 * MW WP Form puts the displayed text in the mail, while Form Plant puts the
+	 * option value there, so the displayed text is used for both.
+	 *
+	 * @since 1.6.0 Reads "value:label" the way MW WP Form does (it was read as "label:value").
 	 * @param array $attrs Shortcode attributes.
 	 * @return array<int, array{value:string,label:string}>
 	 */
 	private function parse_children( array $attrs ) {
-		$children = isset( $attrs['children'] ) ? trim( (string) $attrs['children'] ) : '';
-		if ( '' === $children ) {
-			return array();
-		}
-
 		$options = array();
-		$entries = explode( ',', $children );
-		foreach ( $entries as $entry ) {
-			$entry = trim( $entry );
-			if ( '' === $entry ) {
-				continue;
-			}
-			if ( false !== strpos( $entry, ':' ) ) {
-				list( $label, $value ) = array_map( 'trim', explode( ':', $entry, 2 ) );
-			} else {
-				$label = $entry;
-				$value = $entry;
-			}
+		foreach ( $this->split_children( $attrs ) as $child ) {
 			$options[] = array(
-				'value' => $value,
-				'label' => $label,
+				'value' => $this->is_post_raw( $attrs ) ? $child['key'] : $child['label'],
+				'label' => $child['label'],
 			);
 		}
 		return $options;
 	}
 
 	/**
+	 * Splits the children attribute into key / label pairs, as MW WP Form does.
+	 *
+	 * @since 1.6.0
+	 * @param array $attrs Shortcode attributes.
+	 * @return array<int, array{key:string,label:string}>
+	 */
+	private function split_children( array $attrs ) {
+		$children = isset( $attrs['children'] ) ? trim( (string) $attrs['children'] ) : '';
+		if ( '' === $children ) {
+			return array();
+		}
+
+		$placeholder = "\x00";
+		$pairs       = array();
+		foreach ( explode( ',', $children ) as $entry ) {
+			$entry = trim( $entry );
+			if ( '' === $entry ) {
+				continue;
+			}
+			// A single colon (not part of "::") separates the value from the text.
+			$has_separator = (bool) preg_match( '/(^:[^:])|([^:]:[^:])/', $entry );
+			$entry         = str_replace( '::', $placeholder, $entry );
+			$parts         = $has_separator ? explode( ':', $entry, 2 ) : array( $entry );
+			$parts         = array_map( 'trim', str_replace( $placeholder, ':', $parts ) );
+			$pairs[]       = array(
+				'key'   => $parts[0],
+				'label' => isset( $parts[1] ) ? $parts[1] : $parts[0],
+			);
+		}
+		return $pairs;
+	}
+
+	/**
+	 * Whether the shortcode asks for the raw value in the mail (post_raw="true").
+	 *
+	 * @since 1.6.0
+	 * @param array $attrs Shortcode attributes.
+	 * @return bool
+	 */
+	private function is_post_raw( array $attrs ) {
+		return isset( $attrs['post_raw'] ) && 'true' === (string) $attrs['post_raw'];
+	}
+
+	/**
+	 * Maps the default of a select / radio field to the migrated option value.
+	 *
+	 * MW WP Form's value attribute names the key (the part before ":"). When the
+	 * options were migrated with the displayed text as their value, the default
+	 * has to point at that text instead.
+	 *
+	 * @since 1.6.0
+	 * @param array  $attrs   Shortcode attributes.
+	 * @param string $default Default value taken from the value attribute.
+	 * @return string
+	 */
+	private function map_choice_default( array $attrs, $default ) {
+		if ( '' === $default || $this->is_post_raw( $attrs ) ) {
+			return $default;
+		}
+		foreach ( $this->split_children( $attrs ) as $child ) {
+			if ( $child['key'] === $default ) {
+				return $child['label'];
+			}
+		}
+		return $default;
+	}
+
+	/**
+	 * Carries MW WP Form's conv_half_alphanumeric attribute over to convert_halfwidth.
+	 *
+	 * @since 1.6.0
+	 * @param array $attrs      Shortcode attributes.
+	 * @param array $field      Already-built Form Plant field array.
+	 * @param bool  $mw_default MW WP Form's default for this shortcode (on for email / url, off for text).
+	 * @return array
+	 */
+	private function apply_halfwidth_conversion( array $attrs, array $field, $mw_default ) {
+		$value = isset( $attrs['conv_half_alphanumeric'] ) ? (string) $attrs['conv_half_alphanumeric'] : '';
+		if ( 'true' === $value || ( $mw_default && 'false' !== $value ) ) {
+			$field['convert_halfwidth'] = true;
+		}
+		return $field;
+	}
+
+	/**
 	 * Detects attributes that will not be migrated and logs a warning.
 	 *
 	 * size / maxlength / cols / rows are handled individually by apply_size_attributes() and are excluded here.
+	 * show_error is honoured by the template builder, and conv_half_alphanumeric is carried over for
+	 * text / email / url (see apply_halfwidth_conversion()), so neither is reported for those.
 	 *
 	 * @param array  $attrs         Shortcode attributes.
 	 * @param string $original_name Original field name (used in the warning message).
+	 * @param string $type          Form Plant field type.
 	 */
-	private function maybe_warn_unsupported_attrs( array $attrs, $original_name ) {
-		$skipped_attrs = array();
+	private function maybe_warn_unsupported_attrs( array $attrs, $original_name, $type = '' ) {
+		$halfwidth_migrated = in_array( $type, array( 'text', 'email', 'url' ), true );
+		$skipped_attrs      = array();
 		foreach ( array_keys( $attrs ) as $attr_key ) {
-			if ( 'show_error' === $attr_key || 0 === strpos( $attr_key, 'conv_' ) ) {
-				$skipped_attrs[] = $attr_key;
+			if ( 0 !== strpos( (string) $attr_key, 'conv_' ) ) {
+				continue;
 			}
+			if ( 'conv_half_alphanumeric' === $attr_key && $halfwidth_migrated ) {
+				continue;
+			}
+			$skipped_attrs[] = $attr_key;
 		}
 
 		if ( empty( $skipped_attrs ) ) {

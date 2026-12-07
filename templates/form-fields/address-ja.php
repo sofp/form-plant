@@ -13,6 +13,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 
+// 'fplant-field-error', plus MW WP Form's 'error' class in its compatibility mode.
+$fplant_error_class = FPLANT_Field_Manager::get_error_class( isset( $form_settings ) ? $form_settings : array() );
+
 $fplant_field_name  = esc_attr( $field['name'] );
 $fplant_field_id    = ! empty( $field['custom_id'] ) ? esc_attr( $field['custom_id'] ) : 'fplant-field-' . $fplant_field_name;
 $fplant_field_class = 'fplant-field fplant-field-address';
@@ -112,7 +115,7 @@ $fplant_labels = wp_parse_args( $fplant_labels, $fplant_default_labels );
 			</div>
 		<?php endif; ?>
 		<span class="fplant-postal-code-message" style="display: none;"></span>
-		<div class="fplant-field-error fplant-address-sub-error" data-field-error="<?php echo esc_attr( $fplant_field_name . '.postal_code' ); ?>" style="display: none;"></div>
+		<div class="<?php echo esc_attr( $fplant_error_class ); ?> fplant-address-sub-error" data-field-error="<?php echo esc_attr( $fplant_field_name . '.postal_code' ); ?>" style="display: none;"></div>
 	</div>
 
 	<!-- Prefecture -->
@@ -135,7 +138,7 @@ $fplant_labels = wp_parse_args( $fplant_labels, $fplant_default_labels );
 				<?php endforeach; ?>
 			</select>
 		<?php endif; ?>
-		<div class="fplant-field-error fplant-address-sub-error" data-field-error="<?php echo esc_attr( $fplant_field_name . '.prefecture' ); ?>" style="display: none;"></div>
+		<div class="<?php echo esc_attr( $fplant_error_class ); ?> fplant-address-sub-error" data-field-error="<?php echo esc_attr( $fplant_field_name . '.prefecture' ); ?>" style="display: none;"></div>
 	</div>
 
 	<!-- City -->
@@ -146,7 +149,7 @@ $fplant_labels = wp_parse_args( $fplant_labels, $fplant_default_labels );
 			value="<?php echo esc_attr( $fplant_sub_values['city'] ); ?>"
 			autocomplete="address-level2"
 			placeholder="<?php echo esc_attr( $fplant_placeholders['city'] ?? '' ); ?>">
-		<div class="fplant-field-error fplant-address-sub-error" data-field-error="<?php echo esc_attr( $fplant_field_name . '.city' ); ?>" style="display: none;"></div>
+		<div class="<?php echo esc_attr( $fplant_error_class ); ?> fplant-address-sub-error" data-field-error="<?php echo esc_attr( $fplant_field_name . '.city' ); ?>" style="display: none;"></div>
 	</div>
 
 	<!-- Street -->
@@ -157,7 +160,7 @@ $fplant_labels = wp_parse_args( $fplant_labels, $fplant_default_labels );
 			value="<?php echo esc_attr( $fplant_sub_values['street'] ); ?>"
 			autocomplete="address-line1"
 			placeholder="<?php echo esc_attr( $fplant_placeholders['street'] ?? '' ); ?>">
-		<div class="fplant-field-error fplant-address-sub-error" data-field-error="<?php echo esc_attr( $fplant_field_name . '.street' ); ?>" style="display: none;"></div>
+		<div class="<?php echo esc_attr( $fplant_error_class ); ?> fplant-address-sub-error" data-field-error="<?php echo esc_attr( $fplant_field_name . '.street' ); ?>" style="display: none;"></div>
 	</div>
 
 	<!-- Building -->
@@ -168,7 +171,7 @@ $fplant_labels = wp_parse_args( $fplant_labels, $fplant_default_labels );
 			value="<?php echo esc_attr( $fplant_sub_values['building'] ); ?>"
 			autocomplete="address-line2"
 			placeholder="<?php echo esc_attr( $fplant_placeholders['building'] ?? '' ); ?>">
-		<div class="fplant-field-error fplant-address-sub-error" data-field-error="<?php echo esc_attr( $fplant_field_name . '.building' ); ?>" style="display: none;"></div>
+		<div class="<?php echo esc_attr( $fplant_error_class ); ?> fplant-address-sub-error" data-field-error="<?php echo esc_attr( $fplant_field_name . '.building' ); ?>" style="display: none;"></div>
 	</div>
 
 </div>

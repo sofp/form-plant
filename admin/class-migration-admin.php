@@ -167,8 +167,15 @@ class FPLANT_Migration_Admin {
 			);
 		}
 
+		// Layout choice (since 1.6.0). Anything but "original" means the standard design.
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified via check_ajax_permissions() above.
+		$layout = isset( $_POST['layout'] ) ? sanitize_key( wp_unslash( $_POST['layout'] ) ) : '';
+		$layout = ( FPLANT_MWWPForm_Migrator::LAYOUT_ORIGINAL === $layout )
+			? FPLANT_MWWPForm_Migrator::LAYOUT_ORIGINAL
+			: FPLANT_MWWPForm_Migrator::LAYOUT_STANDARD;
+
 		$migrator = new FPLANT_MWWPForm_Migrator();
-		$result   = $migrator->migrate( $mw_form_id );
+		$result   = $migrator->migrate( $mw_form_id, array( 'layout' => $layout ) );
 
 		wp_send_json_success( $result );
 	}

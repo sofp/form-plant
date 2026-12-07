@@ -15,6 +15,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 
+// 'fplant-field-error', plus MW WP Form's 'error' class in its compatibility mode.
+$fplant_error_class = FPLANT_Field_Manager::get_error_class( isset( $form_settings ) ? $form_settings : array() );
+
 $fplant_field_name  = esc_attr( $field['name'] );
 $fplant_field_id    = ! empty( $field['custom_id'] ) ? esc_attr( $field['custom_id'] ) : 'fplant-field-' . $fplant_field_name;
 $fplant_field_class = 'fplant-field fplant-field-address';
@@ -74,7 +77,7 @@ $fplant_labels = wp_parse_args( $fplant_labels, $fplant_default_labels );
 			value="<?php echo esc_attr( $fplant_sub_values['street'] ); ?>"
 			autocomplete="street-address"
 			placeholder="<?php echo esc_attr( $fplant_placeholders['street'] ?? '' ); ?>">
-		<div class="fplant-field-error fplant-address-sub-error" data-field-error="<?php echo esc_attr( $fplant_field_name . '.street' ); ?>" style="display: none;"></div>
+		<div class="<?php echo esc_attr( $fplant_error_class ); ?> fplant-address-sub-error" data-field-error="<?php echo esc_attr( $fplant_field_name . '.street' ); ?>" style="display: none;"></div>
 	</div>
 
 	<!-- Address Line 2 -->
@@ -85,7 +88,7 @@ $fplant_labels = wp_parse_args( $fplant_labels, $fplant_default_labels );
 			value="<?php echo esc_attr( $fplant_sub_values['address2'] ); ?>"
 			autocomplete="address-line2"
 			placeholder="<?php echo esc_attr( $fplant_placeholders['address2'] ?? '' ); ?>">
-		<div class="fplant-field-error fplant-address-sub-error" data-field-error="<?php echo esc_attr( $fplant_field_name . '.address2' ); ?>" style="display: none;"></div>
+		<div class="<?php echo esc_attr( $fplant_error_class ); ?> fplant-address-sub-error" data-field-error="<?php echo esc_attr( $fplant_field_name . '.address2' ); ?>" style="display: none;"></div>
 	</div>
 
 	<!-- City -->
@@ -96,7 +99,7 @@ $fplant_labels = wp_parse_args( $fplant_labels, $fplant_default_labels );
 			value="<?php echo esc_attr( $fplant_sub_values['city'] ); ?>"
 			autocomplete="address-level2"
 			placeholder="<?php echo esc_attr( $fplant_placeholders['city'] ?? '' ); ?>">
-		<div class="fplant-field-error fplant-address-sub-error" data-field-error="<?php echo esc_attr( $fplant_field_name . '.city' ); ?>" style="display: none;"></div>
+		<div class="<?php echo esc_attr( $fplant_error_class ); ?> fplant-address-sub-error" data-field-error="<?php echo esc_attr( $fplant_field_name . '.city' ); ?>" style="display: none;"></div>
 	</div>
 
 	<!-- State / Province -->
@@ -107,7 +110,7 @@ $fplant_labels = wp_parse_args( $fplant_labels, $fplant_default_labels );
 			value="<?php echo esc_attr( $fplant_sub_values['state'] ); ?>"
 			autocomplete="address-level1"
 			placeholder="<?php echo esc_attr( $fplant_placeholders['state'] ?? '' ); ?>">
-		<div class="fplant-field-error fplant-address-sub-error" data-field-error="<?php echo esc_attr( $fplant_field_name . '.state' ); ?>" style="display: none;"></div>
+		<div class="<?php echo esc_attr( $fplant_error_class ); ?> fplant-address-sub-error" data-field-error="<?php echo esc_attr( $fplant_field_name . '.state' ); ?>" style="display: none;"></div>
 	</div>
 
 	<!-- ZIP / Postal Code -->
@@ -118,7 +121,7 @@ $fplant_labels = wp_parse_args( $fplant_labels, $fplant_default_labels );
 			value="<?php echo esc_attr( $fplant_sub_values['postal_code'] ); ?>"
 			autocomplete="postal-code"
 			placeholder="<?php echo esc_attr( $fplant_placeholders['postal_code'] ?? '' ); ?>">
-		<div class="fplant-field-error fplant-address-sub-error" data-field-error="<?php echo esc_attr( $fplant_field_name . '.postal_code' ); ?>" style="display: none;"></div>
+		<div class="<?php echo esc_attr( $fplant_error_class ); ?> fplant-address-sub-error" data-field-error="<?php echo esc_attr( $fplant_field_name . '.postal_code' ); ?>" style="display: none;"></div>
 	</div>
 
 	<!-- Country -->
@@ -133,7 +136,7 @@ $fplant_labels = wp_parse_args( $fplant_labels, $fplant_default_labels );
 				</option>
 			<?php endforeach; ?>
 		</select>
-		<div class="fplant-field-error fplant-address-sub-error" data-field-error="<?php echo esc_attr( $fplant_field_name . '.country' ); ?>" style="display: none;"></div>
+		<div class="<?php echo esc_attr( $fplant_error_class ); ?> fplant-address-sub-error" data-field-error="<?php echo esc_attr( $fplant_field_name . '.country' ); ?>" style="display: none;"></div>
 	</div>
 
 </div>

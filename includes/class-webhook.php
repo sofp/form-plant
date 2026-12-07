@@ -310,11 +310,15 @@ class FPLANT_Webhook {
 				continue;
 			}
 
-			if ( ! array_key_exists( $name, $sanitized_data ) ) {
+			if ( array_key_exists( $name, $sanitized_data ) ) {
+				$value = $sanitized_data[ $name ];
+			} elseif ( 'address' === $type && FPLANT_Field_Manager::has_address_parts( $field, $sanitized_data ) ) {
+				// An address is stored part by part ({name}_{part}), with nothing
+				// under its own name: send the parts as one line.
+				$value = FPLANT_Field_Manager::address_display_value( $field, $sanitized_data );
+			} else {
 				continue;
 			}
-
-			$value = $sanitized_data[ $name ];
 
 			// File uploads: expose the file name only. Upload URLs are not
 			// included on purpose (they would be reachable by anyone who sees

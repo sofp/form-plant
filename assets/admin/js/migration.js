@@ -153,6 +153,8 @@ jQuery(function ($) {
 
 		var queue = ids.slice();
 		var results = [];
+		// Layout choice for this run (standard design / keep the original layout).
+		var layout = $('input[name="fplant_migration_layout"]:checked').val() || 'standard';
 
 		function next() {
 			if (!queue.length) {
@@ -173,7 +175,8 @@ jQuery(function ($) {
 				data: {
 					action: 'fplant_run_mwwpform_migration',
 					nonce: data.nonce,
-					mw_form_id: mwId
+					mw_form_id: mwId,
+					layout: layout
 				},
 				dataType: 'json'
 			})

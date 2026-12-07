@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 
 // Ensure value is array.
-$values = is_array( $value ) ? $value : ( ! empty( $value ) ? array( $value ) : array() );
+$values = is_array( $value ) ? $value : ( ! FPLANT_Field_Manager::is_blank_value( $value ) ? array( $value ) : array() );
 
 // Convert values to labels.
 $display_labels = array();
@@ -35,5 +35,5 @@ if ( empty( $display_labels ) && ! empty( $values ) ) {
 }
 
 $delimiter     = isset( $field['delimiter'] ) ? $field['delimiter'] : ', ';
-$display_value = ! empty( $display_labels ) ? implode( $delimiter, $display_labels ) : '-';
+$display_value = ! empty( $display_labels ) ? implode( $delimiter, $display_labels ) : FPLANT_Field_Manager::confirm_empty_text();
 echo esc_html( $display_value );

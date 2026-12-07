@@ -1,0 +1,59 @@
+/**
+ * Form Plant - MW WP Form compatibility mode
+ *
+ * Loaded only where a form has the "MW WP Form compatibility mode" setting on.
+ * In that mode the form carries MW WP Form's class names, so that theme CSS
+ * written for MW WP Form keeps applying after a migration. These rules supply
+ * what MW WP Form's own bundled stylesheet used to add underneath that CSS.
+ *
+ * Derived from MW WP Form 5.1.4 (css/style.css), by websoudan (original
+ * author: inc2734), licensed GPL-2.0-or-later. Only the rules for markup that
+ * Form Plant outputs are kept.
+ *
+ * @package Form_Plant
+ */
+
+/* Error message */
+.mw_wp_form .error {
+	font-size: 93%;
+	color: #B70000;
+	display: block;
+}
+
+/* Radio buttons and checkboxes: vertical */
+.mw_wp_form .vertical-item {
+	display: block;
+}
+
+.mw_wp_form .vertical-item + .vertical-item {
+	margin-top: 5px;
+}
+
+/* Radio buttons and checkboxes: horizontal */
+.mw_wp_form .horizontal-item + .horizontal-item {
+	margin-left: 10px;
+}
+
+/* Radio buttons and checkboxes */
+.mwform-checkbox-field label,
+.mwform-radio-field label {
+	font-weight: normal;
+	margin-bottom: 0;
+}
+
+.mwform-checkbox-field input,
+.mwform-radio-field input {
+	margin-right: 5px;
+}
+
+/* File */
+.mw_wp_form input[type="file"] {
+	display: inline-block;
+}
+
+/* Phone number and postal code (split inputs) */
+.mwform-tel-field input[type="text"],
+.mwform-zip-field input[type="text"] {
+	display: inline-block;
+	width: auto;
+}

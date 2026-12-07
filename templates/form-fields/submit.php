@@ -10,6 +10,7 @@
  * @var string $submit_text  Button label text.
  * @var string $submit_class Button CSS class (in addition to fplant-submit-button).
  * @var string $submit_id    Button ID attribute value.
+ * @var array  $settings     Form settings (since 1.6.0).
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -18,10 +19,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 
-$fplant_button_class = 'fplant-submit-button';
-if ( ! empty( $submit_class ) ) {
-	$fplant_button_class .= ' ' . $submit_class;
-}
-?>
-<?php // No whitespace inside the button tag: themes styling buttons with white-space: pre-wrap would render it. ?>
-<button type="submit"<?php echo ! empty( $submit_id ) ? ' id="' . esc_attr( $submit_id ) . '"' : ''; ?> class="<?php echo esc_attr( $fplant_button_class ); ?>"><?php echo esc_html( $submit_text ); ?></button>
+// The tag (<button> or <input type="submit">) follows the button_tag form setting.
+echo wp_kses(
+	FPLANT_Field_Manager::render_button(
+		'submit',
+		$submit_text,
+		isset( $settings ) ? $settings : array(),
+		array(
+			'class' => $submit_class,
+			'id'    => $submit_id,
+		)
+	),
+	fplant_get_allowed_form_html()
+);

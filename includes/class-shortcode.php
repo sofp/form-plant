@@ -586,13 +586,18 @@ class FPLANT_Shortcode {
 			include $template;
 		} else {
 			// Fallback in case the template cannot be located.
-			$class = 'fplant-submit-button';
-			if ( ! empty( $submit_class ) ) {
-				$class .= ' ' . esc_attr( $submit_class );
-			}
-			$id_attr = ! empty( $submit_id ) ? ' id="' . esc_attr( $submit_id ) . '"' : '';
-			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $id_attr is already escaped with esc_attr().
-			echo '<button type="submit"' . $id_attr . ' class="' . esc_attr( $class ) . '">' . esc_html( $submit_text ) . '</button>';
+			echo wp_kses(
+				FPLANT_Field_Manager::render_button(
+					'submit',
+					$submit_text,
+					$settings,
+					array(
+						'class' => $submit_class,
+						'id'    => $submit_id,
+					)
+				),
+				fplant_get_allowed_form_html()
+			);
 		}
 		return ob_get_clean();
 	}
@@ -637,13 +642,22 @@ class FPLANT_Shortcode {
 			return '';
 		}
 
-		$class = 'fplant-field-error';
+		global $fplant_current_form;
+		$settings = isset( $fplant_current_form['settings'] ) ? $fplant_current_form['settings'] : array();
+		$class    = FPLANT_Field_Manager::get_error_class( $settings );
 		if ( ! empty( $atts['class'] ) ) {
 			$class .= ' ' . esc_attr( $atts['class'] );
 		}
 
+		// MW WP Form compatibility mode prints the placeholder as <span>, as MW WP
+		// Form does. Layouts migrated from it often wrap a field in <p>, and the
+		// HTML parser ends a <p> at the first <div> inside it, which would push the
+		// error (and any text after the field) out of the paragraph.
+		$tag = FPLANT_Field_Manager::is_mwwpform_compat( $settings ) ? 'span' : 'div';
+
 		return sprintf(
-			'<div class="%s" data-field-error="%s" style="display: none;"></div>',
+			'<%1$s class="%2$s" data-field-error="%3$s" style="display: none;"></%1$s>',
+			$tag,
 			esc_attr( $class ),
 			esc_attr( $atts['name'] )
 		);

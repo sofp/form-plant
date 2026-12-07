@@ -15,6 +15,265 @@ if ( ! defined( 'ABSPATH' ) ) {
 class FPLANT_Field_Manager {
 
 	/**
+	 * Default text shown on the confirmation screen for a field left empty.
+	 *
+	 * @since 1.6.0
+	 */
+	const CONFIRM_EMPTY_TEXT_DEFAULT = '-';
+
+	/**
+	 * Text shown on the confirmation screen for a field left empty.
+	 *
+	 * Holds the value for the confirmation render in progress (see
+	 * set_confirm_empty_text()); the confirm-fields templates read it through
+	 * confirm_empty_text().
+	 *
+	 * @since 1.6.0
+	 * @var string
+	 */
+	private static $confirm_empty_text = self::CONFIRM_EMPTY_TEXT_DEFAULT;
+
+	/**
+	 * Set the empty-field text for the confirmation render that follows.
+	 *
+	 * @since 1.6.0
+	 * @internal
+	 * @param array|null $settings Form settings, or null to reset to the default.
+	 */
+	public static function set_confirm_empty_text( $settings ) {
+		self::$confirm_empty_text = self::resolve_confirm_empty_text( $settings );
+	}
+
+	/**
+	 * Resolve the empty-field text from form settings.
+	 *
+	 * The confirmation_empty_text setting may be an empty string (show
+	 * nothing); only a missing key falls back to the default "-".
+	 *
+	 * @since 1.6.0
+	 * @param array|null $settings Form settings.
+	 * @return string
+	 */
+	public static function resolve_confirm_empty_text( $settings ) {
+		if ( is_array( $settings ) && isset( $settings['confirmation_empty_text'] ) && is_scalar( $settings['confirmation_empty_text'] ) ) {
+			return (string) $settings['confirmation_empty_text'];
+		}
+		return self::CONFIRM_EMPTY_TEXT_DEFAULT;
+	}
+
+	/**
+	 * Text to show on the confirmation screen for a field left empty.
+	 *
+	 * For use in confirm-fields templates. Not escaped.
+	 *
+	 * @since 1.6.0
+	 * @return string
+	 */
+	public static function confirm_empty_text() {
+		return self::$confirm_empty_text;
+	}
+
+	/**
+	 * Whether a submitted value counts as "left empty".
+	 *
+	 * Unlike empty(), the string "0" and the number 0 are values. An array is
+	 * blank when every item in it is.
+	 *
+	 * @since 1.6.0
+	 * @param mixed $value Submitted value.
+	 * @return bool
+	 */
+	public static function is_blank_value( $value ) {
+		if ( is_array( $value ) ) {
+			foreach ( $value as $item ) {
+				if ( ! self::is_blank_value( $item ) ) {
+					return false;
+				}
+			}
+			return true;
+		}
+		if ( null === $value || false === $value ) {
+			return true;
+		}
+		return is_scalar( $value ) ? '' === trim( (string) $value ) : false;
+	}
+
+	/**
+	 * Whether the form runs in MW WP Form compatibility mode.
+	 *
+	 * In this mode the form outputs the class names and structure MW WP Form
+	 * did (wrapper state classes, "error" on error elements, the wrappers
+	 * around choices, 1-based choice IDs, MW's button names), so theme CSS and
+	 * JS written for a MW WP Form keep working after a migration.
+	 *
+	 * @since 1.6.0
+	 * @param array|null $settings Form settings.
+	 * @return bool
+	 */
+	public static function is_mwwpform_compat( $settings ) {
+		return is_array( $settings ) && ! empty( $settings['mwwpform_compat'] );
+	}
+
+	/**
+	 * Classes for the form wrapper element.
+	 *
+	 * MW WP Form compatibility mode adds MW's wrapper class and the state class
+	 * of the input screen; the form scripts switch the state class as the
+	 * visitor moves to the confirmation screen and on to completion.
+	 *
+	 * @since 1.6.0
+	 * @param array|null $settings Form settings.
+	 * @return string
+	 */
+	public static function get_wrapper_class( $settings ) {
+		$class = 'fplant-form-wrapper';
+		if ( self::is_mwwpform_compat( $settings ) ) {
+			$class .= ' mw_wp_form mw_wp_form_input';
+		}
+		return $class;
+	}
+
+	/**
+	 * Classes for a field error element.
+	 *
+	 * @since 1.6.0
+	 * @param array|null $settings Form settings.
+	 * @return string
+	 */
+	public static function get_error_class( $settings ) {
+		// MW WP Form marks its error elements with "error".
+		return self::is_mwwpform_compat( $settings ) ? 'fplant-field-error error' : 'fplant-field-error';
+	}
+
+	/**
+	 * Tag used for the form's buttons: 'button' (default) or 'input'.
+	 *
+	 * @since 1.6.0
+	 * @param array|null $settings Form settings.
+	 * @return string
+	 */
+	public static function get_button_tag( $settings ) {
+		return ( is_array( $settings ) && isset( $settings['button_tag'] ) && 'input' === $settings['button_tag'] ) ? 'input' : 'button';
+	}
+
+	/**
+	 * Build one of the form's buttons.
+	 *
+	 * Every button goes through here so that the button_tag form setting
+	 * (<button> or <input type="submit">) and the MW WP Form compatibility
+	 * names apply to all screens alike.
+	 *
+	 * @since 1.6.0
+	 * @param string     $role     'submit' (input screen), 'back' or 'confirm_submit' (confirmation screen).
+	 * @param string     $text     Button label.
+	 * @param array|null $settings Form settings.
+	 * @param array      $args     Optional. 'class' (extra CSS classes) and 'id'.
+	 * @return string Button HTML ('' for an unknown role).
+	 */
+	public static function render_button( $role, $text, $settings = array(), $args = array() ) {
+		$base_classes = array(
+			'submit'         => 'fplant-submit-button',
+			'back'           => 'fplant-back-button',
+			'confirm_submit' => 'fplant-confirm-submit-button',
+		);
+		if ( ! isset( $base_classes[ $role ] ) ) {
+			return '';
+		}
+
+		$class = $base_classes[ $role ];
+		if ( ! empty( $args['class'] ) ) {
+			$class .= ' ' . $args['class'];
+		}
+
+		$attrs = '';
+
+		// MW WP Form compatibility mode: the names MW gives its buttons, for
+		// themes that style e.g. input[name="submitBack"]. The form scripts
+		// collect values with new FormData( form ), which leaves buttons out,
+		// so these names never reach the submitted data.
+		if ( self::is_mwwpform_compat( $settings ) ) {
+			if ( 'back' === $role ) {
+				$attrs .= ' name="submitBack"';
+			} elseif ( 'submit' === $role && ! empty( $settings['use_confirmation'] ) ) {
+				$attrs .= ' name="submitConfirm"';
+			}
+		}
+
+		$attrs .= ' class="' . esc_attr( $class ) . '"';
+		if ( ! empty( $args['id'] ) ) {
+			$attrs .= ' id="' . esc_attr( $args['id'] ) . '"';
+		}
+
+		if ( 'input' === self::get_button_tag( $settings ) ) {
+			// type="submit" for every role, so theme rules for input[type="submit"]
+			// reach all three. The confirmation buttons sit outside the <form> and
+			// submit nothing; the form scripts handle their clicks.
+			return '<input type="submit"' . $attrs . ' value="' . esc_attr( $text ) . '">';
+		}
+
+		// No whitespace inside the tag: themes styling buttons with
+		// white-space: pre-wrap would render it.
+		return '<button type="' . ( 'submit' === $role ? 'submit' : 'button' ) . '"' . $attrs . '>' . esc_html( $text ) . '</button>';
+	}
+
+	/**
+	 * Replace [fplant_back] and [fplant_confirm_submit] in a confirmation template.
+	 *
+	 * Each tag accepts optional text="...", class="..." and id="..." attributes
+	 * that override the form settings.
+	 *
+	 * @since 1.6.0
+	 * @param string     $html     Confirmation template HTML.
+	 * @param array|null $settings Form settings.
+	 * @return string HTML with the two tags replaced by buttons.
+	 */
+	public static function replace_confirmation_button_tags( $html, $settings ) {
+		$settings = is_array( $settings ) ? $settings : array();
+		$tags     = array(
+			'fplant_back'           => array( 'back', 'confirmation_back', __( 'Back', 'form-plant' ) ),
+			'fplant_confirm_submit' => array( 'confirm_submit', 'confirmation_submit', __( 'Submit', 'form-plant' ) ),
+		);
+
+		foreach ( $tags as $tag => $config ) {
+			list( $role, $prefix, $default_text ) = $config;
+
+			$html = preg_replace_callback(
+				'/\[' . $tag . '(?:\s+([^\]]*))?\]/',
+				function ( $matches ) use ( $role, $prefix, $default_text, $settings ) {
+					$tag_attrs = isset( $matches[1] ) ? $matches[1] : '';
+
+					$text  = isset( $settings[ $prefix . '_text' ] ) && '' !== $settings[ $prefix . '_text' ] ? $settings[ $prefix . '_text' ] : $default_text;
+					$class = isset( $settings[ $prefix . '_class' ] ) ? $settings[ $prefix . '_class' ] : '';
+					$id    = isset( $settings[ $prefix . '_id' ] ) ? $settings[ $prefix . '_id' ] : '';
+
+					if ( preg_match( '/text="([^"]*)"/', $tag_attrs, $m ) ) {
+						$text = $m[1];
+					}
+					if ( preg_match( '/class="([^"]*)"/', $tag_attrs, $m ) ) {
+						$class = $m[1];
+					}
+					if ( preg_match( '/id="([^"]*)"/', $tag_attrs, $m ) ) {
+						$id = $m[1];
+					}
+
+					return self::render_button(
+						$role,
+						$text,
+						$settings,
+						array(
+							'class' => $class,
+							'id'    => $id,
+						)
+					);
+				},
+				$html
+			);
+		}
+
+		return $html;
+	}
+
+	/**
 	 * Constructor
 	 */
 	public function __construct() {
@@ -555,6 +814,76 @@ class FPLANT_Field_Manager {
 	}
 
 	/**
+	 * One-line plain text of an address field.
+	 *
+	 * An address is stored part by part as {field_name}_{part}; nothing is
+	 * stored under the field's own name. Outputs that need a single value
+	 * (email bodies and their tags) join the parts in the order the
+	 * confirmation screen shows them (templates/confirm-fields/address-ja.php
+	 * and address.php), on one line.
+	 *
+	 * @since 1.6.0
+	 * @param array $field Address field configuration.
+	 * @param array $data  Submission data.
+	 * @return string Empty string when no part has a value.
+	 */
+	public static function address_display_value( $field, $data ) {
+		$name = isset( $field['name'] ) ? (string) $field['name'] : '';
+		$part = static function ( $key ) use ( $name, $data ) {
+			$value = isset( $data[ $name . '_' . $key ] ) ? $data[ $name . '_' . $key ] : '';
+			return is_scalar( $value ) ? trim( (string) $value ) : '';
+		};
+
+		if ( 0 === strpos( get_locale(), 'ja' ) ) {
+			$postal = $part( 'postal_code' );
+			$digits = preg_replace( '/[^0-9]/', '', $postal );
+			if ( 7 === strlen( $digits ) ) {
+				$postal = substr( $digits, 0, 3 ) . '-' . substr( $digits, 3 );
+			}
+			$segments = array( $postal, $part( 'prefecture' ) . $part( 'city' ) . $part( 'street' ), $part( 'building' ) );
+			$glue     = ' ';
+		} else {
+			$city_line = $part( 'city' );
+			if ( '' !== $part( 'state' ) ) {
+				$city_line .= ( '' !== $city_line ? ', ' : '' ) . $part( 'state' );
+			}
+			if ( '' !== $part( 'postal_code' ) ) {
+				$city_line .= ( '' !== $city_line ? ' ' : '' ) . $part( 'postal_code' );
+			}
+			$segments = array( $part( 'street' ), $part( 'address2' ), $city_line, $part( 'country' ) );
+			$glue     = ', ';
+		}
+
+		return implode( $glue, array_filter( $segments, 'strlen' ) );
+	}
+
+	/**
+	 * Whether the data holds any part of an address field.
+	 *
+	 * A part left empty still has its key; a field that was not submitted at
+	 * all (for example one an extension removed from the data) has none.
+	 *
+	 * @since 1.6.0
+	 * @param array $field Address field configuration.
+	 * @param array $data  Submission data.
+	 * @return bool
+	 */
+	public static function has_address_parts( $field, $data ) {
+		$name = isset( $field['name'] ) ? (string) $field['name'] : '';
+		if ( '' === $name || ! is_array( $data ) ) {
+			return false;
+		}
+
+		foreach ( array( 'postal_code', 'prefecture', 'city', 'street', 'building', 'address2', 'state', 'country' ) as $part ) {
+			if ( array_key_exists( $name . '_' . $part, $data ) ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
 	 * Format a stored submission value as plain text for one output context.
 	 *
 	 * Shared boundary used by the confirmation screen (all-fields tables),
@@ -705,12 +1034,16 @@ class FPLANT_Field_Manager {
 	/**
 	 * Generate confirmation screen field HTML
 	 *
+	 * @since 1.6.0 Added the $values parameter.
 	 * @param array        $field    Field configuration
 	 * @param string|array $value    Value
 	 * @param string       $filename Filename for file fields
+	 * @param array        $values   All submitted values. Templates of fields stored
+	 *                               part by part (address: {name}_{part}) read them
+	 *                               from here; $value holds nothing for such a field.
 	 * @return string
 	 */
-	public function render_confirm_field( $field, $value = '', $filename = '' ) {
+	public function render_confirm_field( $field, $value = '', $filename = '', $values = array() ) {
 		$field = wp_parse_args( $field, $this->get_field_defaults( $field['type'] ) );
 
 		// Use template loader for theme override support.
@@ -999,13 +1332,20 @@ class FPLANT_Field_Manager {
 		$use_custom_template = ! empty( $settings['use_confirmation_template'] );
 		$custom_template     = isset( $settings['confirmation_template'] ) ? $settings['confirmation_template'] : '';
 
-		if ( $use_custom_template && ! empty( $custom_template ) ) {
-			// Use custom HTML template.
-			return $this->render_custom_confirmation_template( $form, $data, $custom_template, $filenames );
-		}
+		// Text for fields left empty, read by the confirm-fields templates.
+		self::set_confirm_empty_text( $settings );
 
-		// Use default template.
-		return $this->render_default_confirmation( $form, $data, $filenames );
+		try {
+			if ( $use_custom_template && ! empty( $custom_template ) ) {
+				// Use custom HTML template.
+				return $this->render_custom_confirmation_template( $form, $data, $custom_template, $filenames );
+			}
+
+			// Use default template.
+			return $this->render_default_confirmation( $form, $data, $filenames );
+		} finally {
+			self::set_confirm_empty_text( null );
+		}
 	}
 
 	/**
@@ -1090,7 +1430,7 @@ class FPLANT_Field_Manager {
 		$html = $this->replace_value_shortcodes( $html, $form, $data, $filenames );
 
 		// Replace button shortcodes.
-		$html = $this->replace_button_shortcodes( $html, $settings );
+		$html = self::replace_confirmation_button_tags( $html, $settings );
 
 		return $html;
 	}
@@ -1156,56 +1496,9 @@ class FPLANT_Field_Manager {
 			$filename = isset( $filenames[ $field_name ] ) ? $filenames[ $field_name ] : '';
 
 			// Render using confirm-fields/{type}.php template.
-			$field_html = $this->render_confirm_field( $field, $value, $filename );
+			$field_html = $this->render_confirm_field( $field, $value, $filename, $data );
 			$html       = str_replace( $shortcode, $field_html, $html );
 		}
-
-		return $html;
-	}
-
-	/**
-	 * Replace button shortcodes
-	 *
-	 * @param string $html     HTML content.
-	 * @param array  $settings Form settings.
-	 * @return string HTML with shortcodes replaced.
-	 */
-	private function replace_button_shortcodes( $html, $settings ) {
-		// Get button text and attributes.
-		$back_text    = isset( $settings['confirmation_back_text'] ) && '' !== $settings['confirmation_back_text']
-			? $settings['confirmation_back_text']
-			: __( 'Back', 'form-plant' );
-		$back_class   = isset( $settings['confirmation_back_class'] ) ? $settings['confirmation_back_class'] : '';
-		$back_id      = isset( $settings['confirmation_back_id'] ) ? $settings['confirmation_back_id'] : '';
-		$submit_text  = isset( $settings['confirmation_submit_text'] ) && '' !== $settings['confirmation_submit_text']
-			? $settings['confirmation_submit_text']
-			: __( 'Submit', 'form-plant' );
-		$submit_class = isset( $settings['confirmation_submit_class'] ) ? $settings['confirmation_submit_class'] : '';
-		$submit_id    = isset( $settings['confirmation_submit_id'] ) ? $settings['confirmation_submit_id'] : '';
-
-		// Replace [fplant_back] with optional text attribute.
-		$html = preg_replace_callback(
-			'/\[fplant_back(\s+text="([^"]*)")?\]/',
-			function ( $matches ) use ( $back_text, $back_class, $back_id ) {
-				$text      = ! empty( $matches[2] ) ? $matches[2] : $back_text;
-				$class_attr = 'fplant-back-button' . ( ! empty( $back_class ) ? ' ' . esc_attr( $back_class ) : '' );
-				$id_attr   = ! empty( $back_id ) ? ' id="' . esc_attr( $back_id ) . '"' : '';
-				return '<button type="button" class="' . $class_attr . '"' . $id_attr . '>' . esc_html( $text ) . '</button>';
-			},
-			$html
-		);
-
-		// Replace [fplant_confirm_submit] with optional text attribute.
-		$html = preg_replace_callback(
-			'/\[fplant_confirm_submit(\s+text="([^"]*)")?\]/',
-			function ( $matches ) use ( $submit_text, $submit_class, $submit_id ) {
-				$text      = ! empty( $matches[2] ) ? $matches[2] : $submit_text;
-				$class_attr = 'fplant-confirm-submit-button' . ( ! empty( $submit_class ) ? ' ' . esc_attr( $submit_class ) : '' );
-				$id_attr   = ! empty( $submit_id ) ? ' id="' . esc_attr( $submit_id ) . '"' : '';
-				return '<button type="button" class="' . $class_attr . '"' . $id_attr . '>' . esc_html( $text ) . '</button>';
-			},
-			$html
-		);
 
 		return $html;
 	}

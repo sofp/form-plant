@@ -51,13 +51,23 @@ if ( '' !== (string) $value ) {
 		}
 	}
 	?>
+	<?php
+	// MW WP Form compatibility mode: MW's class on the box that holds the three
+	// inputs, and type="text" with MW's size attributes (theme CSS written for
+	// MW targets input[type="text"] and leaves the width to size).
+	$fplant_tel_compat     = FPLANT_Field_Manager::is_mwwpform_compat( isset( $form_settings ) ? $form_settings : array() );
+	$fplant_tel_input_type = $fplant_tel_compat ? 'text' : 'tel';
+	?>
 	<div class="<?php echo esc_attr( $field_class ); ?>" data-tel-format="split3">
-		<div class="fplant-tel-split">
+		<div class="fplant-tel-split<?php echo $fplant_tel_compat ? ' mwform-tel-field' : ''; ?>">
 			<input
-				type="tel"
+				type="<?php echo esc_attr( $fplant_tel_input_type ); ?>"
 				id="<?php echo esc_attr( $field_id ); ?>"
 				name="<?php echo esc_attr( $fplant_field_name ); ?>[part1]"
 				class="fplant-tel-input fplant-tel-part1"
+				<?php if ( $fplant_tel_compat ) : ?>
+					size="6"
+				<?php endif; ?>
 				data-field-name="<?php echo esc_attr( $fplant_field_name ); ?>"
 				value="<?php echo esc_attr( $fplant_tel_parts[0] ); ?>"
 				maxlength="5"
@@ -66,9 +76,12 @@ if ( '' !== (string) $value ) {
 			>
 			<span class="fplant-tel-separator">-</span>
 			<input
-				type="tel"
+				type="<?php echo esc_attr( $fplant_tel_input_type ); ?>"
 				name="<?php echo esc_attr( $fplant_field_name ); ?>[part2]"
 				class="fplant-tel-input fplant-tel-part2"
+				<?php if ( $fplant_tel_compat ) : ?>
+					size="5"
+				<?php endif; ?>
 				data-field-name="<?php echo esc_attr( $fplant_field_name ); ?>"
 				value="<?php echo esc_attr( $fplant_tel_parts[1] ); ?>"
 				maxlength="4"
@@ -77,9 +90,12 @@ if ( '' !== (string) $value ) {
 			>
 			<span class="fplant-tel-separator">-</span>
 			<input
-				type="tel"
+				type="<?php echo esc_attr( $fplant_tel_input_type ); ?>"
 				name="<?php echo esc_attr( $fplant_field_name ); ?>[part3]"
 				class="fplant-tel-input fplant-tel-part3"
+				<?php if ( $fplant_tel_compat ) : ?>
+					size="5"
+				<?php endif; ?>
 				data-field-name="<?php echo esc_attr( $fplant_field_name ); ?>"
 				value="<?php echo esc_attr( $fplant_tel_parts[2] ); ?>"
 				maxlength="4"

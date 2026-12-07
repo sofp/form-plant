@@ -14,5 +14,5 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 
-$display_value = ! empty( $filename ) ? $filename : ( ! empty( $value ) ? $value : '-' );
+$display_value = ! empty( $filename ) ? $filename : ( ! empty( $value ) ? $value : FPLANT_Field_Manager::confirm_empty_text() );
 echo esc_html( $display_value );

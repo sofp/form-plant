@@ -19,6 +19,10 @@ if ( ! empty( $field['class'] ) ) {
 if ( ! empty( $field['custom_class'] ) ) {
 	$field_class .= ' ' . esc_attr( $field['custom_class'] );
 }
+// Full-width → half-width alphanumerics on change (handled by the form script).
+if ( ! empty( $field['convert_halfwidth'] ) ) {
+	$field_class .= ' fplant-convert-halfwidth';
+}
 ?>
 
 <input

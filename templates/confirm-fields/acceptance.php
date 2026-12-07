@@ -17,5 +17,5 @@ if ( ! defined( 'ABSPATH' ) ) {
 // here; keep the fallback for defensive rendering.
 $display_value = ( ! empty( $value ) && '0' !== $value )
 	? FPLANT_Field_Manager::acceptance_display_value()
-	: '-';
+	: FPLANT_Field_Manager::confirm_empty_text();
 echo esc_html( $display_value );

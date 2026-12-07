@@ -27,7 +27,10 @@ $options = ! empty( $field['options'] ) ? $field['options'] : array();
 	name="<?php echo esc_attr( $field['name'] ); ?>"
 	class="<?php echo esc_attr( $field_class ); ?>"
 >
-	<option value=""><?php echo esc_html( ! empty( $field['placeholder'] ) ? $field['placeholder'] : __( 'Please select', 'form-plant' ) ); ?></option>
+	<?php // The empty first option can be turned off per field (hide_empty_option, since 1.6.0). ?>
+	<?php if ( empty( $field['hide_empty_option'] ) ) : ?>
+		<option value=""><?php echo esc_html( ! empty( $field['placeholder'] ) ? $field['placeholder'] : __( 'Please select', 'form-plant' ) ); ?></option>
+	<?php endif; ?>
 	<?php if ( ! empty( $options ) ) : ?>
 		<?php foreach ( $options as $option ) : ?>
 			<?php

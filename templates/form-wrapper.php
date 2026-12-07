@@ -20,7 +20,9 @@ if ( ! empty( $form['settings']['form_tag_class'] ) ) {
 	$fplant_form_class .= ' ' . $form['settings']['form_tag_class'];
 }
 $fplant_form_tag_id = $form['settings']['form_tag_id'] ?? '';
-$fplant_wrapper_class = 'fplant-form-wrapper';
+$fplant_wrapper_class = FPLANT_Field_Manager::get_wrapper_class( $form['settings'] ?? array() );
+$fplant_error_class   = FPLANT_Field_Manager::get_error_class( $form['settings'] ?? array() );
+$fplant_button_tag    = FPLANT_Field_Manager::get_button_tag( $form['settings'] ?? array() );
 ?>
 <div class="<?php echo esc_attr( $fplant_wrapper_class ); ?>" id="fplant-form-<?php echo esc_attr( $form['id'] ); ?>">
 	<form
@@ -32,7 +34,13 @@ $fplant_wrapper_class = 'fplant-form-wrapper';
 		data-use-confirmation="<?php echo esc_attr( ! empty( $form['settings']['use_confirmation'] ) ? '1' : '0' ); ?>"
 		data-confirmation-title="<?php echo esc_attr( $form['settings']['confirmation_title'] ?? __( 'Confirm Your Input', 'form-plant' ) ); ?>"
 		data-confirmation-message="<?php echo esc_attr( $form['settings']['confirmation_message'] ?? __( 'If the information below is correct, please click the "Submit" button.', 'form-plant' ) ); ?>"
-		method="post">
+		data-confirmation-empty-text="<?php echo esc_attr( FPLANT_Field_Manager::resolve_confirm_empty_text( $form['settings'] ?? array() ) ); ?>"
+		data-bad-input-messages="<?php echo esc_attr( wp_json_encode( FPLANT_Validator::get_bad_input_messages( $form['fields'] ?? array() ) ) ); ?>"
+		<?php if ( 'input' === $fplant_button_tag ) : ?>
+			data-button-tag="input"
+		<?php endif; ?>
+		method="post"
+		novalidate>
 
 		<?php if ( ! empty( $form['html_template'] ) && ! empty( $form['settings']['use_html_template'] ) ) : ?>
 			<?php
@@ -71,7 +79,7 @@ $fplant_wrapper_class = 'fplant-form-wrapper';
 					<?php echo wp_kses_post( $fplant_field_manager->render_field_description( $fplant_field, 'after_label' ) ); ?>
 					<?php echo wp_kses_post( $fplant_field_manager->render_field_description( $fplant_field, 'before_input' ) ); ?>
 					<?php echo wp_kses( do_shortcode( '[fplant_field name="' . esc_attr( $fplant_field['name'] ) . '"]' ), fplant_get_allowed_form_html() ); ?>
-					<div class="fplant-field-error" style="display: none;"></div>
+					<div class="<?php echo esc_attr( $fplant_error_class ); ?>" style="display: none;"></div>
 					<?php echo wp_kses_post( $fplant_field_manager->render_field_description( $fplant_field, 'after_input' ) ); ?>
 				</div>
 			<?php endforeach; ?>

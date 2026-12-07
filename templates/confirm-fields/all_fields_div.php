@@ -34,28 +34,30 @@ if ( ! defined( 'ABSPATH' ) ) {
 	$value       = isset( $values[ $field_name ] ) ? $values[ $field_name ] : '';
 
 	// Get display value based on field type.
-	$display_value = '-';
+	// Shown for a field left empty (form setting, '-' by default).
+	$fplant_c_empty = esc_html( FPLANT_Field_Manager::confirm_empty_text() );
+	$display_value  = $fplant_c_empty;
 	switch ( $field['type'] ) {
 		case 'textarea':
-			$display_value = ! empty( $value ) ? nl2br( esc_html( $value ) ) : '-';
+			$display_value = ! FPLANT_Field_Manager::is_blank_value( $value ) ? nl2br( esc_html( $value ) ) : $fplant_c_empty;
 			break;
 
 		case 'select':
 		case 'radio':
-			if ( ! empty( $value ) && ! empty( $field['options'] ) ) {
+			if ( ! FPLANT_Field_Manager::is_blank_value( $value ) && ! empty( $field['options'] ) ) {
 				foreach ( $field['options'] as $option ) {
 					if ( isset( $option['value'] ) && (string) $option['value'] === (string) $value ) {
 						$display_value = esc_html( $option['label'] );
 						break;
 					}
 				}
-			} elseif ( ! empty( $value ) ) {
+			} elseif ( ! FPLANT_Field_Manager::is_blank_value( $value ) ) {
 				$display_value = esc_html( $value );
 			}
 			break;
 
 		case 'checkbox':
-			$checkbox_values = is_array( $value ) ? $value : ( ! empty( $value ) ? array( $value ) : array() );
+			$checkbox_values = is_array( $value ) ? $value : ( ! FPLANT_Field_Manager::is_blank_value( $value ) ? array( $value ) : array() );
 			$display_labels  = array();
 			if ( ! empty( $checkbox_values ) && ! empty( $field['options'] ) ) {
 				foreach ( $checkbox_values as $val ) {
@@ -72,13 +74,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 				$display_labels = $checkbox_values;
 			}
 			$delimiter     = isset( $field['delimiter'] ) ? $field['delimiter'] : ', ';
-			$display_value = ! empty( $display_labels ) ? esc_html( implode( $delimiter, $display_labels ) ) : '-';
+			$display_value = ! empty( $display_labels ) ? esc_html( implode( $delimiter, $display_labels ) ) : $fplant_c_empty;
 			break;
 
 		case 'acceptance':
 			$display_value = ( ! empty( $value ) && '0' !== $value )
 				? esc_html( FPLANT_Field_Manager::acceptance_display_value() )
-				: '-';
+				: $fplant_c_empty;
 			break;
 
 		case 'file':
@@ -117,7 +119,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				if ( ! empty( $fplant_c_bldg ) ) {
 					$fplant_c_lines[] = $fplant_c_bldg;
 				}
-				$display_value = ! empty( $fplant_c_lines ) ? nl2br( esc_html( implode( "\n", $fplant_c_lines ) ) ) : '-';
+				$display_value = ! empty( $fplant_c_lines ) ? nl2br( esc_html( implode( "\n", $fplant_c_lines ) ) ) : $fplant_c_empty;
 			} else {
 				$fplant_c_street  = isset( $values[ $field_name . '_street' ] ) ? $values[ $field_name . '_street' ] : '';
 				$fplant_c_addr2   = isset( $values[ $field_name . '_address2' ] ) ? $values[ $field_name . '_address2' ] : '';
@@ -148,19 +150,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 				if ( ! empty( $fplant_c_country ) ) {
 					$fplant_c_lines[] = $fplant_c_country;
 				}
-				$display_value = ! empty( $fplant_c_lines ) ? nl2br( esc_html( implode( "\n", $fplant_c_lines ) ) ) : '-';
+				$display_value = ! empty( $fplant_c_lines ) ? nl2br( esc_html( implode( "\n", $fplant_c_lines ) ) ) : $fplant_c_empty;
 			}
 			break;
 
 		case 'postal_code':
-			if ( ! empty( $value ) && 0 === strpos( get_locale(), 'ja' ) ) {
+			if ( ! FPLANT_Field_Manager::is_blank_value( $value ) && 0 === strpos( get_locale(), 'ja' ) ) {
 				$fplant_c_pc_clean = preg_replace( '/[^0-9]/', '', $value );
 				if ( 7 === strlen( $fplant_c_pc_clean ) ) {
 					$display_value = esc_html( substr( $fplant_c_pc_clean, 0, 3 ) . '-' . substr( $fplant_c_pc_clean, 3 ) );
 				} else {
 					$display_value = esc_html( $value );
 				}
-			} elseif ( ! empty( $value ) ) {
+			} elseif ( ! FPLANT_Field_Manager::is_blank_value( $value ) ) {
 				$display_value = esc_html( $value );
 			}
 			break;
@@ -171,9 +173,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 			// through the shared plain-text boundary.
 			if ( is_array( $value ) ) {
 				$fplant_c_formatted = FPLANT_Field_Manager::format_submission_value( $value, $field, 'confirmation', isset( $form_id ) ? (int) $form_id : 0 );
-				$display_value      = '' !== $fplant_c_formatted ? nl2br( esc_html( $fplant_c_formatted ) ) : '-';
+				$display_value      = '' !== $fplant_c_formatted ? nl2br( esc_html( $fplant_c_formatted ) ) : $fplant_c_empty;
 			} else {
-				$display_value = ! empty( $value ) ? esc_html( $value ) : '-';
+				$display_value = ! FPLANT_Field_Manager::is_blank_value( $value ) ? esc_html( $value ) : $fplant_c_empty;
 			}
 			break;
 	}

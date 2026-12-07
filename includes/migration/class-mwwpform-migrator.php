@@ -25,6 +25,18 @@ class FPLANT_MWWPForm_Migrator extends FPLANT_Migrator_Base {
 	const MIGRATION_LOG_META = '_fplant_migration_log';
 	const MIGRATION_LOG_VERSION = 1;
 
+	/**
+	 * Layout choices for the migrated form (since 1.6.0).
+	 *
+	 * - standard: Form Plant's standard design; the layout from MW WP Form is saved
+	 *   as HTML templates but left turned off.
+	 * - original: the HTML templates are turned on, the design is "none" and MW WP
+	 *   Form compatibility mode is on, so the form keeps the markup and class names
+	 *   the theme CSS was written for.
+	 */
+	const LAYOUT_STANDARD = 'standard';
+	const LAYOUT_ORIGINAL = 'original';
+
 	/** @var FPLANT_Name_Translator */
 	private $translator;
 
@@ -97,11 +109,16 @@ class FPLANT_MWWPForm_Migrator extends FPLANT_Migrator_Base {
 	/**
 	 * Runs the migration.
 	 *
-	 * @param int $source_id MW WP Form post ID.
+	 * @since 1.6.0 Added the $options parameter.
+	 * @param int   $source_id MW WP Form post ID.
+	 * @param array $options   Optional. 'layout' => LAYOUT_STANDARD (default) or LAYOUT_ORIGINAL.
 	 * @return array{form_id:int|null, warnings:array, status:string, mw_form_id:int, mw_title:string}
 	 */
-	public function migrate( $source_id ) {
+	public function migrate( $source_id, $options = array() ) {
 		$source_id = (int) $source_id;
+		$layout    = ( is_array( $options ) && isset( $options['layout'] ) && self::LAYOUT_ORIGINAL === $options['layout'] )
+			? self::LAYOUT_ORIGINAL
+			: self::LAYOUT_STANDARD;
 		$this->clear_warnings();
 		$this->translator->reset();
 
@@ -245,7 +262,8 @@ class FPLANT_MWWPForm_Migrator extends FPLANT_Migrator_Base {
 			$buttons,
 			$mw_settings,
 			$use_confirmation,
-			$templates
+			$templates,
+			$layout
 		);
 
 		// 6. Create Form Plant form (R1: append timestamp to title)
@@ -505,23 +523,58 @@ class FPLANT_MWWPForm_Migrator extends FPLANT_Migrator_Base {
 	 * @param array $buttons          Buttons bucket from the Parser.
 	 * @param array $mw_meta          MW WP Form settings meta.
 	 * @param bool  $use_confirmation Whether a confirmation screen is used.
-	 * @param array $templates        Result of Template_Builder::build().
+	 * @param array  $templates        Result of Template_Builder::build().
+	 * @param string $layout           LAYOUT_STANDARD or LAYOUT_ORIGINAL.
 	 * @return array Form Plant settings array.
 	 */
-	private function build_form_settings( array $buttons, array $mw_meta, $use_confirmation, array $templates ) {
-		$settings = array();
+	private function build_form_settings( array $buttons, array $mw_meta, $use_confirmation, array $templates, $layout = self::LAYOUT_STANDARD ) {
+		$settings            = array();
+		$keep_layout         = ( self::LAYOUT_ORIGINAL === $layout );
+		$has_confirm_template = $use_confirmation && isset( $templates['confirmation_template'] ) && '' !== $templates['confirmation_template'];
 
-		// During MW WP Form migration, use Form Plant's standard ("normal") design so
-		// the migrated form works out of the box with a clean look. The layout
-		// reproduced from MW WP Form is still saved as HTML templates (see below and
-		// html_template), but kept disabled by default; it can be enabled later from
-		// the layout settings.
-		$settings['design_type'] = 'normal';
-		$this->add_warning(
-			self::LEVEL_INFO,
-			'form_design_set_normal',
-			__( 'The migrated form uses Form Plant\'s standard design. The layout reproduced from MW WP Form was saved as an HTML template but is turned off by default; enable it in the layout settings to use the original layout.', 'form-plant' )
-		);
+		if ( $keep_layout ) {
+			// R11: Keep the layout from MW WP Form. The HTML templates are turned on,
+			// Form Plant's own design is turned off, and compatibility mode outputs
+			// MW WP Form's class names, so the CSS the theme has for MW WP Form applies.
+			$settings['design_type']       = 'none';
+			$settings['use_html_template'] = true;
+			$settings['mwwpform_compat']   = true;
+			$settings['button_tag']        = $this->determine_button_tag( $buttons );
+			if ( $has_confirm_template ) {
+				$settings['use_confirmation_template'] = true;
+			}
+			$this->add_warning(
+				self::LEVEL_INFO,
+				'form_layout_original',
+				__( 'The migrated form keeps the layout from MW WP Form: the HTML templates are turned on, the design is set to "None", and MW WP Form compatibility mode is on, so the CSS your theme has for MW WP Form keeps applying. You can change these in the layout and design settings.', 'form-plant' )
+			);
+		} else {
+			// R10: Use Form Plant's standard ("normal") design so the migrated form works
+			// out of the box with a clean look. The layout reproduced from MW WP Form is
+			// still saved as HTML templates (see below and html_template), but kept
+			// disabled; it can be enabled later from the layout settings.
+			$settings['design_type'] = 'normal';
+			$this->add_warning(
+				self::LEVEL_INFO,
+				'form_design_set_normal',
+				__( 'The migrated form uses Form Plant\'s standard design. The layout reproduced from MW WP Form was saved as an HTML template but is turned off by default; enable it in the layout settings to use the original layout.', 'form-plant' )
+			);
+		}
+
+		// R12: MW WP Form shows nothing for an unanswered item on the confirmation screen.
+		$settings['confirmation_empty_text'] = '';
+
+		// R12: "Save inquiry data in database" -> whether submissions are saved.
+		if ( empty( $mw_meta['usedb'] ) ) {
+			$settings['save_submission'] = 'none';
+			$this->add_warning(
+				self::LEVEL_INFO,
+				'save_submission_none',
+				__( 'MW WP Form was set not to save inquiry data in the database, so the migrated form does not save submissions either. You can change this under "Submission Data" in the form settings.', 'form-plant' )
+			);
+		} else {
+			$settings['save_submission'] = 'full';
+		}
 
 		// R5: URL settings and completion message -> post-submit action
 		$this->map_post_submit_action( $mw_meta, $settings );
@@ -529,12 +582,10 @@ class FPLANT_MWWPForm_Migrator extends FPLANT_Migrator_Base {
 		// R2: Whether to use the confirmation screen
 		$settings['use_confirmation'] = (bool) $use_confirmation;
 
-		// R3: The input screen HTML template body is saved (see html_template),
-		// but "use input HTML template" stays off by default.
-
-		// R3: The confirmation screen HTML template body is saved, but
-		// "use confirmation HTML template" stays off by default.
-		if ( $use_confirmation && isset( $templates['confirmation_template'] ) && '' !== $templates['confirmation_template'] ) {
+		// R3: The input screen HTML template body is always saved (see html_template),
+		// and so is the confirmation screen template. Whether they are used is
+		// decided by the layout choice above.
+		if ( $has_confirm_template ) {
 			$settings['confirmation_template'] = (string) $templates['confirmation_template'];
 		}
 
@@ -640,6 +691,47 @@ class FPLANT_MWWPForm_Migrator extends FPLANT_Migrator_Base {
 
 		// Generic buttons emit a warning on the Template_Builder side when removed, so no additional warning is issued here.
 		return $settings;
+	}
+
+	/**
+	 * R11: Decides the button tag (input / button) from the source button shortcodes.
+	 *
+	 * Form Plant uses one tag for all three buttons, so the first submit / confirm /
+	 * back shortcode decides. A form that mixed both kinds gets a note in the log.
+	 *
+	 * @since 1.6.0
+	 * @param array $buttons Buttons bucket from the Parser.
+	 * @return string 'input' or 'button'.
+	 */
+	private function determine_button_tag( array $buttons ) {
+		$tag_types = array();
+		foreach ( array( 'submit', 'confirm', 'back' ) as $role ) {
+			if ( empty( $buttons[ $role ] ) ) {
+				continue;
+			}
+			foreach ( $buttons[ $role ] as $btn ) {
+				$tag_types[] = ( isset( $btn['tag_type'] ) && 'button' === $btn['tag_type'] ) ? 'button' : 'input';
+			}
+		}
+
+		if ( empty( $tag_types ) ) {
+			return 'button';
+		}
+
+		if ( count( array_unique( $tag_types ) ) > 1 ) {
+			$this->add_warning(
+				self::LEVEL_INFO,
+				'button_tag_mixed',
+				sprintf(
+					/* translators: %s: HTML tag name (input or button). */
+					__( 'The form used both input and button tags for its buttons. Form Plant uses one tag for all buttons, so they were unified to <%s>. You can change it under "Button Tag" in the layout settings.', 'form-plant' ),
+					$tag_types[0]
+				),
+				array( 'button_tag' => $tag_types[0] )
+			);
+		}
+
+		return $tag_types[0];
 	}
 
 	/**

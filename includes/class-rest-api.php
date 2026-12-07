@@ -408,14 +408,14 @@ class FPLANT_REST_API {
 
 		ob_start();
 		?>
-		<div class="fplant-form-wrapper" data-form-id="<?php echo esc_attr( $form_id ); ?>">
+		<div class="<?php echo esc_attr( FPLANT_Field_Manager::get_wrapper_class( $settings ) ); ?>" data-form-id="<?php echo esc_attr( $form_id ); ?>">
 			<!-- Messages outside form so they remain visible when form is hidden -->
 			<div class="fplant-messages">
 				<div class="fplant-errors" data-show-field-errors="false" style="display: none;"></div>
 				<div class="fplant-success" style="display: none;"></div>
 			</div>
 
-			<form class="fplant-form" method="post" enctype="multipart/form-data" data-form-id="<?php echo esc_attr( $form_id ); ?>" data-use-confirmation="<?php echo esc_attr( $use_confirmation ? '1' : '0' ); ?>">
+			<form class="fplant-form" method="post" enctype="multipart/form-data" data-form-id="<?php echo esc_attr( $form_id ); ?>" data-use-confirmation="<?php echo esc_attr( $use_confirmation ? '1' : '0' ); ?>" data-bad-input-messages="<?php echo esc_attr( wp_json_encode( FPLANT_Validator::get_bad_input_messages( $fields ) ) ); ?>" novalidate>
 				<input type="hidden" name="fplant_form_id" value="<?php echo esc_attr( $form_id ); ?>">
 				<input type="hidden" name="fplant_embed_mode" value="1">
 
@@ -465,7 +465,7 @@ class FPLANT_REST_API {
 							// Render field using template (supports theme overrides)
 							echo wp_kses( $field_manager->render_field( $field, $field_value, $form_id, $settings ), fplant_get_allowed_form_html() );
 							?>
-							<div class="fplant-field-error" style="display: none;"></div>
+							<div class="<?php echo esc_attr( FPLANT_Field_Manager::get_error_class( $settings ) ); ?>" style="display: none;"></div>
 							<?php echo wp_kses_post( $field_manager->render_field_description( $field, 'after_input' ) ); ?>
 						</div>
 						<?php
@@ -474,18 +474,19 @@ class FPLANT_REST_API {
 
 					<div class="fplant-submit-wrapper">
 						<?php
-						$submit_text  = $settings['input_submit_text'] ?? __( 'Submit', 'form-plant' );
-						$submit_class = 'fplant-submit-button';
-						if ( ! empty( $settings['input_submit_class'] ) ) {
-							$submit_class .= ' ' . $settings['input_submit_class'];
-						}
-						$submit_id = $settings['input_submit_id'] ?? '';
+						echo wp_kses(
+							FPLANT_Field_Manager::render_button(
+								'submit',
+								$settings['input_submit_text'] ?? __( 'Submit', 'form-plant' ),
+								$settings,
+								array(
+									'class' => $settings['input_submit_class'] ?? '',
+									'id'    => $settings['input_submit_id'] ?? '',
+								)
+							),
+							fplant_get_allowed_form_html()
+						);
 						?>
-						<button
-							type="submit"
-							class="<?php echo esc_attr( $submit_class ); ?>"
-							<?php echo ! empty( $submit_id ) ? 'id="' . esc_attr( $submit_id ) . '"' : ''; ?>
-						><?php echo esc_html( $submit_text ); ?></button>
 					</div>
 				<?php endif; ?>
 			</form>
@@ -583,6 +584,13 @@ class FPLANT_REST_API {
 				array( 'status' => 400 )
 			);
 		}
+
+		// Expand address composite field sub-values into individual keys, as the
+		// shortcode route does before validating (the validator reads them).
+		$data = FPLANT_Submission_Manager::expand_address_fields( $data, $form['fields'] );
+
+		// Full-width → half-width alphanumerics for fields that ask for it.
+		$data = FPLANT_Submission_Manager::convert_halfwidth_fields( $data, $form['fields'] );
 
 		// Validation.
 		$validator         = new FPLANT_Validator();
@@ -828,6 +836,13 @@ class FPLANT_REST_API {
 			11,
 			3
 		);
+
+		// Expand address composite field sub-values into individual keys, as the
+		// shortcode route does before validating (the validator reads them).
+		$data = FPLANT_Submission_Manager::expand_address_fields( $data, $form['fields'] );
+
+		// Full-width → half-width alphanumerics for fields that ask for it.
+		$data = FPLANT_Submission_Manager::convert_halfwidth_fields( $data, $form['fields'] );
 
 		// Validation
 		$validator         = new FPLANT_Validator();

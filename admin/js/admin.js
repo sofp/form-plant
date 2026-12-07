@@ -37,6 +37,12 @@
 		'desc_after_label', 'desc_before_input', 'desc_after_input',
 		// select / radio / checkbox
 		'options', 'layout', 'delimiter',
+		// select (empty first option)
+		'hide_empty_option',
+		// text / email / url (full-width → half-width)
+		'convert_halfwidth',
+		// email / url / tel / postal_code / number (format error message)
+		'format_message',
 		// date / date_select
 		'year_start', 'year_end',
 		// file
@@ -74,6 +80,12 @@
 	window.fplant.fields = window.fplant.fields || {};
 	window.fplant.fields._tabs = window.fplant.fields._tabs || [];
 	window.fplant.fields.version = '1.0';
+
+	// Types that offer each of the per-type inputs below. Shared by
+	// openFieldModal() / updateOptionsVisibility() / commitEditor().
+	const HALFWIDTH_FIELD_TYPES = ['text', 'email', 'url'];
+	const FORMAT_MESSAGE_FIELD_TYPES = ['email', 'url', 'tel', 'postal_code', 'number'];
+	const MIN_LENGTH_FIELD_TYPES = ['text', 'textarea'];
 	// registerTab({ id, label, types:['*']|['select',...], render($panel, field), read($panel, field), priority })
 	window.fplant.fields.registerTab = function(config) {
 		if (!config || !config.id || typeof config.render !== 'function') {
@@ -298,6 +310,20 @@
 		const textareaMaxlength = fieldValidation.max_length || (field && field.type === 'textarea' && field.maxlength) || '';
 		$('#fplant-field-textarea-maxlength').val(textareaMaxlength);
 		$('#fplant-field-maxlength-message').val(fieldValidation.max_length_message || '');
+
+		// Min length rule + its message (validation.min_length / min_length_message)
+		$('#fplant-field-minlength').val(fieldValidation.min_length || '');
+		$('#fplant-field-minlength-message').val(fieldValidation.min_length_message || '');
+
+		// Format error message (email / url / tel / postal_code / number)
+		$('#fplant-field-format-message').val(field && field.format_message ? field.format_message : '');
+
+		// Full-width → half-width conversion (text / email / url)
+		$('#fplant-field-convert-halfwidth').prop('checked', !!(field && field.convert_halfwidth));
+
+		// Empty first option (select). Stored inverted (hide_empty_option) so a
+		// field saved before the setting existed keeps showing the option.
+		$('#fplant-field-show-empty-option').prop('checked', !(field && field.hide_empty_option));
 
 		// Set default value (input + multi-line variant for textarea)
 		$('#fplant-field-default-value').val(field && field.default ? field.default : '');
@@ -568,7 +594,15 @@
 			$('#fplant-field-address-section').hide();
 		}
 
+		// Empty first option (select only)
+		$('#fplant-field-empty-option-section').toggle(fieldType === 'select');
+
+		// Full-width → half-width conversion
+		$('#fplant-field-halfwidth-section').toggle(HALFWIDTH_FIELD_TYPES.indexOf(fieldType) !== -1);
+
 		// Validation-tab sections (relocated from the Basic tab) — shown per type.
+		$('#fplant-field-format-message-section').toggle(FORMAT_MESSAGE_FIELD_TYPES.indexOf(fieldType) !== -1);
+		$('#fplant-field-minlength-section').toggle(MIN_LENGTH_FIELD_TYPES.indexOf(fieldType) !== -1);
 		$('#fplant-field-maxlength-text-section').toggle(['text', 'email', 'url', 'password'].indexOf(fieldType) !== -1);
 		$('#fplant-field-name-parts-validation-section').toggle(fieldType === 'name_parts');
 		$('#fplant-field-name-kana-validation-section').toggle(fieldType === 'name_kana');
@@ -1012,6 +1046,13 @@
 			const field = (currentEditingIndex !== null && formFields[currentEditingIndex])
 				? $.extend(true, {}, formFields[currentEditingIndex])
 				: {};
+			// Validation rules the editor has no input for (pattern, pattern_message,
+			// a max_length on a non-textarea, ... written by the migration tool or by
+			// code) must survive a save. Keep them unless the type changed: a rule
+			// made for the old type would be wrong for the new one.
+			const keptValidation = (field.type === fieldType && field.validation && !Array.isArray(field.validation))
+				? field.validation
+				: {};
 			CORE_FIELD_KEYS.forEach(function(coreKey) { delete field[coreKey]; });
 
 			field.type = fieldType;
@@ -1025,7 +1066,40 @@
 			field.desc_after_label = descAfterLabel;
 			field.desc_before_input = descBeforeInput;
 			field.desc_after_input = descAfterInput;
-			field.validation = {};
+			field.validation = keptValidation;
+
+			// Min length rule + its optional message. The inputs own these two keys
+			// for the types that show them; other types keep what they had.
+			if (MIN_LENGTH_FIELD_TYPES.indexOf(fieldType) !== -1) {
+				delete field.validation.min_length;
+				delete field.validation.min_length_message;
+				const minLength = parseInt($('#fplant-field-minlength').val());
+				if (minLength > 0) {
+					field.validation.min_length = minLength;
+					const minLengthMessage = $('#fplant-field-minlength-message').val().trim();
+					if (minLengthMessage) {
+						field.validation.min_length_message = minLengthMessage;
+					}
+				}
+			}
+
+			// Format error message
+			if (FORMAT_MESSAGE_FIELD_TYPES.indexOf(fieldType) !== -1) {
+				const formatMessage = $('#fplant-field-format-message').val().trim();
+				if (formatMessage) {
+					field.format_message = formatMessage;
+				}
+			}
+
+			// Full-width → half-width conversion
+			if (HALFWIDTH_FIELD_TYPES.indexOf(fieldType) !== -1 && $('#fplant-field-convert-halfwidth').is(':checked')) {
+				field.convert_halfwidth = true;
+			}
+
+			// Empty first option (select): stored only when turned off
+			if (fieldType === 'select' && !$('#fplant-field-show-empty-option').is(':checked')) {
+				field.hide_empty_option = true;
+			}
 
 			// For date types that need range settings
 			if (fieldType === 'date' || fieldType === 'date_select') {
@@ -1071,6 +1145,8 @@
 				// field.validation so the server enforces it (and lets the user
 				// exceed it to actually trigger the message) instead of a hard
 				// HTML maxlength cap.
+				delete field.validation.max_length;
+				delete field.validation.max_length_message;
 				const textareaMaxlength = $('#fplant-field-textarea-maxlength').val();
 				if (textareaMaxlength) {
 					field.validation.max_length = parseInt(textareaMaxlength);
@@ -2882,9 +2958,12 @@
 			input_submit_id: $('#fplant-input-submit-id').val(),
 			form_tag_class: $('#fplant-form-tag-class').val(),
 			form_tag_id: $('#fplant-form-tag-id').val(),
+			button_tag: $('.fplant-setting-button-tag').val() === 'input' ? 'input' : 'button',
+			mwwpform_compat: $('.fplant-setting-mwwpform-compat').is(':checked'),
 			use_confirmation: $('.fplant-setting-use-confirmation').is(':checked'),
 			confirmation_title: $('.fplant-setting-confirmation-title').val(),
 			confirmation_message: $('.fplant-setting-confirmation-message').val(),
+			confirmation_empty_text: $('.fplant-setting-confirmation-empty-text').val(),
 			use_confirmation_template: $('.fplant-setting-use-confirmation-template').is(':checked'),
 			confirmation_template: $('.fplant-confirmation-template').val(),
 			confirmation_back_text: $('#fplant-confirmation-back-text').val(),

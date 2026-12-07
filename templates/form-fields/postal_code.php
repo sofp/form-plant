@@ -54,7 +54,12 @@ if ( $fplant_postal_autofill && $fplant_is_ja ) {
 
 <div class="<?php echo esc_attr( $fplant_field_class ); ?>"<?php echo $fplant_autofill_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above ?> data-postal-format="<?php echo esc_attr( $fplant_postal_format ); ?>">
 <?php if ( 'split' === $fplant_postal_format ) : ?>
-	<div class="fplant-postal-code-split">
+	<?php
+	// MW WP Form compatibility mode: MW's class on the box that holds the two
+	// inputs, and MW's size attributes (its CSS leaves the width to size).
+	$fplant_postal_compat = FPLANT_Field_Manager::is_mwwpform_compat( isset( $form_settings ) ? $form_settings : array() );
+	?>
+	<div class="fplant-postal-code-split<?php echo $fplant_postal_compat ? ' mwform-zip-field' : ''; ?>">
 		<?php if ( $fplant_is_ja ) : ?>
 
 		<?php endif; ?>
@@ -63,6 +68,9 @@ if ( $fplant_postal_autofill && $fplant_is_ja ) {
 			id="<?php echo esc_attr( $fplant_field_id ); ?>"
 			name="<?php echo esc_attr( $fplant_field_name ); ?>[part1]"
 			class="fplant-postal-code-input fplant-postal-code-part1"
+			<?php if ( $fplant_postal_compat ) : ?>
+				size="4"
+			<?php endif; ?>
 			data-field-name="<?php echo esc_attr( $fplant_field_name ); ?>"
 			value="<?php echo esc_attr( $fplant_postal_part1 ); ?>"
 			maxlength="3"
@@ -79,6 +87,9 @@ if ( $fplant_postal_autofill && $fplant_is_ja ) {
 			type="text"
 			name="<?php echo esc_attr( $fplant_field_name ); ?>[part2]"
 			class="fplant-postal-code-input fplant-postal-code-part2"
+			<?php if ( $fplant_postal_compat ) : ?>
+				size="5"
+			<?php endif; ?>
 			data-field-name="<?php echo esc_attr( $fplant_field_name ); ?>"
 			value="<?php echo esc_attr( $fplant_postal_part2 ); ?>"
 			maxlength="4"
