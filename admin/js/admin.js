@@ -2978,7 +2978,7 @@
 			redirect_url: $('.fplant-setting-redirect-url').val(),
 			complete_shortcode_enabled: $('.fplant-setting-complete-shortcode-enabled').is(':checked'),
 			complete_shortcode_fallback_url: $('.fplant-setting-complete-shortcode-fallback-url').val() || '',
-			save_submission: $('.fplant-setting-save-submission:checked').val() || 'none',
+			save_submission: $('.fplant-setting-save-submission:checked').val() || 'full',
 			required_mark_text: $('.fplant-setting-required-mark').val() || '*',
 			design_type: $('input[name="design_type"]:checked').val() || 'simple1',
 			design_options: collectDesignOptions(),

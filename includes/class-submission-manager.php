@@ -157,19 +157,7 @@ class FPLANT_Submission_Manager {
 		}
 
 		// Check submission save settings (default is 'full' = save all)
-		$save_submission = isset( $form['settings']['save_submission'] ) ? $form['settings']['save_submission'] : 'full';
-
-		// Backward compatibility: convert from old format (true/false)
-		if ( true === $save_submission || 'true' === $save_submission || '1' === $save_submission || 1 === $save_submission ) {
-			$save_submission = 'full';
-		} elseif ( false === $save_submission || 'false' === $save_submission || '' === $save_submission || '0' === $save_submission || 0 === $save_submission ) {
-			$save_submission = 'none';
-		}
-
-		// Use default for invalid values
-		if ( ! in_array( $save_submission, array( 'none', 'metadata_only', 'full' ), true ) ) {
-			$save_submission = 'full';
-		}
+		$save_submission = FPLANT_Form_Manager::get_save_submission_mode( isset( $form['settings'] ) ? $form['settings'] : array() );
 
 		$submission_id = 0;
 
@@ -954,6 +942,10 @@ class FPLANT_Submission_Manager {
 
 		$output = fopen( 'php://output', 'w' );
 
+		// Every fputcsv() below passes an empty $escape: RFC 4180 quoting, as Excel reads it.
+		// The PHP default ("\\") leaves a quote after a backslash undoubled, which Excel
+		// misreads, and relying on that default is deprecated as of PHP 8.4.
+
 		if ( $is_sjis ) {
 			// Convert UTF-8 output to Windows Shift-JIS (CP932) on the fly. Shift-JIS files use no BOM.
 			stream_filter_append( $output, 'convert.iconv.UTF-8/CP932//TRANSLIT', STREAM_FILTER_WRITE );
@@ -973,7 +965,7 @@ class FPLANT_Submission_Manager {
 			}
 			$headers[] = 'IP Address';
 
-			fputcsv( $output, $headers );
+			fputcsv( $output, $headers, ',', '"', '' );
 
 			// Data rows
 			foreach ( $submissions as $submission ) {
@@ -1011,12 +1003,12 @@ class FPLANT_Submission_Manager {
 
 				$row[] = $this->sanitize_csv_value( $submission['ip_address'] );
 
-				fputcsv( $output, $row );
+				fputcsv( $output, $row, ',', '"', '' );
 			}
 		} else {
 			// All forms export (generic format)
 			$headers = array( 'ID', 'Form', 'Submitted At', 'Data', 'IP Address' );
-			fputcsv( $output, $headers );
+			fputcsv( $output, $headers, ',', '"', '' );
 
 			foreach ( $submissions as $submission ) {
 				$submission_form = FPLANT_Database::get_form( $submission['form_id'] );
@@ -1055,7 +1047,7 @@ class FPLANT_Submission_Manager {
 					$this->sanitize_csv_value( $submission['ip_address'] ),
 				);
 
-				fputcsv( $output, $row );
+				fputcsv( $output, $row, ',', '"', '' );
 			}
 		}
 
@@ -1409,7 +1401,9 @@ class FPLANT_Submission_Manager {
 			$finfo = finfo_open( FILEINFO_MIME_TYPE );
 			if ( $finfo ) {
 				$real_mime_type = finfo_file( $finfo, $tmp_name );
-				finfo_close( $finfo );
+				if ( PHP_VERSION_ID < 80100 ) { // finfo_close() has no effect as of PHP 8.1 and is deprecated as of PHP 8.5.
+					finfo_close( $finfo );
+				}
 			}
 		} elseif ( '' !== $tmp_name && function_exists( 'mime_content_type' ) ) {
 			$real_mime_type = mime_content_type( $tmp_name );

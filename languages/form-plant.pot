@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Form Plant 1.6.0\n"
+"Project-Id-Version: Form Plant 1.6.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/form-plant\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-07T09:34:24+00:00\n"
+"POT-Creation-Date: 2026-12-08T02:54:07+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: form-plant\n"
@@ -116,28 +116,28 @@ msgstr ""
 #: admin/views/form-edit.php:74
 #: includes/class-form-list-table.php:142
 #: includes/class-form-list-table.php:370
-#: includes/class-form-list-table.php:834
+#: includes/class-form-list-table.php:833
 msgid "Published"
 msgstr ""
 
 #: admin/views/form-edit.php:75
 #: includes/class-form-list-table.php:143
 #: includes/class-form-list-table.php:371
-#: includes/class-form-list-table.php:835
+#: includes/class-form-list-table.php:834
 msgid "Private"
 msgstr ""
 
 #: admin/views/form-edit.php:76
 #: includes/class-form-list-table.php:144
 #: includes/class-form-list-table.php:372
-#: includes/class-form-list-table.php:836
+#: includes/class-form-list-table.php:835
 msgid "Draft"
 msgstr ""
 
 #: admin/views/form-edit.php:77
 #: includes/class-form-list-table.php:145
 #: includes/class-form-list-table.php:373
-#: includes/class-form-list-table.php:837
+#: includes/class-form-list-table.php:836
 msgid "Pending Review"
 msgstr ""
 
@@ -148,8 +148,8 @@ msgid "Move to Trash"
 msgstr ""
 
 #: admin/views/form-edit.php:85
-#: admin/views/form-edit.php:1262
-#: admin/views/form-edit.php:1312
+#: admin/views/form-edit.php:1255
+#: admin/views/form-edit.php:1305
 #: includes/class-form-list-table.php:452
 msgid "Copy"
 msgstr ""
@@ -163,7 +163,7 @@ msgid "Publish"
 msgstr ""
 
 #: admin/views/form-edit.php:97
-#: includes/class-form-list-table.php:844
+#: includes/class-form-list-table.php:843
 msgid "Update"
 msgstr ""
 
@@ -172,8 +172,8 @@ msgid "Field Settings"
 msgstr ""
 
 #: admin/views/form-edit.php:107
-#: admin/views/form-edit.php:1785
-#: admin/views/form-edit.php:2132
+#: admin/views/form-edit.php:1778
+#: admin/views/form-edit.php:2125
 #: includes/class-admin.php:577
 #: includes/class-form-list-table.php:82
 msgid "Layout"
@@ -217,9 +217,9 @@ msgid "Form Tag Settings"
 msgstr ""
 
 #: admin/views/form-edit.php:160
-#: admin/views/form-edit.php:2508
-#: admin/views/form-edit.php:2554
-#: admin/views/form-edit.php:2600
+#: admin/views/form-edit.php:2501
+#: admin/views/form-edit.php:2547
+#: admin/views/form-edit.php:2593
 msgid "CSS Class"
 msgstr ""
 
@@ -232,9 +232,9 @@ msgid "Added to the default fplant-form class"
 msgstr ""
 
 #: admin/views/form-edit.php:173
-#: admin/views/form-edit.php:2519
-#: admin/views/form-edit.php:2565
-#: admin/views/form-edit.php:2611
+#: admin/views/form-edit.php:2512
+#: admin/views/form-edit.php:2558
+#: admin/views/form-edit.php:2604
 #: admin/views/submission-list.php:98
 #: includes/class-admin.php:958
 msgid "ID"
@@ -246,14 +246,14 @@ msgstr ""
 
 #: admin/views/form-edit.php:187
 #: admin/views/form-edit.php:402
-#: admin/views/form-edit.php:2494
-#: admin/views/form-edit.php:2586
+#: admin/views/form-edit.php:2487
+#: admin/views/form-edit.php:2579
 msgid "Submit Button Settings"
 msgstr ""
 
 #: admin/views/form-edit.php:190
 #: admin/views/form-edit.php:359
-#: admin/views/form-edit.php:2504
+#: admin/views/form-edit.php:2497
 #: includes/class-embed.php:373
 #: includes/class-field-manager.php:234
 #: includes/class-field-manager.php:1382
@@ -261,7 +261,7 @@ msgstr ""
 #: includes/class-form-plant.php:792
 #: includes/class-rest-api.php:480
 #: includes/class-shortcode.php:561
-#: includes/class-submission-manager.php:1922
+#: includes/class-submission-manager.php:1916
 #: templates/embed.php:155
 #: templates/form-wrapper.php:89
 msgid "Submit"
@@ -412,13 +412,13 @@ msgstr ""
 
 #: admin/views/form-edit.php:355
 #: admin/views/migration-page.php:58
-#: includes/class-form-list-table.php:824
+#: includes/class-form-list-table.php:823
 msgid "Title"
 msgstr ""
 
 #: admin/views/form-edit.php:356
 #: includes/class-form-list-table.php:601
-#: includes/class-form-plant.php:1222
+#: includes/class-form-plant.php:1224
 msgid "Message"
 msgstr ""
 
@@ -428,14 +428,14 @@ msgstr ""
 
 #: admin/views/form-edit.php:358
 #: admin/views/form-edit.php:392
-#: admin/views/form-edit.php:2550
+#: admin/views/form-edit.php:2543
 #: includes/class-embed.php:372
 #: includes/class-field-manager.php:233
 #: includes/class-field-manager.php:1377
 #: includes/class-form-plant.php:521
 #: includes/class-form-plant.php:569
 #: includes/class-form-plant.php:793
-#: includes/class-submission-manager.php:1917
+#: includes/class-submission-manager.php:1911
 msgid "Back"
 msgstr ""
 
@@ -460,7 +460,7 @@ msgid "Custom HTML template (default template will be used if empty)"
 msgstr ""
 
 #: admin/views/form-edit.php:389
-#: admin/views/form-edit.php:2540
+#: admin/views/form-edit.php:2533
 msgid "Back Button Settings"
 msgstr ""
 
@@ -469,7 +469,7 @@ msgid "Configure back button text, CSS class, and ID"
 msgstr ""
 
 #: admin/views/form-edit.php:405
-#: admin/views/form-edit.php:2596
+#: admin/views/form-edit.php:2589
 #: includes/class-form-plant.php:572
 #: includes/class-form-plant.php:794
 msgid "Submit Form"
@@ -508,8 +508,8 @@ msgid "Normal (decorated)"
 msgstr ""
 
 #: admin/views/form-edit.php:452
-#: admin/views/form-edit.php:2404
-#: includes/class-form-list-table.php:624
+#: admin/views/form-edit.php:2397
+#: includes/class-form-list-table.php:623
 #: includes/class-validator.php:1032
 msgid "None"
 msgstr ""
@@ -734,95 +734,104 @@ msgid "Separate multiple addresses with commas. Available tag: {admin_email}"
 msgstr ""
 
 #: admin/views/form-edit.php:811
-#: admin/views/form-edit.php:927
+#: admin/views/form-edit.php:929
 msgid "Sender Name"
 msgstr ""
 
-#: admin/views/form-edit.php:821
-#: admin/views/form-edit.php:937
+#: admin/views/form-edit.php:818
+#: admin/views/form-edit.php:936
+msgid "Available tags: {field:field_name}, {site_name}"
+msgstr ""
+
+#: admin/views/form-edit.php:822
+#: admin/views/form-edit.php:940
 msgid "Sender Email Address"
 msgstr ""
 
-#: admin/views/form-edit.php:831
-#: admin/views/form-edit.php:947
+#: admin/views/form-edit.php:832
+#: admin/views/form-edit.php:950
 msgid "Subject"
 msgstr ""
 
-#: admin/views/form-edit.php:835
 #: admin/views/form-edit.php:836
+#: admin/views/form-edit.php:837
 msgid "[{form_title}] New Inquiry"
 msgstr ""
 
-#: admin/views/form-edit.php:839
+#: admin/views/form-edit.php:840
 msgid "Available tags: {form_title}, {submission_id}, {site_name}, {admin_email}"
 msgstr ""
 
-#: admin/views/form-edit.php:844
-#: admin/views/form-edit.php:960
+#: admin/views/form-edit.php:845
+#: admin/views/form-edit.php:963
 msgid "Email Body"
 msgstr ""
 
-#: admin/views/form-edit.php:848
-#: admin/views/form-edit.php:964
+#: admin/views/form-edit.php:849
+#: admin/views/form-edit.php:967
 msgid "Enter email body"
 msgstr ""
 
-#: admin/views/form-edit.php:850
+#: admin/views/form-edit.php:851
 msgid "You have received a new inquiry."
 msgstr ""
 
-#: admin/views/form-edit.php:850
+#: admin/views/form-edit.php:851
 msgid "Submission Date:"
 msgstr ""
 
-#: admin/views/form-edit.php:850
+#: admin/views/form-edit.php:851
 msgid "Submission ID:"
 msgstr ""
 
-#: admin/views/form-edit.php:854
+#: admin/views/form-edit.php:855
 msgid "Available tags: {all_fields}, {field:field_name}, {submission_id}, {submission_date}, {ip_address}, {admin_email}"
 msgstr ""
 
-#: admin/views/form-edit.php:859
-#: admin/views/form-edit.php:975
+#: admin/views/form-edit.php:860
+#: admin/views/form-edit.php:978
 msgid "CC"
 msgstr ""
 
-#: admin/views/form-edit.php:866
-#: admin/views/form-edit.php:877
-#: admin/views/form-edit.php:982
-#: admin/views/form-edit.php:993
+#: admin/views/form-edit.php:867
+#: admin/views/form-edit.php:878
+#: admin/views/form-edit.php:985
+#: admin/views/form-edit.php:996
 msgid "Separate multiple addresses with commas"
 msgstr ""
 
-#: admin/views/form-edit.php:870
-#: admin/views/form-edit.php:986
+#: admin/views/form-edit.php:871
+#: admin/views/form-edit.php:989
 msgid "BCC"
 msgstr ""
 
-#: admin/views/form-edit.php:881
-#: admin/views/form-edit.php:997
+#: admin/views/form-edit.php:882
+#: admin/views/form-edit.php:1000
 msgid "Reply-To"
 msgstr ""
 
-#: admin/views/form-edit.php:888
-#: admin/views/form-edit.php:1004
+#: admin/views/form-edit.php:889
+#: admin/views/form-edit.php:1007
 msgid "Reply destination when the recipient replies to this email"
 msgstr ""
 
-#: admin/views/form-edit.php:894
+#: admin/views/form-edit.php:890
+msgid "Available tag: {field:field_name}. Enter the tag of the email field to have replies go to the visitor."
+msgstr ""
+
+#: admin/views/form-edit.php:896
 msgid "Auto-reply Email Settings"
 msgstr ""
 
-#: admin/views/form-edit.php:905
+#: admin/views/form-edit.php:907
 msgid "Send auto-reply email to user"
 msgstr ""
 
-#: admin/views/form-edit.php:910
+#: admin/views/form-edit.php:912
 msgid "Recipient Field"
 msgstr ""
 
-#: admin/views/form-edit.php:912
+#: admin/views/form-edit.php:914
 #: templates/form-fields/address-ja.php:133
 #: templates/form-fields/address.php:132
 #: templates/form-fields/prefecture.php:34
@@ -830,782 +839,782 @@ msgstr ""
 msgid "Please select"
 msgstr ""
 
-#: admin/views/form-edit.php:923
+#: admin/views/form-edit.php:925
 msgid "Select an email type field"
 msgstr ""
 
-#: admin/views/form-edit.php:951
-#: admin/views/form-edit.php:952
-#: includes/class-form-plant.php:1288
+#: admin/views/form-edit.php:954
+#: admin/views/form-edit.php:955
+#: includes/class-form-plant.php:1290
 msgid "Thank you for your inquiry"
 msgstr ""
 
-#: admin/views/form-edit.php:955
+#: admin/views/form-edit.php:958
 msgid "Available tags: {form_title}, {field:field_name}, {submission_id}, {site_name}, {admin_email}"
 msgstr ""
 
-#: admin/views/form-edit.php:966
-#: includes/class-email-handler.php:634
+#: admin/views/form-edit.php:969
+#: includes/class-email-handler.php:732
 msgid "Thank you for your inquiry."
 msgstr ""
 
-#: admin/views/form-edit.php:966
+#: admin/views/form-edit.php:969
 msgid "We have received the following information."
 msgstr ""
 
-#: admin/views/form-edit.php:970
+#: admin/views/form-edit.php:973
 msgid "Available tags: {all_fields}, {field:field_name}, {submission_id}, {submission_date}, {site_name}, {site_url}, {admin_email}"
 msgstr ""
 
-#: admin/views/form-edit.php:1013
+#: admin/views/form-edit.php:1016
 msgid "Action After Submission"
 msgstr ""
 
-#: admin/views/form-edit.php:1017
+#: admin/views/form-edit.php:1020
 msgid "Action Type"
 msgstr ""
 
-#: admin/views/form-edit.php:1020
+#: admin/views/form-edit.php:1023
 msgid "Message Only"
 msgstr ""
 
-#: admin/views/form-edit.php:1023
+#: admin/views/form-edit.php:1026
 msgid "Completion Page"
 msgstr ""
 
-#: admin/views/form-edit.php:1026
-#: admin/views/form-edit.php:1076
+#: admin/views/form-edit.php:1029
+#: admin/views/form-edit.php:1079
 msgid "Redirect URL"
 msgstr ""
 
-#: admin/views/form-edit.php:1045
+#: admin/views/form-edit.php:1048
 msgid "Values entered in this form:"
 msgstr ""
 
-#: admin/views/form-edit.php:1046
+#: admin/views/form-edit.php:1049
 #: includes/class-form-plant.php:797
 msgid "(add fields to see their tags)"
 msgstr ""
 
-#: admin/views/form-edit.php:1047
+#: admin/views/form-edit.php:1050
 msgid "The short form {field_name} also works. System tags: {submission_id} (reference number), {form_title}, {site_name}, {site_url}, {submission_date}. {all_fields} lists every field with its value."
 msgstr ""
 
-#: admin/views/form-edit.php:1053
+#: admin/views/form-edit.php:1056
 msgid "Success Message"
 msgstr ""
 
-#: admin/views/form-edit.php:1057
+#: admin/views/form-edit.php:1060
 msgid "Submission completed successfully"
 msgstr ""
 
-#: admin/views/form-edit.php:1063
+#: admin/views/form-edit.php:1066
 msgid "Completion Page HTML"
 msgstr ""
 
-#: admin/views/form-edit.php:1069
+#: admin/views/form-edit.php:1072
 msgid "Enter the HTML to display after submission. The form will be hidden and this HTML will be shown."
 msgstr ""
 
-#: admin/views/form-edit.php:1070
+#: admin/views/form-edit.php:1073
 msgid "Submitted values are HTML-escaped."
 msgstr ""
 
-#: admin/views/form-edit.php:1084
+#: admin/views/form-edit.php:1087
 msgid "Enter the URL to redirect to after submission."
 msgstr ""
 
-#: admin/views/form-edit.php:1096
+#: admin/views/form-edit.php:1099
 msgid "Use the completion shortcode on the redirect page"
 msgstr ""
 
 #. translators: %s: shortcode example
-#: admin/views/form-edit.php:1102
+#: admin/views/form-edit.php:1105
 #, php-format
 msgid "Place %s on the redirect page to show the completion screen there (the Completion Page HTML below, or the success message). It is shown only right after a submission and cannot be shown again on reload. The submitted values are deleted as soon as the completion screen is shown (or after 5 minutes if the page is never opened), even when submissions are not saved."
 msgstr ""
 
-#: admin/views/form-edit.php:1108
+#: admin/views/form-edit.php:1111
 msgid "Redirect URL for direct visits to the completion page (visitors who did not arrive from this form)"
 msgstr ""
 
-#: admin/views/form-edit.php:1116
+#: admin/views/form-edit.php:1119
 msgid "Visitors who open the completion page directly, or reload it after the completion screen was shown, are sent here, so conversion tags on that page fire only after a real submission. Leave blank to send them to the published page that contains this form (detected automatically from the shortcode or block); if none is found, the site home is used. Set the URL explicitly when the form is placed in a widget or a theme template. Must be a URL on this site."
 msgstr ""
 
-#: admin/views/form-edit.php:1124
+#: admin/views/form-edit.php:1127
 #: includes/class-admin.php:987
 msgid "Submission Data"
 msgstr ""
 
-#: admin/views/form-edit.php:1153
+#: admin/views/form-edit.php:1146
 msgid "Do not save anything"
 msgstr ""
 
-#: admin/views/form-edit.php:1167
+#: admin/views/form-edit.php:1160
 msgid "Save only submission record (do not save input data)"
 msgstr ""
 
-#: admin/views/form-edit.php:1181
+#: admin/views/form-edit.php:1174
 msgid "Save submission data including input data"
 msgstr ""
 
-#: admin/views/form-edit.php:1186
+#: admin/views/form-edit.php:1179
 msgid "When \"Save only submission record\" is selected, only metadata such as submission date and IP address will be recorded, and input content will not be saved."
 msgstr ""
 
-#: admin/views/form-edit.php:1193
+#: admin/views/form-edit.php:1186
 msgid "URL Parameter Settings"
 msgstr ""
 
-#: admin/views/form-edit.php:1204
+#: admin/views/form-edit.php:1197
 msgid "Allow initial values from URL parameters"
 msgstr ""
 
-#: admin/views/form-edit.php:1208
+#: admin/views/form-edit.php:1201
 msgid "When enabled, field values can be set via URL parameters (e.g., ?field_name=value)"
 msgstr ""
 
-#: admin/views/form-edit.php:1211
+#: admin/views/form-edit.php:1204
 msgid "* Set {field_name} as the default value for each field."
 msgstr ""
 
-#: admin/views/form-edit.php:1218
+#: admin/views/form-edit.php:1211
 msgid "External Usage"
 msgstr ""
 
-#: admin/views/form-edit.php:1222
+#: admin/views/form-edit.php:1215
 msgid "Settings for embedding this form on external sites."
 msgstr ""
 
-#: admin/views/form-edit.php:1235
+#: admin/views/form-edit.php:1228
 msgid "Allow iframe embedding"
 msgstr ""
 
-#: admin/views/form-edit.php:1241
-#: admin/views/form-edit.php:1288
+#: admin/views/form-edit.php:1234
+#: admin/views/form-edit.php:1281
 msgid "Allowed Site URLs (multiple allowed)"
 msgstr ""
 
-#: admin/views/form-edit.php:1248
+#: admin/views/form-edit.php:1241
 msgid "Enter one URL per line. Only these sites will be allowed to embed via iframe."
 msgstr ""
 
-#: admin/views/form-edit.php:1253
-#: admin/views/form-edit.php:1300
+#: admin/views/form-edit.php:1246
+#: admin/views/form-edit.php:1293
 msgid "Embed Code"
 msgstr ""
 
-#: admin/views/form-edit.php:1282
+#: admin/views/form-edit.php:1275
 msgid "Allow JavaScript embedding"
 msgstr ""
 
-#: admin/views/form-edit.php:1295
+#: admin/views/form-edit.php:1288
 msgid "Enter one URL per line. Only these sites will be allowed for JS embedding (CORS control)."
 msgstr ""
 
-#: admin/views/form-edit.php:1328
+#: admin/views/form-edit.php:1321
 msgid "Extended Settings"
 msgstr ""
 
-#: admin/views/form-edit.php:1390
+#: admin/views/form-edit.php:1383
 msgid "Webhooks"
 msgstr ""
 
-#: admin/views/form-edit.php:1394
+#: admin/views/form-edit.php:1387
 msgid "When a submission completes, the form data is sent as signed JSON (POST) to the URLs below — for Zapier, Make, Google Apps Script or your own API. Up to 3 destinations per form, HTTPS only."
 msgstr ""
 
-#: admin/views/form-edit.php:1410
+#: admin/views/form-edit.php:1403
 msgid "Enable this webhook"
 msgstr ""
 
-#: admin/views/form-edit.php:1414
+#: admin/views/form-edit.php:1407
 #: includes/class-admin.php:1127
 msgid "Destination URL"
 msgstr ""
 
-#: admin/views/form-edit.php:1418
+#: admin/views/form-edit.php:1411
 msgid "Signing secret"
 msgstr ""
 
-#: admin/views/form-edit.php:1420
+#: admin/views/form-edit.php:1413
 msgid "Used for the X-FPlant-Signature header (HMAC-SHA256). Keep it secret."
 msgstr ""
 
-#: admin/views/form-edit.php:1423
+#: admin/views/form-edit.php:1416
 msgid "Regenerate the secret? The receiver must be updated with the new value."
 msgstr ""
 
-#: admin/views/form-edit.php:1423
+#: admin/views/form-edit.php:1416
 msgid "Regenerate secret"
 msgstr ""
 
-#: admin/views/form-edit.php:1424
+#: admin/views/form-edit.php:1417
 msgid "Send test"
 msgstr ""
 
-#: admin/views/form-edit.php:1425
+#: admin/views/form-edit.php:1418
 msgid "Remove"
 msgstr ""
 
-#: admin/views/form-edit.php:1441
+#: admin/views/form-edit.php:1434
 msgid "+ Add Webhook"
 msgstr ""
 
-#: admin/views/form-edit.php:1445
+#: admin/views/form-edit.php:1438
 msgid "Save the form to apply webhook changes. Delivery results are shown in each submission's detail view."
 msgstr ""
 
-#: admin/views/form-edit.php:1460
+#: admin/views/form-edit.php:1453
 msgid "CAPTCHA Settings"
 msgstr ""
 
-#: admin/views/form-edit.php:1486
+#: admin/views/form-edit.php:1479
 msgid "Do not use CAPTCHA"
 msgstr ""
 
-#: admin/views/form-edit.php:1501
+#: admin/views/form-edit.php:1494
 msgid "Google reCAPTCHA v2 (Checkbox)"
 msgstr ""
 
-#: admin/views/form-edit.php:1507
+#: admin/views/form-edit.php:1500
 msgid "Users must check the \"I'm not a robot\" checkbox before submitting."
 msgstr ""
 
-#: admin/views/form-edit.php:1522
+#: admin/views/form-edit.php:1515
 msgid "Google reCAPTCHA v3"
 msgstr ""
 
-#: admin/views/form-edit.php:1528
+#: admin/views/form-edit.php:1521
 msgid "Uses reCAPTCHA v3 (invisible/score-based) for automatic background verification."
 msgstr ""
 
-#: admin/views/form-edit.php:1543
+#: admin/views/form-edit.php:1536
 msgid "Cloudflare Turnstile"
 msgstr ""
 
-#: admin/views/form-edit.php:1549
+#: admin/views/form-edit.php:1542
 msgid "Uses Cloudflare Turnstile for automatic background verification."
 msgstr ""
 
 #. translators: %s: settings page link
-#: admin/views/form-edit.php:1559
+#: admin/views/form-edit.php:1552
 #, php-format
 msgid "To use CAPTCHA, please first set up the API keys on the %s."
 msgstr ""
 
-#: admin/views/form-edit.php:1560
+#: admin/views/form-edit.php:1553
 msgid "Settings page"
 msgstr ""
 
-#: admin/views/form-edit.php:1570
-#: includes/class-form-list-table.php:673
+#: admin/views/form-edit.php:1563
+#: includes/class-form-list-table.php:672
 msgid "Honeypot"
 msgstr ""
 
-#: admin/views/form-edit.php:1581
+#: admin/views/form-edit.php:1574
 msgid "Enable honeypot"
 msgstr ""
 
-#: admin/views/form-edit.php:1585
+#: admin/views/form-edit.php:1578
 msgid "An invisible dummy field is used to detect bots."
 msgstr ""
 
-#: admin/views/form-edit.php:1589
+#: admin/views/form-edit.php:1582
 msgid "Field name"
 msgstr ""
 
-#: admin/views/form-edit.php:1598
+#: admin/views/form-edit.php:1591
 msgid "Change the field name if it conflicts with your form fields."
 msgstr ""
 
-#: admin/views/form-edit.php:1606
+#: admin/views/form-edit.php:1599
 msgid "Rate Limiting"
 msgstr ""
 
-#: admin/views/form-edit.php:1617
+#: admin/views/form-edit.php:1610
 msgid "Enable rate limiting"
 msgstr ""
 
 #. translators: %1$s: minutes input field, %2$s: count input field
-#: admin/views/form-edit.php:1626
+#: admin/views/form-edit.php:1619
 #, php-format
 msgid "Block submissions exceeding %2$s times within %1$s minutes from the same IP address"
 msgstr ""
 
-#: admin/views/form-edit.php:1638
+#: admin/views/form-edit.php:1631
 msgid "Submission Speed Check"
 msgstr ""
 
-#: admin/views/form-edit.php:1649
+#: admin/views/form-edit.php:1642
 msgid "Enable submission speed check"
 msgstr ""
 
 #. translators: %s: seconds input field
-#: admin/views/form-edit.php:1658
+#: admin/views/form-edit.php:1651
 #, php-format
 msgid "Block submissions faster than %s seconds after form display"
 msgstr ""
 
-#: admin/views/form-edit.php:1664
+#: admin/views/form-edit.php:1657
 msgid "Rejects submissions that are faster than human input speed."
 msgstr ""
 
-#: admin/views/form-edit.php:1672
-#: includes/class-form-list-table.php:695
+#: admin/views/form-edit.php:1665
+#: includes/class-form-list-table.php:694
 msgid "Email Address Verification"
 msgstr ""
 
-#: admin/views/form-edit.php:1683
+#: admin/views/form-edit.php:1676
 msgid "Enable disposable email blocking"
 msgstr ""
 
-#: admin/views/form-edit.php:1688
+#: admin/views/form-edit.php:1681
 msgid "Block disposable email addresses like tempmail.com"
 msgstr ""
 
-#: admin/views/form-edit.php:1702
+#: admin/views/form-edit.php:1695
 msgid "Basic"
 msgstr ""
 
-#: admin/views/form-edit.php:1703
+#: admin/views/form-edit.php:1696
 msgid "Validation"
 msgstr ""
 
-#: admin/views/form-edit.php:1704
+#: admin/views/form-edit.php:1697
 msgid "Advanced"
 msgstr ""
 
-#: admin/views/form-edit.php:1708
+#: admin/views/form-edit.php:1701
 msgid "Field Type"
 msgstr ""
 
-#: admin/views/form-edit.php:1724
+#: admin/views/form-edit.php:1717
 msgid "Field Name"
 msgstr ""
 
-#: admin/views/form-edit.php:1726
+#: admin/views/form-edit.php:1719
 msgid "Only alphanumeric characters and underscores allowed"
 msgstr ""
 
-#: admin/views/form-edit.php:1730
+#: admin/views/form-edit.php:1723
 msgid "Field Label"
 msgstr ""
 
-#: admin/views/form-edit.php:1731
+#: admin/views/form-edit.php:1724
 #: includes/class-form-plant.php:829
 msgid "Your Name"
 msgstr ""
 
-#: admin/views/form-edit.php:1736
+#: admin/views/form-edit.php:1729
 msgid "Consent Text"
 msgstr ""
 
-#: admin/views/form-edit.php:1739
+#: admin/views/form-edit.php:1732
 msgid "Text displayed next to the checkbox. If left blank, the field label is used. HTML tags for links and emphasis (a, strong, em, br) are allowed. Example: I agree to the <a href=\"https://example.com/privacy/\" target=\"_blank\">Privacy Policy</a>"
 msgstr ""
 
-#: admin/views/form-edit.php:1743
+#: admin/views/form-edit.php:1736
 msgid "Show the field label on the form"
 msgstr ""
 
-#: admin/views/form-edit.php:1747
+#: admin/views/form-edit.php:1740
 msgid "Show on the confirmation screen"
 msgstr ""
 
-#: admin/views/form-edit.php:1751
+#: admin/views/form-edit.php:1744
 msgid "Include in emails ({all_fields})"
 msgstr ""
 
-#: admin/views/form-edit.php:1755
+#: admin/views/form-edit.php:1748
 msgid "Save to submission data"
 msgstr ""
 
-#: admin/views/form-edit.php:1761
-#: admin/views/form-edit.php:1946
-#: admin/views/form-edit.php:1991
-#: admin/views/form-edit.php:2214
+#: admin/views/form-edit.php:1754
+#: admin/views/form-edit.php:1939
+#: admin/views/form-edit.php:1984
+#: admin/views/form-edit.php:2207
 msgid "Placeholder"
 msgstr ""
 
-#: admin/views/form-edit.php:1769
-#: admin/views/form-edit.php:2145
+#: admin/views/form-edit.php:1762
+#: admin/views/form-edit.php:2138
 msgid "Options"
 msgstr ""
 
-#: admin/views/form-edit.php:1770
+#: admin/views/form-edit.php:1763
 msgid ""
 "value1:Label 1\n"
 "value2:Label 2\n"
 "value3"
 msgstr ""
 
-#: admin/views/form-edit.php:1771
+#: admin/views/form-edit.php:1764
 msgid "Enter one option per line. Use \"value:label\" format to set different value and label. If no colon, the text becomes both value and label."
 msgstr ""
 
-#: admin/views/form-edit.php:1778
+#: admin/views/form-edit.php:1771
 msgid "Show an empty option at the top"
 msgstr ""
 
-#: admin/views/form-edit.php:1780
+#: admin/views/form-edit.php:1773
 msgid "The empty option shows the placeholder text (\"Please select\" if blank). When turned off, the first option is selected initially."
 msgstr ""
 
-#: admin/views/form-edit.php:1789
-#: admin/views/form-edit.php:2136
+#: admin/views/form-edit.php:1782
+#: admin/views/form-edit.php:2129
 msgid "Vertical"
 msgstr ""
 
-#: admin/views/form-edit.php:1793
-#: admin/views/form-edit.php:2140
+#: admin/views/form-edit.php:1786
+#: admin/views/form-edit.php:2133
 msgid "Horizontal"
 msgstr ""
 
-#: admin/views/form-edit.php:1796
+#: admin/views/form-edit.php:1789
 msgid "Choose how options are displayed"
 msgstr ""
 
-#: admin/views/form-edit.php:1801
+#: admin/views/form-edit.php:1794
 msgid "Delimiter"
 msgstr ""
 
-#: admin/views/form-edit.php:1803
+#: admin/views/form-edit.php:1796
 msgid "Separator used when displaying multiple selected values in confirmation screen and emails"
 msgstr ""
 
-#: admin/views/form-edit.php:1808
+#: admin/views/form-edit.php:1801
 msgid "Year Range Settings"
 msgstr ""
 
-#: admin/views/form-edit.php:1811
+#: admin/views/form-edit.php:1804
 msgid "Start Year (Past)"
 msgstr ""
 
-#: admin/views/form-edit.php:1820
+#: admin/views/form-edit.php:1813
 msgid "How many years in the past"
 msgstr ""
 
-#: admin/views/form-edit.php:1823
+#: admin/views/form-edit.php:1816
 msgid "End Year (Future)"
 msgstr ""
 
-#: admin/views/form-edit.php:1832
+#: admin/views/form-edit.php:1825
 msgid "How many years in the future"
 msgstr ""
 
-#: admin/views/form-edit.php:1839
+#: admin/views/form-edit.php:1832
 msgid "File Upload Settings"
 msgstr ""
 
-#: admin/views/form-edit.php:1841
+#: admin/views/form-edit.php:1834
 msgid "Maximum File Size (MB)"
 msgstr ""
 
-#: admin/views/form-edit.php:1851
+#: admin/views/form-edit.php:1844
 msgid "Specify the maximum file size in MB (Default: 2MB)"
 msgstr ""
 
-#: admin/views/form-edit.php:1857
+#: admin/views/form-edit.php:1850
 msgid "Size"
 msgstr ""
 
-#: admin/views/form-edit.php:1866
+#: admin/views/form-edit.php:1859
 msgid "Display width of the input field (number of characters)"
 msgstr ""
 
-#: admin/views/form-edit.php:1873
+#: admin/views/form-edit.php:1866
 msgid "Convert full-width alphanumeric characters to half-width"
 msgstr ""
 
-#: admin/views/form-edit.php:1875
+#: admin/views/form-edit.php:1868
 msgid "Full-width letters and digits are converted to half-width when the visitor leaves the field, and again when the form is submitted."
 msgstr ""
 
-#: admin/views/form-edit.php:1880
+#: admin/views/form-edit.php:1873
 msgid "Textarea Field Settings"
 msgstr ""
 
-#: admin/views/form-edit.php:1883
+#: admin/views/form-edit.php:1876
 msgid "Rows"
 msgstr ""
 
-#: admin/views/form-edit.php:1892
+#: admin/views/form-edit.php:1885
 msgid "Number of visible text rows"
 msgstr ""
 
-#: admin/views/form-edit.php:1895
+#: admin/views/form-edit.php:1888
 #: includes/class-admin.php:478
 #: includes/class-admin.php:590
 msgid "Columns"
 msgstr ""
 
-#: admin/views/form-edit.php:1904
+#: admin/views/form-edit.php:1897
 msgid "Visible width (number of characters)"
 msgstr ""
 
-#: admin/views/form-edit.php:1911
+#: admin/views/form-edit.php:1904
 msgid "Name Field Settings"
 msgstr ""
 
-#: admin/views/form-edit.php:1913
-#: admin/views/form-edit.php:1959
+#: admin/views/form-edit.php:1906
+#: admin/views/form-edit.php:1952
 msgid "Number of Inputs"
 msgstr ""
 
-#: admin/views/form-edit.php:1915
-#: admin/views/form-edit.php:1961
+#: admin/views/form-edit.php:1908
+#: admin/views/form-edit.php:1954
 msgid "1 input"
 msgstr ""
 
-#: admin/views/form-edit.php:1916
-#: admin/views/form-edit.php:1962
+#: admin/views/form-edit.php:1909
+#: admin/views/form-edit.php:1955
 msgid "2 inputs (First / Last)"
 msgstr ""
 
-#: admin/views/form-edit.php:1917
-#: admin/views/form-edit.php:1963
+#: admin/views/form-edit.php:1910
+#: admin/views/form-edit.php:1956
 msgid "3 inputs (First / Middle / Last)"
 msgstr ""
 
-#: admin/views/form-edit.php:1922
+#: admin/views/form-edit.php:1915
 #: includes/class-field-manager.php:492
 #: includes/class-validator.php:133
 msgid "Last Name"
 msgstr ""
 
-#: admin/views/form-edit.php:1923
+#: admin/views/form-edit.php:1916
 #: includes/class-field-manager.php:493
 #: includes/class-validator.php:134
 msgid "First Name"
 msgstr ""
 
-#: admin/views/form-edit.php:1924
+#: admin/views/form-edit.php:1917
 #: includes/class-field-manager.php:494
 #: includes/class-validator.php:135
 msgid "Middle Name"
 msgstr ""
 
-#: admin/views/form-edit.php:1937
-#: admin/views/form-edit.php:2305
+#: admin/views/form-edit.php:1930
+#: admin/views/form-edit.php:2298
 msgid "Full Name"
 msgstr ""
 
-#: admin/views/form-edit.php:1942
-#: admin/views/form-edit.php:1987
+#: admin/views/form-edit.php:1935
+#: admin/views/form-edit.php:1980
 msgid "Sub-label"
 msgstr ""
 
-#: admin/views/form-edit.php:1957
+#: admin/views/form-edit.php:1950
 msgid "Kana Field Settings"
 msgstr ""
 
-#: admin/views/form-edit.php:1968
+#: admin/views/form-edit.php:1961
 #: includes/class-field-manager.php:506
 #: includes/class-validator.php:128
 msgid "Last Name (Kana)"
 msgstr ""
 
-#: admin/views/form-edit.php:1969
+#: admin/views/form-edit.php:1962
 #: includes/class-field-manager.php:507
 #: includes/class-validator.php:129
 msgid "First Name (Kana)"
 msgstr ""
 
-#: admin/views/form-edit.php:1970
+#: admin/views/form-edit.php:1963
 #: includes/class-field-manager.php:508
 #: includes/class-validator.php:130
 msgid "Middle Name (Kana)"
 msgstr ""
 
-#: admin/views/form-edit.php:1982
-#: admin/views/form-edit.php:2325
+#: admin/views/form-edit.php:1975
+#: admin/views/form-edit.php:2318
 msgid "Full Name (Kana)"
 msgstr ""
 
-#: admin/views/form-edit.php:2002
+#: admin/views/form-edit.php:1995
 msgid "Password Field Settings"
 msgstr ""
 
-#: admin/views/form-edit.php:2008
+#: admin/views/form-edit.php:2001
 msgid "Mask value in email notifications"
 msgstr ""
 
-#: admin/views/form-edit.php:2012
+#: admin/views/form-edit.php:2005
 msgid "Replace the password value with masked characters in email notifications"
 msgstr ""
 
-#: admin/views/form-edit.php:2020
+#: admin/views/form-edit.php:2013
 msgid "Mask value when saving data"
 msgstr ""
 
-#: admin/views/form-edit.php:2024
+#: admin/views/form-edit.php:2017
 msgid "Replace the password value with masked characters before saving to database (irreversible)"
 msgstr ""
 
-#: admin/views/form-edit.php:2031
+#: admin/views/form-edit.php:2024
 msgid "HTML Content"
 msgstr ""
 
-#: admin/views/form-edit.php:2033
+#: admin/views/form-edit.php:2026
 msgid "<p>Enter your HTML content here...</p>"
 msgstr ""
 
-#: admin/views/form-edit.php:2034
+#: admin/views/form-edit.php:2027
 msgid "Enter the HTML content to display. This field is for display only and will not be submitted."
 msgstr ""
 
-#: admin/views/form-edit.php:2039
+#: admin/views/form-edit.php:2032
 msgid "Custom Mail Tag Settings"
 msgstr ""
 
-#: admin/views/form-edit.php:2041
+#: admin/views/form-edit.php:2034
 msgid "Value is supplied by the `fplant_custom_mail_tag_value_{name}` PHP filter and included in the submission data / email body."
 msgstr ""
 
-#: admin/views/form-edit.php:2046
+#: admin/views/form-edit.php:2039
 msgid "Display the resolved value in the form"
 msgstr ""
 
-#: admin/views/form-edit.php:2050
+#: admin/views/form-edit.php:2043
 msgid "Wrapper element (when displayed)"
 msgstr ""
 
-#: admin/views/form-edit.php:2052
+#: admin/views/form-edit.php:2045
 msgid "Inline (span)"
 msgstr ""
 
-#: admin/views/form-edit.php:2053
+#: admin/views/form-edit.php:2046
 msgid "Block (div)"
 msgstr ""
 
-#: admin/views/form-edit.php:2054
+#: admin/views/form-edit.php:2047
 msgid "Hidden input only (no visible element)"
 msgstr ""
 
-#: admin/views/form-edit.php:2061
+#: admin/views/form-edit.php:2054
 msgid "Phone Number Settings"
 msgstr ""
 
-#: admin/views/form-edit.php:2063
-#: admin/views/form-edit.php:2075
+#: admin/views/form-edit.php:2056
+#: admin/views/form-edit.php:2068
 msgid "Input Format"
 msgstr ""
 
-#: admin/views/form-edit.php:2065
-#: admin/views/form-edit.php:2077
-#: admin/views/form-edit.php:2157
+#: admin/views/form-edit.php:2058
+#: admin/views/form-edit.php:2070
+#: admin/views/form-edit.php:2150
 msgid "Single input"
 msgstr ""
 
-#: admin/views/form-edit.php:2066
+#: admin/views/form-edit.php:2059
 msgid "Split input (3 fields)"
 msgstr ""
 
-#: admin/views/form-edit.php:2073
+#: admin/views/form-edit.php:2066
 msgid "Postal Code Settings"
 msgstr ""
 
-#: admin/views/form-edit.php:2078
-#: admin/views/form-edit.php:2158
+#: admin/views/form-edit.php:2071
+#: admin/views/form-edit.php:2151
 msgid "Split input (3 + 4 digits)"
 msgstr ""
 
-#: admin/views/form-edit.php:2084
-#: admin/views/form-edit.php:2165
+#: admin/views/form-edit.php:2077
+#: admin/views/form-edit.php:2158
 msgid "Show search button"
 msgstr ""
 
-#: admin/views/form-edit.php:2086
-#: admin/views/form-edit.php:2167
+#: admin/views/form-edit.php:2079
+#: admin/views/form-edit.php:2160
 msgid "Display a search button next to the postal code input."
 msgstr ""
 
-#: admin/views/form-edit.php:2091
+#: admin/views/form-edit.php:2084
 msgid "Enable auto-fill from postal code"
 msgstr ""
 
-#: admin/views/form-edit.php:2093
+#: admin/views/form-edit.php:2086
 msgid "Automatically fills address fields when a valid postal code is entered. Available for Japanese locale only."
 msgstr ""
 
-#: admin/views/form-edit.php:2097
+#: admin/views/form-edit.php:2090
 msgid "Field 1 only (text): all address info. Field 1 only (select): prefecture only. Fields 1+2: prefecture + remaining. Fields 1+2+3: prefecture, city, street."
 msgstr ""
 
-#: admin/views/form-edit.php:2100
+#: admin/views/form-edit.php:2093
 msgid "Auto-fill field 1"
 msgstr ""
 
-#: admin/views/form-edit.php:2102
-#: admin/views/form-edit.php:2108
-#: admin/views/form-edit.php:2114
+#: admin/views/form-edit.php:2095
+#: admin/views/form-edit.php:2101
+#: admin/views/form-edit.php:2107
 msgid "-- Not set --"
 msgstr ""
 
-#: admin/views/form-edit.php:2106
+#: admin/views/form-edit.php:2099
 msgid "Auto-fill field 2"
 msgstr ""
 
-#: admin/views/form-edit.php:2112
+#: admin/views/form-edit.php:2105
 msgid "Auto-fill field 3"
 msgstr ""
 
-#: admin/views/form-edit.php:2122
+#: admin/views/form-edit.php:2115
 msgid "Prefecture Settings"
 msgstr ""
 
-#: admin/views/form-edit.php:2124
+#: admin/views/form-edit.php:2117
 msgid "Display Type"
 msgstr ""
 
-#: admin/views/form-edit.php:2126
-#: admin/views/form-edit.php:2172
+#: admin/views/form-edit.php:2119
+#: admin/views/form-edit.php:2165
 msgid "Dropdown"
 msgstr ""
 
-#: admin/views/form-edit.php:2127
+#: admin/views/form-edit.php:2120
 msgid "Radio Button"
 msgstr ""
 
-#: admin/views/form-edit.php:2128
+#: admin/views/form-edit.php:2121
 #: includes/class-field-manager.php:346
 msgid "Checkbox"
 msgstr ""
 
-#: admin/views/form-edit.php:2147
+#: admin/views/form-edit.php:2140
 msgid "Enter one option per line. You can change the order or edit choices."
 msgstr ""
 
-#: admin/views/form-edit.php:2153
+#: admin/views/form-edit.php:2146
 msgid "Address Settings"
 msgstr ""
 
-#: admin/views/form-edit.php:2155
+#: admin/views/form-edit.php:2148
 msgid "Postal Code Format"
 msgstr ""
 
-#: admin/views/form-edit.php:2160
-#: admin/views/form-edit.php:2175
+#: admin/views/form-edit.php:2153
+#: admin/views/form-edit.php:2168
 msgid "Japanese locale only."
 msgstr ""
 
-#: admin/views/form-edit.php:2170
+#: admin/views/form-edit.php:2163
 msgid "Prefecture Display Type"
 msgstr ""
 
-#: admin/views/form-edit.php:2173
+#: admin/views/form-edit.php:2166
 #: includes/class-field-manager.php:291
 msgid "Text"
 msgstr ""
 
-#: admin/views/form-edit.php:2178
+#: admin/views/form-edit.php:2171
 msgid "Sub-field Labels"
 msgstr ""
 
-#: admin/views/form-edit.php:2181
-#: admin/views/form-edit.php:2192
+#: admin/views/form-edit.php:2174
+#: admin/views/form-edit.php:2185
 #: includes/class-field-manager.php:384
 #: includes/class-field-manager.php:578
 #: includes/class-validator.php:432
@@ -1614,347 +1623,347 @@ msgstr ""
 msgid "Postal Code"
 msgstr ""
 
-#: admin/views/form-edit.php:2182
+#: admin/views/form-edit.php:2175
 #: includes/class-field-manager.php:392
 #: includes/class-field-manager.php:579
 #: templates/form-fields/address-ja.php:59
 msgid "Prefecture"
 msgstr ""
 
+#: admin/views/form-edit.php:2176
 #: admin/views/form-edit.php:2183
-#: admin/views/form-edit.php:2190
 #: includes/class-field-manager.php:580
 #: templates/form-fields/address-ja.php:60
 #: templates/form-fields/address.php:58
 msgid "City"
 msgstr ""
 
-#: admin/views/form-edit.php:2184
-#: admin/views/form-edit.php:2188
+#: admin/views/form-edit.php:2177
+#: admin/views/form-edit.php:2181
 #: includes/class-field-manager.php:581
 #: templates/form-fields/address-ja.php:61
 #: templates/form-fields/address.php:59
 msgid "Street Address"
 msgstr ""
 
-#: admin/views/form-edit.php:2185
+#: admin/views/form-edit.php:2178
 #: includes/class-field-manager.php:582
 #: templates/form-fields/address-ja.php:62
 msgid "Building / Apartment"
 msgstr ""
 
-#: admin/views/form-edit.php:2189
+#: admin/views/form-edit.php:2182
 #: includes/class-field-manager.php:585
 #: templates/form-fields/address.php:62
 msgid "Address Line 2"
 msgstr ""
 
-#: admin/views/form-edit.php:2191
+#: admin/views/form-edit.php:2184
 #: includes/class-field-manager.php:584
 #: templates/form-fields/address.php:61
 msgid "State / Province"
 msgstr ""
 
-#: admin/views/form-edit.php:2193
+#: admin/views/form-edit.php:2186
 #: includes/class-field-manager.php:583
 #: templates/form-fields/address.php:60
 msgid "Country"
 msgstr ""
 
-#: admin/views/form-edit.php:2210
+#: admin/views/form-edit.php:2203
 #: includes/class-form-plant.php:769
 msgid "Label"
 msgstr ""
 
-#: admin/views/form-edit.php:2225
+#: admin/views/form-edit.php:2218
 msgid "Default Value"
 msgstr ""
 
-#: admin/views/form-edit.php:2229
+#: admin/views/form-edit.php:2222
 msgid "Default value for the field"
 msgstr ""
 
-#: admin/views/form-edit.php:2236
+#: admin/views/form-edit.php:2229
 msgid "Required Field"
 msgstr ""
 
-#: admin/views/form-edit.php:2238
+#: admin/views/form-edit.php:2231
 msgid "Acceptance fields are always required."
 msgstr ""
 
-#: admin/views/form-edit.php:2242
+#: admin/views/form-edit.php:2235
 msgid "Validation Message"
 msgstr ""
 
-#: admin/views/form-edit.php:2243
+#: admin/views/form-edit.php:2236
 #: includes/class-embed.php:361
 #: includes/class-form-plant.php:507
 #: includes/class-form-plant.php:826
 msgid "This field is required. Please enter a value."
 msgstr ""
 
-#: admin/views/form-edit.php:2244
+#: admin/views/form-edit.php:2237
 msgid "Message to display when required field is empty (default message used if blank)"
 msgstr ""
 
-#: admin/views/form-edit.php:2249
+#: admin/views/form-edit.php:2242
 msgid "Format Error Message"
 msgstr ""
 
-#: admin/views/form-edit.php:2251
+#: admin/views/form-edit.php:2244
 msgid "Message to display when the value is not in the expected format (default message used if blank)"
 msgstr ""
 
-#: admin/views/form-edit.php:2256
+#: admin/views/form-edit.php:2249
 msgid "Min Length"
 msgstr ""
 
-#: admin/views/form-edit.php:2264
+#: admin/views/form-edit.php:2257
 msgid "Minimum number of characters required"
 msgstr ""
 
-#: admin/views/form-edit.php:2266
+#: admin/views/form-edit.php:2259
 msgid "Min Length Error Message"
 msgstr ""
 
-#: admin/views/form-edit.php:2268
+#: admin/views/form-edit.php:2261
 msgid "Message to display when the value is shorter than the minimum length (default message used if blank)"
 msgstr ""
 
-#: admin/views/form-edit.php:2273
-#: admin/views/form-edit.php:2290
+#: admin/views/form-edit.php:2266
+#: admin/views/form-edit.php:2283
 msgid "Max Length"
 msgstr ""
 
-#: admin/views/form-edit.php:2281
-#: admin/views/form-edit.php:2292
+#: admin/views/form-edit.php:2274
+#: admin/views/form-edit.php:2285
 msgid "Maximum number of characters allowed"
 msgstr ""
 
-#: admin/views/form-edit.php:2283
+#: admin/views/form-edit.php:2276
 msgid "Max Length Error Message"
 msgstr ""
 
-#: admin/views/form-edit.php:2285
+#: admin/views/form-edit.php:2278
 msgid "Message to display when the maximum length is exceeded (default message used if blank)"
 msgstr ""
 
-#: admin/views/form-edit.php:2297
-#: admin/views/form-edit.php:2317
-#: admin/views/form-edit.php:2357
+#: admin/views/form-edit.php:2290
+#: admin/views/form-edit.php:2310
+#: admin/views/form-edit.php:2350
 msgid "Validation Messages"
 msgstr ""
 
-#: admin/views/form-edit.php:2309
-#: admin/views/form-edit.php:2329
-#: admin/views/form-edit.php:2365
+#: admin/views/form-edit.php:2302
+#: admin/views/form-edit.php:2322
+#: admin/views/form-edit.php:2358
 msgid "Default message used if blank"
 msgstr ""
 
-#: admin/views/form-edit.php:2334
+#: admin/views/form-edit.php:2327
 msgid "Kana Validation"
 msgstr ""
 
-#: admin/views/form-edit.php:2337
+#: admin/views/form-edit.php:2330
 msgid "Katakana only"
 msgstr ""
 
-#: admin/views/form-edit.php:2341
+#: admin/views/form-edit.php:2334
 msgid "Hiragana only"
 msgstr ""
 
-#: admin/views/form-edit.php:2345
+#: admin/views/form-edit.php:2338
 msgid "No validation"
 msgstr ""
 
-#: admin/views/form-edit.php:2349
+#: admin/views/form-edit.php:2342
 msgid "Kana Validation Error Message"
 msgstr ""
 
-#: admin/views/form-edit.php:2350
+#: admin/views/form-edit.php:2343
 #: includes/class-form-plant.php:513
 msgid "Please enter in katakana."
 msgstr ""
 
-#: admin/views/form-edit.php:2351
+#: admin/views/form-edit.php:2344
 msgid "Custom error message for kana validation (default message used if blank)"
 msgstr ""
 
-#: admin/views/form-edit.php:2375
+#: admin/views/form-edit.php:2368
 msgid "Minimum Character Length"
 msgstr ""
 
-#: admin/views/form-edit.php:2386
+#: admin/views/form-edit.php:2379
 msgid "Minimum number of characters required (leave blank for no limit)"
 msgstr ""
 
-#: admin/views/form-edit.php:2394
+#: admin/views/form-edit.php:2387
 msgid "Show password strength meter"
 msgstr ""
 
-#: admin/views/form-edit.php:2400
+#: admin/views/form-edit.php:2393
 msgid "Required Strength Level"
 msgstr ""
 
-#: admin/views/form-edit.php:2408
+#: admin/views/form-edit.php:2401
 #: includes/class-form-plant.php:527
 #: includes/class-validator.php:1026
 msgid "Weak"
 msgstr ""
 
-#: admin/views/form-edit.php:2412
+#: admin/views/form-edit.php:2405
 #: includes/class-form-plant.php:528
 #: includes/class-validator.php:1028
 msgid "Fair"
 msgstr ""
 
-#: admin/views/form-edit.php:2416
+#: admin/views/form-edit.php:2409
 #: includes/class-form-plant.php:529
 #: includes/class-validator.php:1030
 msgid "Strong"
 msgstr ""
 
-#: admin/views/form-edit.php:2419
+#: admin/views/form-edit.php:2412
 msgid "Set the minimum password strength required for submission"
 msgstr ""
 
-#: admin/views/form-edit.php:2428
+#: admin/views/form-edit.php:2421
 msgid "Description below label"
 msgstr ""
 
-#: admin/views/form-edit.php:2430
+#: admin/views/form-edit.php:2423
 msgid "Shown directly below the field label. HTML tags are allowed."
 msgstr ""
 
-#: admin/views/form-edit.php:2434
+#: admin/views/form-edit.php:2427
 msgid "Description above input"
 msgstr ""
 
-#: admin/views/form-edit.php:2436
+#: admin/views/form-edit.php:2429
 msgid "Shown directly above the input. HTML tags are allowed."
 msgstr ""
 
-#: admin/views/form-edit.php:2440
+#: admin/views/form-edit.php:2433
 msgid "Description below input"
 msgstr ""
 
-#: admin/views/form-edit.php:2442
+#: admin/views/form-edit.php:2435
 msgid "Shown below the input (below the error message if any). HTML tags are allowed."
 msgstr ""
 
-#: admin/views/form-edit.php:2446
+#: admin/views/form-edit.php:2439
 msgid "Custom ID"
 msgstr ""
 
-#: admin/views/form-edit.php:2447
+#: admin/views/form-edit.php:2440
 msgid "e.g., my-custom-field"
 msgstr ""
 
-#: admin/views/form-edit.php:2448
+#: admin/views/form-edit.php:2441
 msgid "Set a custom ID for the field (auto-generated if blank)"
 msgstr ""
 
-#: admin/views/form-edit.php:2452
+#: admin/views/form-edit.php:2445
 msgid "Custom Class"
 msgstr ""
 
-#: admin/views/form-edit.php:2453
+#: admin/views/form-edit.php:2446
 msgid "e.g., my-class another-class"
 msgstr ""
 
-#: admin/views/form-edit.php:2454
+#: admin/views/form-edit.php:2447
 msgid "CSS classes to add to the field (separate multiple with spaces)"
 msgstr ""
 
-#: admin/views/form-edit.php:2459
+#: admin/views/form-edit.php:2452
 #: admin/views/migration-page.php:109
 #: admin/views/submission-list.php:245
 #: includes/class-form-plant.php:669
 msgid "Close"
 msgstr ""
 
-#: admin/views/form-edit.php:2468
+#: admin/views/form-edit.php:2461
 msgid "Select Field Type"
 msgstr ""
 
-#: admin/views/form-edit.php:2499
-#: admin/views/form-edit.php:2545
-#: admin/views/form-edit.php:2591
+#: admin/views/form-edit.php:2492
+#: admin/views/form-edit.php:2538
+#: admin/views/form-edit.php:2584
 msgid "Button Text"
 msgstr ""
 
-#: admin/views/form-edit.php:2514
-#: admin/views/form-edit.php:2606
+#: admin/views/form-edit.php:2507
+#: admin/views/form-edit.php:2599
 msgid "e.g., btn btn-primary"
 msgstr ""
 
-#: admin/views/form-edit.php:2516
+#: admin/views/form-edit.php:2509
 msgid "Added to the default fplant-submit-button class"
 msgstr ""
 
-#: admin/views/form-edit.php:2525
+#: admin/views/form-edit.php:2518
 msgid "e.g., my-submit-button"
 msgstr ""
 
-#: admin/views/form-edit.php:2530
-#: admin/views/form-edit.php:2576
-#: admin/views/form-edit.php:2622
-#: includes/class-form-list-table.php:843
+#: admin/views/form-edit.php:2523
+#: admin/views/form-edit.php:2569
+#: admin/views/form-edit.php:2615
+#: includes/class-form-list-table.php:842
 msgid "Cancel"
 msgstr ""
 
-#: admin/views/form-edit.php:2531
-#: admin/views/form-edit.php:2577
-#: admin/views/form-edit.php:2623
+#: admin/views/form-edit.php:2524
+#: admin/views/form-edit.php:2570
+#: admin/views/form-edit.php:2616
 msgid "OK"
 msgstr ""
 
-#: admin/views/form-edit.php:2560
+#: admin/views/form-edit.php:2553
 msgid "e.g., btn btn-secondary"
 msgstr ""
 
-#: admin/views/form-edit.php:2562
+#: admin/views/form-edit.php:2555
 msgid "Added to the default fplant-back-button class"
 msgstr ""
 
-#: admin/views/form-edit.php:2571
+#: admin/views/form-edit.php:2564
 msgid "e.g., my-back-button"
 msgstr ""
 
-#: admin/views/form-edit.php:2608
+#: admin/views/form-edit.php:2601
 msgid "Added to the default fplant-confirm-submit-button class"
 msgstr ""
 
-#: admin/views/form-edit.php:2617
+#: admin/views/form-edit.php:2610
 msgid "e.g., my-confirm-submit-button"
 msgstr ""
 
-#: admin/views/form-edit.php:2633
-#: admin/views/form-edit.php:2663
+#: admin/views/form-edit.php:2626
+#: admin/views/form-edit.php:2656
 msgid "Form Preview"
 msgstr ""
 
-#: admin/views/form-edit.php:2637
+#: admin/views/form-edit.php:2630
 msgid "This preview shows the saved form as it appears on your site. Save the form to reflect the latest changes."
 msgstr ""
 
-#: admin/views/form-edit.php:2639
+#: admin/views/form-edit.php:2632
 msgid "Preview device"
 msgstr ""
 
-#: admin/views/form-edit.php:2641
+#: admin/views/form-edit.php:2634
 msgid "Desktop"
 msgstr ""
 
-#: admin/views/form-edit.php:2644
+#: admin/views/form-edit.php:2637
 msgid "Tablet"
 msgstr ""
 
-#: admin/views/form-edit.php:2647
+#: admin/views/form-edit.php:2640
 msgid "Mobile"
 msgstr ""
 
-#: admin/views/form-edit.php:2651
+#: admin/views/form-edit.php:2644
 msgid "Zoom"
 msgstr ""
 
@@ -2313,7 +2322,7 @@ msgid "Selected forms"
 msgstr ""
 
 #: admin/views/tools-general-tab.php:45
-#: includes/class-form-list-table.php:803
+#: includes/class-form-list-table.php:802
 msgid "No forms found."
 msgstr ""
 
@@ -2467,7 +2476,7 @@ msgstr ""
 #: includes/class-rest-api.php:665
 #: includes/class-shortcode.php:61
 #: includes/class-submission-manager.php:76
-#: includes/class-submission-manager.php:569
+#: includes/class-submission-manager.php:557
 msgid "Form not found"
 msgstr ""
 
@@ -2584,10 +2593,10 @@ msgstr ""
 #: includes/class-rest-api.php:511
 #: includes/class-rest-api.php:583
 #: includes/class-rest-api.php:647
-#: includes/class-submission-manager.php:361
-#: includes/class-submission-manager.php:400
-#: includes/class-submission-manager.php:550
-#: includes/class-submission-manager.php:593
+#: includes/class-submission-manager.php:349
+#: includes/class-submission-manager.php:388
+#: includes/class-submission-manager.php:538
+#: includes/class-submission-manager.php:581
 msgid "Invalid request"
 msgstr ""
 
@@ -2598,7 +2607,7 @@ msgstr ""
 #: includes/class-admin.php:1527
 #: includes/class-admin.php:1579
 #: includes/class-form-plant.php:1014
-#: includes/class-form-plant.php:1118
+#: includes/class-form-plant.php:1120
 msgid "Permission denied."
 msgstr ""
 
@@ -2634,27 +2643,27 @@ msgstr ""
 msgid "[%s] New Inquiry"
 msgstr ""
 
-#: includes/class-email-handler.php:286
+#: includes/class-email-handler.php:283
 msgid "Your inquiry has been received"
 msgstr ""
 
-#: includes/class-email-handler.php:580
+#: includes/class-email-handler.php:678
 msgid "The following submission was received:"
 msgstr ""
 
 #. translators: %s: submission date and time
-#: includes/class-email-handler.php:618
+#: includes/class-email-handler.php:716
 #, php-format
 msgid "Submitted at: %s"
 msgstr ""
 
 #. translators: %s: IP address
-#: includes/class-email-handler.php:620
+#: includes/class-email-handler.php:718
 #, php-format
 msgid "IP Address: %s"
 msgstr ""
 
-#: includes/class-email-handler.php:635
+#: includes/class-email-handler.php:733
 msgid "We have received the following:"
 msgstr ""
 
@@ -2676,7 +2685,7 @@ msgstr ""
 #: includes/class-rest-api.php:602
 #: includes/class-rest-api.php:854
 #: includes/class-submission-manager.php:108
-#: includes/class-submission-manager.php:668
+#: includes/class-submission-manager.php:656
 #: includes/class-validator.php:512
 msgid "There are errors in your input"
 msgstr ""
@@ -2764,7 +2773,7 @@ msgid "Multi-line text input field"
 msgstr ""
 
 #: includes/class-field-manager.php:301
-#: includes/class-form-plant.php:1216
+#: includes/class-form-plant.php:1218
 msgid "Email"
 msgstr ""
 
@@ -2837,7 +2846,7 @@ msgid "Multiple selection field"
 msgstr ""
 
 #: includes/class-field-manager.php:351
-#: includes/class-form-plant.php:1209
+#: includes/class-form-plant.php:1211
 msgid "Name"
 msgstr ""
 
@@ -2936,15 +2945,15 @@ msgstr ""
 
 #: includes/class-field-manager.php:1371
 #: includes/class-field-manager.php:1416
-#: includes/class-submission-manager.php:1911
-#: includes/class-submission-manager.php:1958
+#: includes/class-submission-manager.php:1905
+#: includes/class-submission-manager.php:1952
 msgid "Please confirm your input"
 msgstr ""
 
 #: includes/class-field-manager.php:1374
 #: includes/class-field-manager.php:1422
-#: includes/class-submission-manager.php:1914
-#: includes/class-submission-manager.php:1964
+#: includes/class-submission-manager.php:1908
+#: includes/class-submission-manager.php:1958
 msgid "Please review your input below and click submit to complete."
 msgstr ""
 
@@ -3760,7 +3769,7 @@ msgid "Are you sure you want to delete this permanently? This action cannot be u
 msgstr ""
 
 #: includes/class-form-list-table.php:417
-#: includes/class-form-list-table.php:821
+#: includes/class-form-list-table.php:820
 msgid "Quick Edit"
 msgstr ""
 
@@ -3803,27 +3812,27 @@ msgstr ""
 msgid "Custom Page"
 msgstr ""
 
-#: includes/class-form-list-table.php:625
+#: includes/class-form-list-table.php:624
 msgid "Metadata Only"
 msgstr ""
 
-#: includes/class-form-list-table.php:626
+#: includes/class-form-list-table.php:625
 msgid "Full"
 msgstr ""
 
-#: includes/class-form-list-table.php:687
+#: includes/class-form-list-table.php:686
 msgid "Rate Limit"
 msgstr ""
 
-#: includes/class-form-list-table.php:691
+#: includes/class-form-list-table.php:690
 msgid "Time Check"
 msgstr ""
 
-#: includes/class-form-list-table.php:801
+#: includes/class-form-list-table.php:800
 msgid "No forms found in Trash."
 msgstr ""
 
-#: includes/class-form-list-table.php:832
+#: includes/class-form-list-table.php:831
 #: includes/class-form-plant.php:674
 msgid "Status"
 msgstr ""
@@ -4205,7 +4214,7 @@ msgid "submissions?"
 msgstr ""
 
 #: includes/class-form-plant.php:1019
-#: includes/class-form-plant.php:1123
+#: includes/class-form-plant.php:1125
 msgid "Invalid nonce."
 msgstr ""
 
@@ -4217,53 +4226,53 @@ msgstr ""
 msgid "Only .css files are allowed."
 msgstr ""
 
-#: includes/class-form-plant.php:1044
-#: includes/class-form-plant.php:1143
+#: includes/class-form-plant.php:1046
+#: includes/class-form-plant.php:1145
 msgid "Invalid file type."
 msgstr ""
 
-#: includes/class-form-plant.php:1049
+#: includes/class-form-plant.php:1051
 msgid "Failed to create upload directory."
 msgstr ""
 
-#: includes/class-form-plant.php:1099
+#: includes/class-form-plant.php:1101
 msgid "Failed to upload custom CSS file"
 msgstr ""
 
-#: includes/class-form-plant.php:1129
+#: includes/class-form-plant.php:1131
 msgid "No file specified."
 msgstr ""
 
-#: includes/class-form-plant.php:1138
+#: includes/class-form-plant.php:1140
 msgid "Invalid filename."
 msgstr ""
 
-#: includes/class-form-plant.php:1151
-#: includes/class-form-plant.php:1170
+#: includes/class-form-plant.php:1153
+#: includes/class-form-plant.php:1172
 msgid "File deleted."
 msgstr ""
 
-#: includes/class-form-plant.php:1161
+#: includes/class-form-plant.php:1163
 msgid "Invalid file path."
 msgstr ""
 
-#: includes/class-form-plant.php:1167
+#: includes/class-form-plant.php:1169
 msgid "Failed to delete file."
 msgstr ""
 
-#: includes/class-form-plant.php:1256
+#: includes/class-form-plant.php:1258
 msgid "Contact Form"
 msgstr ""
 
-#: includes/class-form-plant.php:1272
+#: includes/class-form-plant.php:1274
 msgid "Thank you for your message. We will get back to you shortly."
 msgstr ""
 
-#: includes/class-form-plant.php:1280
+#: includes/class-form-plant.php:1282
 msgid "[{site_name}] New contact form submission"
 msgstr ""
 
-#: includes/class-form-plant.php:1281
+#: includes/class-form-plant.php:1283
 msgid ""
 "You have received a new message.\n"
 "\n"
@@ -4273,7 +4282,7 @@ msgid ""
 "{message}"
 msgstr ""
 
-#: includes/class-form-plant.php:1289
+#: includes/class-form-plant.php:1291
 msgid ""
 "Thank you for contacting us.\n"
 "\n"
@@ -4306,8 +4315,8 @@ msgstr ""
 
 #: includes/class-rest-api.php:519
 #: includes/class-rest-api.php:655
-#: includes/class-submission-manager.php:371
-#: includes/class-submission-manager.php:560
+#: includes/class-submission-manager.php:359
+#: includes/class-submission-manager.php:548
 msgid "Invalid data format"
 msgstr ""
 
@@ -4318,18 +4327,18 @@ msgstr ""
 
 #: includes/class-rest-api.php:728
 #: includes/class-rest-api.php:737
-#: includes/class-submission-manager.php:462
-#: includes/class-submission-manager.php:471
+#: includes/class-submission-manager.php:450
+#: includes/class-submission-manager.php:459
 msgid "Submission was blocked. Please try again later."
 msgstr ""
 
 #. translators: %s: field label
 #: includes/class-rest-api.php:808
 #: includes/class-rest-api.php:830
-#: includes/class-submission-manager.php:416
-#: includes/class-submission-manager.php:438
-#: includes/class-submission-manager.php:610
-#: includes/class-submission-manager.php:632
+#: includes/class-submission-manager.php:404
+#: includes/class-submission-manager.php:426
+#: includes/class-submission-manager.php:598
+#: includes/class-submission-manager.php:620
 #, php-format
 msgid "%s: This email address cannot be used"
 msgstr ""
@@ -4340,7 +4349,7 @@ msgstr ""
 
 #: includes/class-rest-api.php:881
 #: includes/class-shortcode.php:167
-#: includes/class-submission-manager.php:245
+#: includes/class-submission-manager.php:233
 msgid "Submission completed"
 msgstr ""
 
@@ -4353,8 +4362,8 @@ msgid "An error occurred during reCAPTCHA verification"
 msgstr ""
 
 #: includes/class-rest-api.php:957
-#: includes/class-submission-manager.php:1136
-#: includes/class-submission-manager.php:1159
+#: includes/class-submission-manager.php:1128
+#: includes/class-submission-manager.php:1151
 msgid "reCAPTCHA verification failed"
 msgstr ""
 
@@ -4371,7 +4380,7 @@ msgid "An error occurred during Cloudflare Turnstile verification"
 msgstr ""
 
 #: includes/class-rest-api.php:1027
-#: includes/class-submission-manager.php:1191
+#: includes/class-submission-manager.php:1183
 msgid "Cloudflare Turnstile verification failed"
 msgstr ""
 
@@ -4431,84 +4440,84 @@ msgstr ""
 msgid "This is a preview. The form works correctly, but the submission was not saved and no emails were sent."
 msgstr ""
 
-#: includes/class-submission-manager.php:216
+#: includes/class-submission-manager.php:204
 msgid "Failed to save data"
 msgstr ""
 
-#: includes/class-submission-manager.php:679
+#: includes/class-submission-manager.php:667
 msgid "Validation successful"
 msgstr ""
 
-#: includes/class-submission-manager.php:1095
+#: includes/class-submission-manager.php:1087
 msgid "Invalid CAPTCHA type"
 msgstr ""
 
-#: includes/class-submission-manager.php:1130
+#: includes/class-submission-manager.php:1122
 msgid "reCAPTCHA configuration is incomplete"
 msgstr ""
 
-#: includes/class-submission-manager.php:1153
+#: includes/class-submission-manager.php:1145
 msgid "Failed to communicate with reCAPTCHA server"
 msgstr ""
 
-#: includes/class-submission-manager.php:1168
+#: includes/class-submission-manager.php:1160
 msgid "Suspected spam detected"
 msgstr ""
 
-#: includes/class-submission-manager.php:1185
+#: includes/class-submission-manager.php:1177
 msgid "Cloudflare Turnstile configuration is incomplete"
 msgstr ""
 
-#: includes/class-submission-manager.php:1208
+#: includes/class-submission-manager.php:1200
 msgid "Failed to communicate with Cloudflare Turnstile server"
 msgstr ""
 
 #. translators: %s: error code from Cloudflare Turnstile
-#: includes/class-submission-manager.php:1219
+#: includes/class-submission-manager.php:1211
 #, php-format
 msgid "Cloudflare Turnstile verification failed: %s"
 msgstr ""
 
 #. translators: %s: field name
-#: includes/class-submission-manager.php:1355
-#: includes/class-submission-manager.php:1485
-#: includes/class-submission-manager.php:2113
+#: includes/class-submission-manager.php:1347
+#: includes/class-submission-manager.php:1479
+#: includes/class-submission-manager.php:2107
 #, php-format
 msgid "Failed to upload %s"
 msgstr ""
 
-#: includes/class-submission-manager.php:1373
-#: includes/class-submission-manager.php:1422
+#: includes/class-submission-manager.php:1365
+#: includes/class-submission-manager.php:1416
 msgid "This file type cannot be uploaded"
 msgstr ""
 
-#: includes/class-submission-manager.php:1382
-#: includes/class-submission-manager.php:1447
+#: includes/class-submission-manager.php:1374
+#: includes/class-submission-manager.php:1441
 msgid "Invalid filename"
 msgstr ""
 
-#: includes/class-submission-manager.php:1766
-#: includes/class-submission-manager.php:1817
+#: includes/class-submission-manager.php:1760
+#: includes/class-submission-manager.php:1811
 msgid "Failed to create upload directory"
 msgstr ""
 
-#: includes/class-submission-manager.php:1793
+#: includes/class-submission-manager.php:1787
 msgid "Invalid upload directory"
 msgstr ""
 
-#: includes/class-submission-manager.php:1812
+#: includes/class-submission-manager.php:1806
 msgid "Upload directory must be inside the uploads folder"
 msgstr ""
 
 #. translators: 1: field label, 2: max file size
-#: includes/class-submission-manager.php:2126
+#: includes/class-submission-manager.php:2120
 #: includes/class-validator.php:762
 #, php-format
 msgid "%1$s file size must be %2$sMB or less"
 msgstr ""
 
 #. translators: 1: field label, 2: allowed file types
-#: includes/class-submission-manager.php:2144
+#: includes/class-submission-manager.php:2138
 #: includes/class-validator.php:776
 #, php-format
 msgid "%1$s only accepts %2$s files"
@@ -4613,16 +4622,28 @@ msgstr ""
 msgid "The Return-Path for the admin email will not be migrated. Form Plant follows the WordPress default Return-Path."
 msgstr ""
 
+#. translators: %s: sender email address setting from MW WP Form.
+#: includes/migration/class-mwwpform-email-mapper.php:186
+#, php-format
+msgid "The sender email address \"%s\" is not an email address (Form Plant does not replace tags in it). It was left empty, so the WordPress default sender will be used. Please set a fixed address after migration."
+msgstr ""
+
+#. translators: %s: Reply-To setting from MW WP Form.
+#: includes/migration/class-mwwpform-email-mapper.php:201
+#, php-format
+msgid "The Reply-To \"%s\" is neither an email address nor a tag, so no Reply-To header will be added. Please correct it after migration."
+msgstr ""
+
 #. translators: %s: tag name.
-#: includes/migration/class-mwwpform-email-mapper.php:181
+#: includes/migration/class-mwwpform-email-mapper.php:246
 #, php-format
 msgid "The email body contains the \"{%s}\" tag. Please enable the URL parameter feature in Form Plant and create a corresponding hidden field."
 msgstr ""
 
 #. translators: %s: tag name.
-#: includes/migration/class-mwwpform-email-mapper.php:239
+#: includes/migration/class-mwwpform-email-mapper.php:304
 #, php-format
-msgid "The email body contains the tag \"{%s}\", which does not match any field. It will be left unchanged in the sent email; please remove it or point it at a field."
+msgid "The email settings contain the tag \"{%s}\", which does not match any field. It will be left unchanged in the sent email; please remove it or point it at a field."
 msgstr ""
 
 #. translators: %s: field name.

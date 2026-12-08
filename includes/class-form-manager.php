@@ -391,6 +391,31 @@ class FPLANT_Form_Manager {
 	}
 
 	/**
+	 * Resolves a form's "Submission Data" setting to one of its three modes.
+	 *
+	 * The submission handler, the form list and the edit screen all read the
+	 * setting through here, so a form without the key (forms migrated or imported
+	 * from definitions that predate it) is shown exactly as it behaves.
+	 *
+	 * @since 1.6.1
+	 * @param array $settings Form settings ( $form['settings'] ).
+	 * @return string 'none', 'metadata_only' or 'full'. Missing or unknown values are 'full'.
+	 */
+	public static function get_save_submission_mode( $settings ) {
+		$value = ( is_array( $settings ) && isset( $settings['save_submission'] ) ) ? $settings['save_submission'] : 'full';
+
+		// Values from before the three modes existed (a true/false toggle).
+		if ( true === $value || 'true' === $value || '1' === $value || 1 === $value ) {
+			return 'full';
+		}
+		if ( false === $value || 'false' === $value || '' === $value || '0' === $value || 0 === $value ) {
+			return 'none';
+		}
+
+		return in_array( $value, array( 'none', 'metadata_only', 'full' ), true ) ? $value : 'full';
+	}
+
+	/**
 	 * Delete form
 	 *
 	 * @param int  $form_id      Form ID

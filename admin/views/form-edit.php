@@ -815,6 +815,7 @@ if ( ! $fplant_is_new && ! empty( $fplant_form['fields'] ) ) {
 						value="<?php echo esc_attr( $fplant_form['email_admin']['from_name'] ?? get_bloginfo( 'name' ) ); ?>"
 						placeholder="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>"
 					>
+					<p class="description"><?php esc_html_e( 'Available tags: {field:field_name}, {site_name}', 'form-plant' ); ?></p>
 				</div>
 
 				<div class="fplant-form-group">
@@ -880,12 +881,13 @@ if ( ! $fplant_is_new && ! empty( $fplant_form['fields'] ) ) {
 				<div class="fplant-form-group">
 					<label><?php esc_html_e( 'Reply-To', 'form-plant' ); ?></label>
 					<input
-						type="email"
+						type="text"
 						class="fplant-form-control fplant-email-admin-reply-to"
 						value="<?php echo esc_attr( $fplant_form['email_admin']['reply_to'] ?? '' ); ?>"
 						placeholder="reply@example.com"
 					>
 					<p class="description"><?php esc_html_e( 'Reply destination when the recipient replies to this email', 'form-plant' ); ?></p>
+					<p class="description"><?php esc_html_e( 'Available tag: {field:field_name}. Enter the tag of the email field to have replies go to the visitor.', 'form-plant' ); ?></p>
 				</div>
 			</div>
 
@@ -931,6 +933,7 @@ if ( ! $fplant_is_new && ! empty( $fplant_form['fields'] ) ) {
 						value="<?php echo esc_attr( $fplant_form['email_user']['from_name'] ?? get_bloginfo( 'name' ) ); ?>"
 						placeholder="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>"
 					>
+					<p class="description"><?php esc_html_e( 'Available tags: {field:field_name}, {site_name}', 'form-plant' ); ?></p>
 				</div>
 
 				<div class="fplant-form-group">
@@ -996,7 +999,7 @@ if ( ! $fplant_is_new && ! empty( $fplant_form['fields'] ) ) {
 				<div class="fplant-form-group">
 					<label><?php esc_html_e( 'Reply-To', 'form-plant' ); ?></label>
 					<input
-						type="email"
+						type="text"
 						class="fplant-form-control fplant-email-user-reply-to"
 						value="<?php echo esc_attr( $fplant_form['email_user']['reply_to'] ?? '' ); ?>"
 						placeholder="reply@example.com"
@@ -1125,18 +1128,8 @@ if ( ! $fplant_is_new && ! empty( $fplant_form['fields'] ) ) {
 				</div>
 
 				<?php
-				// Backward compatibility for existing values
-				$fplant_save_submission_value = isset( $fplant_form['settings']['save_submission'] ) ? $fplant_form['settings']['save_submission'] : 'none';
-				// Convert from old format (true/false)
-				if ( true === $fplant_save_submission_value || 'true' === $fplant_save_submission_value || '1' === $fplant_save_submission_value || 1 === $fplant_save_submission_value ) {
-					$fplant_save_submission_value = 'full';
-				} elseif ( false === $fplant_save_submission_value || 'false' === $fplant_save_submission_value || '' === $fplant_save_submission_value || '0' === $fplant_save_submission_value || 0 === $fplant_save_submission_value ) {
-					$fplant_save_submission_value = 'none';
-				}
-				// Default for invalid values
-				if ( ! in_array( $fplant_save_submission_value, array( 'none', 'metadata_only', 'full' ), true ) ) {
-					$fplant_save_submission_value = 'none';
-				}
+				// Same resolution as the submission handler, so the radio shows what the form actually does.
+				$fplant_save_submission_value = FPLANT_Form_Manager::get_save_submission_mode( isset( $fplant_form['settings'] ) ? $fplant_form['settings'] : array() );
 				?>
 
 				<div class="fplant-form-group">

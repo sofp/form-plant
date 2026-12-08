@@ -97,6 +97,12 @@ class FPLANT_MWWPForm_Email_Mapper {
 			);
 		}
 
+		$sender = $this->map_sender(
+			$from_email,
+			$from_name,
+			isset( $mw_settings['admin_mail_reply_to'] ) ? (string) $mw_settings['admin_mail_reply_to'] : ''
+		);
+
 		return array(
 			'enabled'    => $enabled,
 			'to'         => $to,
@@ -104,9 +110,9 @@ class FPLANT_MWWPForm_Email_Mapper {
 			'bcc'        => isset( $mw_settings['mail_bcc'] ) ? (string) $mw_settings['mail_bcc'] : '',
 			'subject'    => $this->convert_body( isset( $mw_settings['admin_mail_subject'] ) ? (string) $mw_settings['admin_mail_subject'] : '' ),
 			'body'       => $this->convert_body( isset( $mw_settings['admin_mail_content'] ) ? (string) $mw_settings['admin_mail_content'] : '' ),
-			'from_email' => $from_email,
-			'from_name'  => $from_name,
-			'reply_to'   => isset( $mw_settings['admin_mail_reply_to'] ) ? (string) $mw_settings['admin_mail_reply_to'] : '',
+			'from_email' => $sender['from_email'],
+			'from_name'  => $sender['from_name'],
+			'reply_to'   => $sender['reply_to'],
 		);
 	}
 
@@ -134,6 +140,12 @@ class FPLANT_MWWPForm_Email_Mapper {
 			: '';
 		$enabled           = '' !== $to_field;
 
+		$sender = $this->map_sender(
+			$from_email,
+			$from_name,
+			isset( $mw_settings['mail_reply_to'] ) ? (string) $mw_settings['mail_reply_to'] : ''
+		);
+
 		return array(
 			'enabled'    => $enabled,
 			'to_field'   => $to_field,
@@ -141,9 +153,62 @@ class FPLANT_MWWPForm_Email_Mapper {
 			'bcc'        => '',
 			'subject'    => $this->convert_body( isset( $mw_settings['mail_subject'] ) ? (string) $mw_settings['mail_subject'] : '' ),
 			'body'       => $this->convert_body( isset( $mw_settings['mail_content'] ) ? (string) $mw_settings['mail_content'] : '' ),
+			'from_email' => $sender['from_email'],
+			'from_name'  => $sender['from_name'],
+			'reply_to'   => $sender['reply_to'],
+		);
+	}
+
+	/**
+	 * Converts the sender address, sender name and Reply-To of one email.
+	 *
+	 * MW WP Form replaces input tags in all three. Form Plant does so in the
+	 * sender name and Reply-To (since 1.6.1), so their tags are converted like
+	 * the subject and body. It does not in the sender address: an input value
+	 * as the sender would fail SPF / DMARC, and an address that is not one
+	 * makes WordPress drop the email. Such an address is therefore emptied
+	 * (the WordPress default sender is used) and reported.
+	 *
+	 * @since 1.6.1
+	 * @param string $from_email Sender address.
+	 * @param string $from_name  Sender name.
+	 * @param string $reply_to   Reply-To.
+	 * @return array{from_email:string, from_name:string, reply_to:string}
+	 */
+	private function map_sender( $from_email, $from_name, $reply_to ) {
+		$from_email = trim( (string) $from_email );
+		if ( '' !== $from_email && ( false !== strpos( $from_email, '{' ) || ! is_email( $from_email ) ) ) {
+			$this->logger->add_warning(
+				FPLANT_Migrator_Base::LEVEL_WARNING,
+				'from_email_not_address',
+				sprintf(
+					/* translators: %s: sender email address setting from MW WP Form. */
+					__( 'The sender email address "%s" is not an email address (Form Plant does not replace tags in it). It was left empty, so the WordPress default sender will be used. Please set a fixed address after migration.', 'form-plant' ),
+					$from_email
+				),
+				array( 'from_email' => $from_email )
+			);
+			$from_email = '';
+		}
+
+		$reply_to = $this->convert_body( trim( (string) $reply_to ) );
+		if ( '' !== $reply_to && false === strpos( $reply_to, '{' ) && ! is_email( $reply_to ) ) {
+			$this->logger->add_warning(
+				FPLANT_Migrator_Base::LEVEL_WARNING,
+				'reply_to_not_address',
+				sprintf(
+					/* translators: %s: Reply-To setting from MW WP Form. */
+					__( 'The Reply-To "%s" is neither an email address nor a tag, so no Reply-To header will be added. Please correct it after migration.', 'form-plant' ),
+					$reply_to
+				),
+				array( 'reply_to' => $reply_to )
+			);
+		}
+
+		return array(
 			'from_email' => $from_email,
-			'from_name'  => $from_name,
-			'reply_to'   => isset( $mw_settings['mail_reply_to'] ) ? (string) $mw_settings['mail_reply_to'] : '',
+			'from_name'  => $this->convert_body( (string) $from_name ),
+			'reply_to'   => $reply_to,
 		);
 	}
 
@@ -236,7 +301,7 @@ class FPLANT_MWWPForm_Email_Mapper {
 				'unresolved_mail_tag',
 				sprintf(
 					/* translators: %s: tag name. */
-					__( 'The email body contains the tag "{%s}", which does not match any field. It will be left unchanged in the sent email; please remove it or point it at a field.', 'form-plant' ),
+					__( 'The email settings contain the tag "{%s}", which does not match any field. It will be left unchanged in the sent email; please remove it or point it at a field.', 'form-plant' ),
 					$tag
 				),
 				array( 'tag' => $tag )

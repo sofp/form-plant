@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Form Plant 1.6.0\n"
+"Project-Id-Version: Form Plant 1.6.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/form-plant\n"
-"POT-Creation-Date: 2026-12-07T09:11:10+00:00\n"
+"POT-Creation-Date: 2026-12-08T02:30:47+00:00\n"
 "PO-Revision-Date: 2026-09-19 06:13:36+0000\n"
 "Last-Translator: \n"
 "Language-Team: Japanese\n"
@@ -115,25 +115,25 @@ msgstr "フォームタイトルを入力"
 
 #: admin/views/form-edit.php:74 includes/class-form-list-table.php:142
 #: includes/class-form-list-table.php:370
-#: includes/class-form-list-table.php:834
+#: includes/class-form-list-table.php:833
 msgid "Published"
 msgstr "公開済み"
 
 #: admin/views/form-edit.php:75 includes/class-form-list-table.php:143
 #: includes/class-form-list-table.php:371
-#: includes/class-form-list-table.php:835
+#: includes/class-form-list-table.php:834
 msgid "Private"
 msgstr "非公開"
 
 #: admin/views/form-edit.php:76 includes/class-form-list-table.php:144
 #: includes/class-form-list-table.php:372
-#: includes/class-form-list-table.php:836
+#: includes/class-form-list-table.php:835
 msgid "Draft"
 msgstr "下書き"
 
 #: admin/views/form-edit.php:77 includes/class-form-list-table.php:145
 #: includes/class-form-list-table.php:373
-#: includes/class-form-list-table.php:837
+#: includes/class-form-list-table.php:836
 msgid "Pending Review"
 msgstr "レビュー待ち"
 
@@ -142,8 +142,8 @@ msgstr "レビュー待ち"
 msgid "Move to Trash"
 msgstr "ゴミ箱に移動"
 
-#: admin/views/form-edit.php:85 admin/views/form-edit.php:1262
-#: admin/views/form-edit.php:1312 includes/class-form-list-table.php:452
+#: admin/views/form-edit.php:85 admin/views/form-edit.php:1255
+#: admin/views/form-edit.php:1305 includes/class-form-list-table.php:452
 msgid "Copy"
 msgstr "コピー"
 
@@ -155,7 +155,7 @@ msgstr "プレビュー"
 msgid "Publish"
 msgstr "公開"
 
-#: admin/views/form-edit.php:97 includes/class-form-list-table.php:844
+#: admin/views/form-edit.php:97 includes/class-form-list-table.php:843
 msgid "Update"
 msgstr "更新"
 
@@ -163,8 +163,8 @@ msgstr "更新"
 msgid "Field Settings"
 msgstr "フィールド設定"
 
-#: admin/views/form-edit.php:107 admin/views/form-edit.php:1785
-#: admin/views/form-edit.php:2132 includes/class-admin.php:577
+#: admin/views/form-edit.php:107 admin/views/form-edit.php:1778
+#: admin/views/form-edit.php:2125 includes/class-admin.php:577
 #: includes/class-form-list-table.php:82
 msgid "Layout"
 msgstr "レイアウト"
@@ -203,8 +203,8 @@ msgstr "入力画面"
 msgid "Form Tag Settings"
 msgstr "フォームタグ設定"
 
-#: admin/views/form-edit.php:160 admin/views/form-edit.php:2508
-#: admin/views/form-edit.php:2554 admin/views/form-edit.php:2600
+#: admin/views/form-edit.php:160 admin/views/form-edit.php:2501
+#: admin/views/form-edit.php:2547 admin/views/form-edit.php:2593
 msgid "CSS Class"
 msgstr "CSS クラス"
 
@@ -216,8 +216,8 @@ msgstr "例: my-form custom-form"
 msgid "Added to the default fplant-form class"
 msgstr "デフォルトの fplant-form クラスに追加されます"
 
-#: admin/views/form-edit.php:173 admin/views/form-edit.php:2519
-#: admin/views/form-edit.php:2565 admin/views/form-edit.php:2611
+#: admin/views/form-edit.php:173 admin/views/form-edit.php:2512
+#: admin/views/form-edit.php:2558 admin/views/form-edit.php:2604
 #: admin/views/submission-list.php:98 includes/class-admin.php:958
 msgid "ID"
 msgstr "ID"
@@ -227,16 +227,16 @@ msgid "e.g., my-contact-form"
 msgstr "例: my-contact-form"
 
 #: admin/views/form-edit.php:187 admin/views/form-edit.php:402
-#: admin/views/form-edit.php:2494 admin/views/form-edit.php:2586
+#: admin/views/form-edit.php:2487 admin/views/form-edit.php:2579
 msgid "Submit Button Settings"
 msgstr "送信ボタン設定"
 
 #: admin/views/form-edit.php:190 admin/views/form-edit.php:359
-#: admin/views/form-edit.php:2504 includes/class-embed.php:373
+#: admin/views/form-edit.php:2497 includes/class-embed.php:373
 #: includes/class-field-manager.php:234 includes/class-field-manager.php:1382
 #: includes/class-form-plant.php:522 includes/class-form-plant.php:792
 #: includes/class-rest-api.php:480 includes/class-shortcode.php:561
-#: includes/class-submission-manager.php:1922 templates/embed.php:155
+#: includes/class-submission-manager.php:1916 templates/embed.php:155
 #: templates/form-wrapper.php:89
 msgid "Submit"
 msgstr "送信"
@@ -385,12 +385,12 @@ msgid "Use confirmation screen HTML template"
 msgstr "確認画面 HTML テンプレートを使用"
 
 #: admin/views/form-edit.php:355 admin/views/migration-page.php:58
-#: includes/class-form-list-table.php:824
+#: includes/class-form-list-table.php:823
 msgid "Title"
 msgstr "タイトル"
 
 #: admin/views/form-edit.php:356 includes/class-form-list-table.php:601
-#: includes/class-form-plant.php:1222
+#: includes/class-form-plant.php:1224
 msgid "Message"
 msgstr "メッセージ"
 
@@ -399,10 +399,10 @@ msgid "All fields table"
 msgstr "全フィールド一覧"
 
 #: admin/views/form-edit.php:358 admin/views/form-edit.php:392
-#: admin/views/form-edit.php:2550 includes/class-embed.php:372
+#: admin/views/form-edit.php:2543 includes/class-embed.php:372
 #: includes/class-field-manager.php:233 includes/class-field-manager.php:1377
 #: includes/class-form-plant.php:521 includes/class-form-plant.php:569
-#: includes/class-form-plant.php:793 includes/class-submission-manager.php:1917
+#: includes/class-form-plant.php:793 includes/class-submission-manager.php:1911
 msgid "Back"
 msgstr "戻る"
 
@@ -426,7 +426,7 @@ msgstr "※ 送信ボタンはテンプレートに必ず含めてください�
 msgid "Custom HTML template (default template will be used if empty)"
 msgstr "カスタム HTML テンプレート (空の場合はデフォルトテンプレートを使用)"
 
-#: admin/views/form-edit.php:389 admin/views/form-edit.php:2540
+#: admin/views/form-edit.php:389 admin/views/form-edit.php:2533
 msgid "Back Button Settings"
 msgstr "戻るボタン設定"
 
@@ -434,7 +434,7 @@ msgstr "戻るボタン設定"
 msgid "Configure back button text, CSS class, and ID"
 msgstr "戻るボタンのテキスト、 CSS クラス、 ID を設定"
 
-#: admin/views/form-edit.php:405 admin/views/form-edit.php:2596
+#: admin/views/form-edit.php:405 admin/views/form-edit.php:2589
 #: includes/class-form-plant.php:572 includes/class-form-plant.php:794
 msgid "Submit Form"
 msgstr "送信する"
@@ -479,8 +479,8 @@ msgstr "シンプル 2 (横並び)"
 msgid "Normal (decorated)"
 msgstr "ノーマル (装飾あり)"
 
-#: admin/views/form-edit.php:452 admin/views/form-edit.php:2404
-#: includes/class-form-list-table.php:624 includes/class-validator.php:1032
+#: admin/views/form-edit.php:452 admin/views/form-edit.php:2397
+#: includes/class-form-list-table.php:623 includes/class-validator.php:1032
 msgid "None"
 msgstr "なし"
 
@@ -701,49 +701,53 @@ msgid "Separate multiple addresses with commas. Available tag: {admin_email}"
 msgstr ""
 "複数のアドレスはカンマで区切ってください。使用可能なタグ: {admin_email}"
 
-#: admin/views/form-edit.php:811 admin/views/form-edit.php:927
+#: admin/views/form-edit.php:811 admin/views/form-edit.php:929
 msgid "Sender Name"
 msgstr "送信者名"
 
-#: admin/views/form-edit.php:821 admin/views/form-edit.php:937
+#: admin/views/form-edit.php:818 admin/views/form-edit.php:936
+msgid "Available tags: {field:field_name}, {site_name}"
+msgstr "使用可能なタグ: {field:field_name}, {site_name}"
+
+#: admin/views/form-edit.php:822 admin/views/form-edit.php:940
 msgid "Sender Email Address"
 msgstr "送信者メールアドレス"
 
-#: admin/views/form-edit.php:831 admin/views/form-edit.php:947
+#: admin/views/form-edit.php:832 admin/views/form-edit.php:950
 msgid "Subject"
 msgstr "件名"
 
-#: admin/views/form-edit.php:835 admin/views/form-edit.php:836
+#: admin/views/form-edit.php:836 admin/views/form-edit.php:837
 msgid "[{form_title}] New Inquiry"
 msgstr "[{form_title}] お問い合わせ"
 
-#: admin/views/form-edit.php:839
+#: admin/views/form-edit.php:840
 msgid ""
 "Available tags: {form_title}, {submission_id}, {site_name}, {admin_email}"
 msgstr ""
 "使用可能なタグ: {form_title}, {submission_id}, {site_name}, {admin_email}"
 
-#: admin/views/form-edit.php:844 admin/views/form-edit.php:960
+#: admin/views/form-edit.php:845 admin/views/form-edit.php:963
 msgid "Email Body"
 msgstr "本文"
 
-#: admin/views/form-edit.php:848 admin/views/form-edit.php:964
+#: admin/views/form-edit.php:849 admin/views/form-edit.php:967
 msgid "Enter email body"
 msgstr "メール本文を入力"
 
-#: admin/views/form-edit.php:850
+#: admin/views/form-edit.php:851
 msgid "You have received a new inquiry."
 msgstr "お問い合わせがありました。"
 
-#: admin/views/form-edit.php:850
+#: admin/views/form-edit.php:851
 msgid "Submission Date:"
 msgstr "送信日時:"
 
-#: admin/views/form-edit.php:850
+#: admin/views/form-edit.php:851
 msgid "Submission ID:"
 msgstr "送信 ID:"
 
-#: admin/views/form-edit.php:854
+#: admin/views/form-edit.php:855
 msgid ""
 "Available tags: {all_fields}, {field:field_name}, {submission_id}, "
 "{submission_date}, {ip_address}, {admin_email}"
@@ -751,55 +755,63 @@ msgstr ""
 "使用可能なタグ: {all_fields}, {field:フィールド名}, {submission_id}, "
 "{submission_date}, {ip_address}, {admin_email}"
 
-#: admin/views/form-edit.php:859 admin/views/form-edit.php:975
+#: admin/views/form-edit.php:860 admin/views/form-edit.php:978
 msgid "CC"
 msgstr "CC"
 
-#: admin/views/form-edit.php:866 admin/views/form-edit.php:877
-#: admin/views/form-edit.php:982 admin/views/form-edit.php:993
+#: admin/views/form-edit.php:867 admin/views/form-edit.php:878
+#: admin/views/form-edit.php:985 admin/views/form-edit.php:996
 msgid "Separate multiple addresses with commas"
 msgstr "複数のアドレスはカンマで区切ってください"
 
-#: admin/views/form-edit.php:870 admin/views/form-edit.php:986
+#: admin/views/form-edit.php:871 admin/views/form-edit.php:989
 msgid "BCC"
 msgstr "BCC"
 
-#: admin/views/form-edit.php:881 admin/views/form-edit.php:997
+#: admin/views/form-edit.php:882 admin/views/form-edit.php:1000
 msgid "Reply-To"
 msgstr "返信先 (Reply-To)"
 
-#: admin/views/form-edit.php:888 admin/views/form-edit.php:1004
+#: admin/views/form-edit.php:889 admin/views/form-edit.php:1007
 msgid "Reply destination when the recipient replies to this email"
 msgstr "受信者がこのメールに返信する際の宛先"
 
-#: admin/views/form-edit.php:894
+#: admin/views/form-edit.php:890
+msgid ""
+"Available tag: {field:field_name}. Enter the tag of the email field to have "
+"replies go to the visitor."
+msgstr ""
+"使用可能なタグ: {field:field_name}。メールアドレスのフィールドのタグを入れる"
+"と、返信がフォームの送信者に届きます。"
+
+#: admin/views/form-edit.php:896
 msgid "Auto-reply Email Settings"
 msgstr "自動返信メール設定"
 
-#: admin/views/form-edit.php:905
+#: admin/views/form-edit.php:907
 msgid "Send auto-reply email to user"
 msgstr "ユーザーに自動返信メールを送信"
 
-#: admin/views/form-edit.php:910
+#: admin/views/form-edit.php:912
 msgid "Recipient Field"
 msgstr "受信者フィールド"
 
-#: admin/views/form-edit.php:912 templates/form-fields/address-ja.php:133
+#: admin/views/form-edit.php:914 templates/form-fields/address-ja.php:133
 #: templates/form-fields/address.php:132
 #: templates/form-fields/prefecture.php:34 templates/form-fields/select.php:32
 msgid "Please select"
 msgstr "選択してください"
 
-#: admin/views/form-edit.php:923
+#: admin/views/form-edit.php:925
 msgid "Select an email type field"
 msgstr "メール型フィールドを選択"
 
-#: admin/views/form-edit.php:951 admin/views/form-edit.php:952
-#: includes/class-form-plant.php:1288
+#: admin/views/form-edit.php:954 admin/views/form-edit.php:955
+#: includes/class-form-plant.php:1290
 msgid "Thank you for your inquiry"
 msgstr "お問い合わせありがとうございます"
 
-#: admin/views/form-edit.php:955
+#: admin/views/form-edit.php:958
 msgid ""
 "Available tags: {form_title}, {field:field_name}, {submission_id}, "
 "{site_name}, {admin_email}"
@@ -807,15 +819,15 @@ msgstr ""
 "使用可能なタグ: {form_title}, {field:フィールド名}, {submission_id}, "
 "{site_name}, {admin_email}"
 
-#: admin/views/form-edit.php:966 includes/class-email-handler.php:634
+#: admin/views/form-edit.php:969 includes/class-email-handler.php:732
 msgid "Thank you for your inquiry."
 msgstr "お問い合わせありがとうございます。"
 
-#: admin/views/form-edit.php:966
+#: admin/views/form-edit.php:969
 msgid "We have received the following information."
 msgstr "以下の内容を受け付けました。"
 
-#: admin/views/form-edit.php:970
+#: admin/views/form-edit.php:973
 msgid ""
 "Available tags: {all_fields}, {field:field_name}, {submission_id}, "
 "{submission_date}, {site_name}, {site_url}, {admin_email}"
@@ -823,35 +835,35 @@ msgstr ""
 "使用可能なタグ: {all_fields}, {field:フィールド名}, {submission_id}, "
 "{submission_date}, {site_name}, {site_url}, {admin_email}"
 
-#: admin/views/form-edit.php:1013
+#: admin/views/form-edit.php:1016
 msgid "Action After Submission"
 msgstr "送信後のアクション"
 
-#: admin/views/form-edit.php:1017
+#: admin/views/form-edit.php:1020
 msgid "Action Type"
 msgstr "アクションタイプ"
 
-#: admin/views/form-edit.php:1020
+#: admin/views/form-edit.php:1023
 msgid "Message Only"
 msgstr "メッセージのみ"
 
-#: admin/views/form-edit.php:1023
+#: admin/views/form-edit.php:1026
 msgid "Completion Page"
 msgstr "完了ページ"
 
-#: admin/views/form-edit.php:1026 admin/views/form-edit.php:1076
+#: admin/views/form-edit.php:1029 admin/views/form-edit.php:1079
 msgid "Redirect URL"
 msgstr "リダイレクト URL"
 
-#: admin/views/form-edit.php:1045
+#: admin/views/form-edit.php:1048
 msgid "Values entered in this form:"
 msgstr "このフォームの入力値:"
 
-#: admin/views/form-edit.php:1046 includes/class-form-plant.php:797
+#: admin/views/form-edit.php:1049 includes/class-form-plant.php:797
 msgid "(add fields to see their tags)"
 msgstr "(項目を追加するとタグが表示されます)"
 
-#: admin/views/form-edit.php:1047
+#: admin/views/form-edit.php:1050
 msgid ""
 "The short form {field_name} also works. System tags: {submission_id} "
 "(reference number), {form_title}, {site_name}, {site_url}, "
@@ -861,19 +873,19 @@ msgstr ""
 "号)、{form_title}、{site_name}、{site_url}、{submission_date}。{all_fields} "
 "は全項目のラベルと値を一覧で出力します。"
 
-#: admin/views/form-edit.php:1053
+#: admin/views/form-edit.php:1056
 msgid "Success Message"
 msgstr "完了メッセージ"
 
-#: admin/views/form-edit.php:1057
+#: admin/views/form-edit.php:1060
 msgid "Submission completed successfully"
 msgstr "送信が正常に完了しました"
 
-#: admin/views/form-edit.php:1063
+#: admin/views/form-edit.php:1066
 msgid "Completion Page HTML"
 msgstr "完了ページ HTML"
 
-#: admin/views/form-edit.php:1069
+#: admin/views/form-edit.php:1072
 msgid ""
 "Enter the HTML to display after submission. The form will be hidden and this "
 "HTML will be shown."
@@ -881,20 +893,20 @@ msgstr ""
 "送信後に表示する HTML を入力します。フォームは非表示になり、この HTML が表示"
 "されます。"
 
-#: admin/views/form-edit.php:1070
+#: admin/views/form-edit.php:1073
 msgid "Submitted values are HTML-escaped."
 msgstr "差し込まれる入力値は HTML エスケープされます。"
 
-#: admin/views/form-edit.php:1084
+#: admin/views/form-edit.php:1087
 msgid "Enter the URL to redirect to after submission."
 msgstr "送信後にリダイレクトする URL を入力します。"
 
-#: admin/views/form-edit.php:1096
+#: admin/views/form-edit.php:1099
 msgid "Use the completion shortcode on the redirect page"
 msgstr "リダイレクト先ページで完了ショートコードを利用する"
 
 #. translators: %s: shortcode example
-#: admin/views/form-edit.php:1102
+#: admin/views/form-edit.php:1105
 #, php-format
 msgid ""
 "Place %s on the redirect page to show the completion screen there (the "
@@ -909,7 +921,7 @@ msgstr ""
 "(ページが開かれなかった場合も 5 分後に自動削除)。送信データを保存しない設定の"
 "フォームでも同様です。"
 
-#: admin/views/form-edit.php:1108
+#: admin/views/form-edit.php:1111
 msgid ""
 "Redirect URL for direct visits to the completion page (visitors who did not "
 "arrive from this form)"
@@ -917,7 +929,7 @@ msgstr ""
 "直接完了ページへアクセスした場合の転送先 URL (このフォームから遷移せずにアク"
 "セスした場合)"
 
-#: admin/views/form-edit.php:1116
+#: admin/views/form-edit.php:1119
 msgid ""
 "Visitors who open the completion page directly, or reload it after the "
 "completion screen was shown, are sent here, so conversion tags on that page "
@@ -934,23 +946,23 @@ msgstr ""
 "転送します。フォームをウィジェットやテーマのテンプレートに設置している場合は "
 "URL を指定してください。同じサイト内の URL を指定してください。"
 
-#: admin/views/form-edit.php:1124 includes/class-admin.php:987
+#: admin/views/form-edit.php:1127 includes/class-admin.php:987
 msgid "Submission Data"
 msgstr "送信データ"
 
-#: admin/views/form-edit.php:1153
+#: admin/views/form-edit.php:1146
 msgid "Do not save anything"
 msgstr "何も保存しない"
 
-#: admin/views/form-edit.php:1167
+#: admin/views/form-edit.php:1160
 msgid "Save only submission record (do not save input data)"
 msgstr "送信記録のみ保存 (入力データは保存しない)"
 
-#: admin/views/form-edit.php:1181
+#: admin/views/form-edit.php:1174
 msgid "Save submission data including input data"
 msgstr "入力データを含む送信データを保存"
 
-#: admin/views/form-edit.php:1186
+#: admin/views/form-edit.php:1179
 msgid ""
 "When \"Save only submission record\" is selected, only metadata such as "
 "submission date and IP address will be recorded, and input content will not "
@@ -959,15 +971,15 @@ msgstr ""
 "「送信記録のみ保存」を選択した場合、送信日時や IP アドレスなどのメタデータの"
 "みが記録され、入力内容は保存されません。"
 
-#: admin/views/form-edit.php:1193
+#: admin/views/form-edit.php:1186
 msgid "URL Parameter Settings"
 msgstr "URL パラメータ設定"
 
-#: admin/views/form-edit.php:1204
+#: admin/views/form-edit.php:1197
 msgid "Allow initial values from URL parameters"
 msgstr "URL パラメータからの初期値設定を許可"
 
-#: admin/views/form-edit.php:1208
+#: admin/views/form-edit.php:1201
 msgid ""
 "When enabled, field values can be set via URL parameters (e.g., ?"
 "field_name=value)"
@@ -975,42 +987,42 @@ msgstr ""
 "有効にすると、 URL パラメータでフィールドの初期値を設定できます (例: ?"
 "field_name=value)"
 
-#: admin/views/form-edit.php:1211
+#: admin/views/form-edit.php:1204
 msgid "* Set {field_name} as the default value for each field."
 msgstr "※ 各フィールドのデフォルト値に {フィールド名} を入れてください。"
 
-#: admin/views/form-edit.php:1218
+#: admin/views/form-edit.php:1211
 msgid "External Usage"
 msgstr "外部利用"
 
-#: admin/views/form-edit.php:1222
+#: admin/views/form-edit.php:1215
 msgid "Settings for embedding this form on external sites."
 msgstr "このフォームを外部サイトに埋め込むための設定です。"
 
-#: admin/views/form-edit.php:1235
+#: admin/views/form-edit.php:1228
 msgid "Allow iframe embedding"
 msgstr "iframe 埋め込みを許可"
 
-#: admin/views/form-edit.php:1241 admin/views/form-edit.php:1288
+#: admin/views/form-edit.php:1234 admin/views/form-edit.php:1281
 msgid "Allowed Site URLs (multiple allowed)"
 msgstr "許可するサイト URL (複数可)"
 
-#: admin/views/form-edit.php:1248
+#: admin/views/form-edit.php:1241
 msgid ""
 "Enter one URL per line. Only these sites will be allowed to embed via iframe."
 msgstr ""
 "1 行に 1 つの URL を入力してください。これらのサイトのみ iframe 埋め込みが許"
 "可されます。"
 
-#: admin/views/form-edit.php:1253 admin/views/form-edit.php:1300
+#: admin/views/form-edit.php:1246 admin/views/form-edit.php:1293
 msgid "Embed Code"
 msgstr "埋め込みコード"
 
-#: admin/views/form-edit.php:1282
+#: admin/views/form-edit.php:1275
 msgid "Allow JavaScript embedding"
 msgstr "JavaScript 埋め込みを許可"
 
-#: admin/views/form-edit.php:1295
+#: admin/views/form-edit.php:1288
 msgid ""
 "Enter one URL per line. Only these sites will be allowed for JS embedding "
 "(CORS control)."
@@ -1018,15 +1030,15 @@ msgstr ""
 "1 行に 1 つの URL を入力してください。これらのサイトのみ JS 埋め込みが許可さ"
 "れます (CORS 制御)。"
 
-#: admin/views/form-edit.php:1328
+#: admin/views/form-edit.php:1321
 msgid "Extended Settings"
 msgstr "拡張設定"
 
-#: admin/views/form-edit.php:1390
+#: admin/views/form-edit.php:1383
 msgid "Webhooks"
 msgstr "Webhook"
 
-#: admin/views/form-edit.php:1394
+#: admin/views/form-edit.php:1387
 msgid ""
 "When a submission completes, the form data is sent as signed JSON (POST) to "
 "the URLs below — for Zapier, Make, Google Apps Script or your own API. Up to "
@@ -1036,46 +1048,46 @@ msgstr ""
 "ます。 Zapier や Make、 Google Apps Script、自作 API との連携に利用できます。"
 "1 フォームにつき最大 3 件、 HTTPS のみ利用できます。"
 
-#: admin/views/form-edit.php:1410
+#: admin/views/form-edit.php:1403
 msgid "Enable this webhook"
 msgstr "この Webhook を有効にする"
 
-#: admin/views/form-edit.php:1414 includes/class-admin.php:1127
+#: admin/views/form-edit.php:1407 includes/class-admin.php:1127
 msgid "Destination URL"
 msgstr "送信先 URL"
 
-#: admin/views/form-edit.php:1418
+#: admin/views/form-edit.php:1411
 msgid "Signing secret"
 msgstr "署名シークレット"
 
-#: admin/views/form-edit.php:1420
+#: admin/views/form-edit.php:1413
 msgid "Used for the X-FPlant-Signature header (HMAC-SHA256). Keep it secret."
 msgstr ""
 "X-FPlant-Signature ヘッダー (HMAC-SHA256) の署名に使用します。第三者に知られ"
 "ないよう管理してください。"
 
-#: admin/views/form-edit.php:1423
+#: admin/views/form-edit.php:1416
 msgid "Regenerate the secret? The receiver must be updated with the new value."
 msgstr ""
 "シークレットを再生成しますか ? 受信側にも新しい値の設定が必要になります。"
 
-#: admin/views/form-edit.php:1423
+#: admin/views/form-edit.php:1416
 msgid "Regenerate secret"
 msgstr "シークレットを再生成"
 
-#: admin/views/form-edit.php:1424
+#: admin/views/form-edit.php:1417
 msgid "Send test"
 msgstr "テスト送信"
 
-#: admin/views/form-edit.php:1425
+#: admin/views/form-edit.php:1418
 msgid "Remove"
 msgstr "削除"
 
-#: admin/views/form-edit.php:1441
+#: admin/views/form-edit.php:1434
 msgid "+ Add Webhook"
 msgstr "+ Webhook を追加"
 
-#: admin/views/form-edit.php:1445
+#: admin/views/form-edit.php:1438
 msgid ""
 "Save the form to apply webhook changes. Delivery results are shown in each "
 "submission's detail view."
@@ -1083,29 +1095,29 @@ msgstr ""
 "Webhook の変更はフォームの保存で反映されます。配信結果は各送信データの詳細画"
 "面で確認できます。"
 
-#: admin/views/form-edit.php:1460
+#: admin/views/form-edit.php:1453
 msgid "CAPTCHA Settings"
 msgstr "CAPTCHA 設定"
 
-#: admin/views/form-edit.php:1486
+#: admin/views/form-edit.php:1479
 msgid "Do not use CAPTCHA"
 msgstr "CAPTCHA を使用しない"
 
-#: admin/views/form-edit.php:1501
+#: admin/views/form-edit.php:1494
 msgid "Google reCAPTCHA v2 (Checkbox)"
 msgstr "Google reCAPTCHA v2 (チェックボックス)"
 
-#: admin/views/form-edit.php:1507
+#: admin/views/form-edit.php:1500
 msgid "Users must check the \"I'm not a robot\" checkbox before submitting."
 msgstr ""
 "送信前に「私はロボットではありません」チェックボックスにチェックする必要があ"
 "ります。"
 
-#: admin/views/form-edit.php:1522
+#: admin/views/form-edit.php:1515
 msgid "Google reCAPTCHA v3"
 msgstr "Google reCAPTCHA v3"
 
-#: admin/views/form-edit.php:1528
+#: admin/views/form-edit.php:1521
 msgid ""
 "Uses reCAPTCHA v3 (invisible/score-based) for automatic background "
 "verification."
@@ -1113,128 +1125,128 @@ msgstr ""
 "reCAPTCHA v3 (非表示/スコアベース) を使ってバックグラウンドで自動認証を行いま"
 "す。"
 
-#: admin/views/form-edit.php:1543
+#: admin/views/form-edit.php:1536
 msgid "Cloudflare Turnstile"
 msgstr "Cloudflare Turnstile"
 
-#: admin/views/form-edit.php:1549
+#: admin/views/form-edit.php:1542
 msgid "Uses Cloudflare Turnstile for automatic background verification."
 msgstr ""
 "Cloudflare Turnstile を使用してバックグラウンドで自動的に検証を行います。"
 
 #. translators: %s: settings page link
-#: admin/views/form-edit.php:1559
+#: admin/views/form-edit.php:1552
 #, php-format
 msgid "To use CAPTCHA, please first set up the API keys on the %s."
 msgstr "CAPTCHA を使用するには、まず %s で API キーを設定してください。"
 
-#: admin/views/form-edit.php:1560
+#: admin/views/form-edit.php:1553
 msgid "Settings page"
 msgstr "設定ページ"
 
-#: admin/views/form-edit.php:1570 includes/class-form-list-table.php:673
+#: admin/views/form-edit.php:1563 includes/class-form-list-table.php:672
 msgid "Honeypot"
 msgstr "ハニーポット"
 
-#: admin/views/form-edit.php:1581
+#: admin/views/form-edit.php:1574
 msgid "Enable honeypot"
 msgstr "ハニーポットを有効にする"
 
-#: admin/views/form-edit.php:1585
+#: admin/views/form-edit.php:1578
 msgid "An invisible dummy field is used to detect bots."
 msgstr "非表示のダミーフィールドを使用してボットを検出します。"
 
-#: admin/views/form-edit.php:1589
+#: admin/views/form-edit.php:1582
 msgid "Field name"
 msgstr "フィールド名"
 
-#: admin/views/form-edit.php:1598
+#: admin/views/form-edit.php:1591
 msgid "Change the field name if it conflicts with your form fields."
 msgstr "フォームのフィールドと名前が競合する場合に変更してください。"
 
-#: admin/views/form-edit.php:1606
+#: admin/views/form-edit.php:1599
 msgid "Rate Limiting"
 msgstr "レート制限"
 
-#: admin/views/form-edit.php:1617
+#: admin/views/form-edit.php:1610
 msgid "Enable rate limiting"
 msgstr "レート制限を有効にする"
 
 #. translators: %1$s: minutes input field, %2$s: count input field
-#: admin/views/form-edit.php:1626
+#: admin/views/form-edit.php:1619
 #, php-format
 msgid ""
 "Block submissions exceeding %2$s times within %1$s minutes from the same IP "
 "address"
 msgstr "同一 IP アドレスから %1$s 分以内に %2$s 回を超える送信をブロック"
 
-#: admin/views/form-edit.php:1638
+#: admin/views/form-edit.php:1631
 msgid "Submission Speed Check"
 msgstr "送信速度チェック"
 
-#: admin/views/form-edit.php:1649
+#: admin/views/form-edit.php:1642
 msgid "Enable submission speed check"
 msgstr "送信速度チェックを有効にする"
 
 #. translators: %s: seconds input field
-#: admin/views/form-edit.php:1658
+#: admin/views/form-edit.php:1651
 #, php-format
 msgid "Block submissions faster than %s seconds after form display"
 msgstr "フォーム表示後 %s 秒未満の送信をブロック"
 
-#: admin/views/form-edit.php:1664
+#: admin/views/form-edit.php:1657
 msgid "Rejects submissions that are faster than human input speed."
 msgstr "人間の入力速度より速い送信を拒否します。"
 
-#: admin/views/form-edit.php:1672 includes/class-form-list-table.php:695
+#: admin/views/form-edit.php:1665 includes/class-form-list-table.php:694
 msgid "Email Address Verification"
 msgstr "メールアドレス検証"
 
-#: admin/views/form-edit.php:1683
+#: admin/views/form-edit.php:1676
 msgid "Enable disposable email blocking"
 msgstr "使い捨てメールアドレスのブロックを有効にする"
 
-#: admin/views/form-edit.php:1688
+#: admin/views/form-edit.php:1681
 msgid "Block disposable email addresses like tempmail.com"
 msgstr "tempmail.com のような使い捨てメールアドレスをブロックします"
 
-#: admin/views/form-edit.php:1702
+#: admin/views/form-edit.php:1695
 msgid "Basic"
 msgstr "基本"
 
-#: admin/views/form-edit.php:1703
+#: admin/views/form-edit.php:1696
 msgid "Validation"
 msgstr "バリデーション"
 
-#: admin/views/form-edit.php:1704
+#: admin/views/form-edit.php:1697
 msgid "Advanced"
 msgstr "詳細"
 
-#: admin/views/form-edit.php:1708
+#: admin/views/form-edit.php:1701
 msgid "Field Type"
 msgstr "フィールドタイプ"
 
-#: admin/views/form-edit.php:1724
+#: admin/views/form-edit.php:1717
 msgid "Field Name"
 msgstr "フィールド名"
 
-#: admin/views/form-edit.php:1726
+#: admin/views/form-edit.php:1719
 msgid "Only alphanumeric characters and underscores allowed"
 msgstr "半角英数字とアンダースコアのみ使用可能"
 
-#: admin/views/form-edit.php:1730
+#: admin/views/form-edit.php:1723
 msgid "Field Label"
 msgstr "フィールドラベル"
 
-#: admin/views/form-edit.php:1731 includes/class-form-plant.php:829
+#: admin/views/form-edit.php:1724 includes/class-form-plant.php:829
 msgid "Your Name"
 msgstr "お名前"
 
-#: admin/views/form-edit.php:1736
+#: admin/views/form-edit.php:1729
 msgid "Consent Text"
 msgstr "同意文言"
 
-#: admin/views/form-edit.php:1739
+#: admin/views/form-edit.php:1732
 msgid ""
 "Text displayed next to the checkbox. If left blank, the field label is used. "
 "HTML tags for links and emphasis (a, strong, em, br) are allowed. Example: I "
@@ -1246,32 +1258,32 @@ msgstr ""
 "href=\"https://example.com/privacy/\" target=\"_blank\">プライバシーポリシー"
 "</a>に同意する"
 
-#: admin/views/form-edit.php:1743
+#: admin/views/form-edit.php:1736
 msgid "Show the field label on the form"
 msgstr "フィールドラベルをフォームに表示する"
 
-#: admin/views/form-edit.php:1747
+#: admin/views/form-edit.php:1740
 msgid "Show on the confirmation screen"
 msgstr "確認画面に表示する"
 
-#: admin/views/form-edit.php:1751
+#: admin/views/form-edit.php:1744
 msgid "Include in emails ({all_fields})"
 msgstr "メールに含める ({all_fields})"
 
-#: admin/views/form-edit.php:1755
+#: admin/views/form-edit.php:1748
 msgid "Save to submission data"
 msgstr "送信データに保存する"
 
-#: admin/views/form-edit.php:1761 admin/views/form-edit.php:1946
-#: admin/views/form-edit.php:1991 admin/views/form-edit.php:2214
+#: admin/views/form-edit.php:1754 admin/views/form-edit.php:1939
+#: admin/views/form-edit.php:1984 admin/views/form-edit.php:2207
 msgid "Placeholder"
 msgstr "プレースホルダー"
 
-#: admin/views/form-edit.php:1769 admin/views/form-edit.php:2145
+#: admin/views/form-edit.php:1762 admin/views/form-edit.php:2138
 msgid "Options"
 msgstr "選択肢"
 
-#: admin/views/form-edit.php:1770
+#: admin/views/form-edit.php:1763
 msgid ""
 "value1:Label 1\n"
 "value2:Label 2\n"
@@ -1281,7 +1293,7 @@ msgstr ""
 "value2:ラベル 2\n"
 "value3"
 
-#: admin/views/form-edit.php:1771
+#: admin/views/form-edit.php:1764
 msgid ""
 "Enter one option per line. Use \"value:label\" format to set different value "
 "and label. If no colon, the text becomes both value and label."
@@ -1290,11 +1302,11 @@ msgstr ""
 "設定できます。コロンがない場合は、入力したテキストが値とラベルの両方になりま"
 "す。"
 
-#: admin/views/form-edit.php:1778
+#: admin/views/form-edit.php:1771
 msgid "Show an empty option at the top"
 msgstr "先頭に空の選択肢を表示する"
 
-#: admin/views/form-edit.php:1780
+#: admin/views/form-edit.php:1773
 msgid ""
 "The empty option shows the placeholder text (\"Please select\" if blank). "
 "When turned off, the first option is selected initially."
@@ -1302,198 +1314,198 @@ msgstr ""
 "空の選択肢にはプレースホルダーの文字 (空欄の場合は「選択してください」) を表"
 "示します。オフにすると、最初の選択肢が初期状態で選択されます。"
 
-#: admin/views/form-edit.php:1789 admin/views/form-edit.php:2136
+#: admin/views/form-edit.php:1782 admin/views/form-edit.php:2129
 msgid "Vertical"
 msgstr "縦並び"
 
-#: admin/views/form-edit.php:1793 admin/views/form-edit.php:2140
+#: admin/views/form-edit.php:1786 admin/views/form-edit.php:2133
 msgid "Horizontal"
 msgstr "横並び"
 
-#: admin/views/form-edit.php:1796
+#: admin/views/form-edit.php:1789
 msgid "Choose how options are displayed"
 msgstr "選択肢の表示方法を選択してください"
 
-#: admin/views/form-edit.php:1801
+#: admin/views/form-edit.php:1794
 msgid "Delimiter"
 msgstr "区切り文字"
 
-#: admin/views/form-edit.php:1803
+#: admin/views/form-edit.php:1796
 msgid ""
 "Separator used when displaying multiple selected values in confirmation "
 "screen and emails"
 msgstr "確認画面やメールで複数の選択値を表示する際の区切り文字"
 
-#: admin/views/form-edit.php:1808
+#: admin/views/form-edit.php:1801
 msgid "Year Range Settings"
 msgstr "年の範囲設定"
 
-#: admin/views/form-edit.php:1811
+#: admin/views/form-edit.php:1804
 msgid "Start Year (Past)"
 msgstr "開始年 (過去)"
 
-#: admin/views/form-edit.php:1820
+#: admin/views/form-edit.php:1813
 msgid "How many years in the past"
 msgstr "何年前まで"
 
-#: admin/views/form-edit.php:1823
+#: admin/views/form-edit.php:1816
 msgid "End Year (Future)"
 msgstr "終了年 (未来)"
 
-#: admin/views/form-edit.php:1832
+#: admin/views/form-edit.php:1825
 msgid "How many years in the future"
 msgstr "何年後まで"
 
-#: admin/views/form-edit.php:1839
+#: admin/views/form-edit.php:1832
 msgid "File Upload Settings"
 msgstr "ファイルアップロード設定"
 
-#: admin/views/form-edit.php:1841
+#: admin/views/form-edit.php:1834
 msgid "Maximum File Size (MB)"
 msgstr "最大ファイルサイズ (MB)"
 
-#: admin/views/form-edit.php:1851
+#: admin/views/form-edit.php:1844
 msgid "Specify the maximum file size in MB (Default: 2MB)"
 msgstr "最大ファイルサイズを MB で指定 (デフォルト: 2MB)"
 
-#: admin/views/form-edit.php:1857
+#: admin/views/form-edit.php:1850
 msgid "Size"
 msgstr "サイズ"
 
-#: admin/views/form-edit.php:1866
+#: admin/views/form-edit.php:1859
 msgid "Display width of the input field (number of characters)"
 msgstr "入力フィールドの表示幅 (文字数)"
 
-#: admin/views/form-edit.php:1873
+#: admin/views/form-edit.php:1866
 msgid "Convert full-width alphanumeric characters to half-width"
 msgstr "全角英数字を半角に変換する"
 
-#: admin/views/form-edit.php:1875
+#: admin/views/form-edit.php:1868
 msgid ""
 "Full-width letters and digits are converted to half-width when the visitor "
 "leaves the field, and again when the form is submitted."
 msgstr "全角の英字と数字を、入力欄から離れたときと送信時に半角へ変換します。"
 
-#: admin/views/form-edit.php:1880
+#: admin/views/form-edit.php:1873
 msgid "Textarea Field Settings"
 msgstr "テキストエリア設定"
 
-#: admin/views/form-edit.php:1883
+#: admin/views/form-edit.php:1876
 msgid "Rows"
 msgstr "行数"
 
-#: admin/views/form-edit.php:1892
+#: admin/views/form-edit.php:1885
 msgid "Number of visible text rows"
 msgstr "表示する行数"
 
-#: admin/views/form-edit.php:1895 includes/class-admin.php:478
+#: admin/views/form-edit.php:1888 includes/class-admin.php:478
 #: includes/class-admin.php:590
 msgid "Columns"
 msgstr "カラム"
 
-#: admin/views/form-edit.php:1904
+#: admin/views/form-edit.php:1897
 msgid "Visible width (number of characters)"
 msgstr "表示幅 (文字数)"
 
-#: admin/views/form-edit.php:1911
+#: admin/views/form-edit.php:1904
 msgid "Name Field Settings"
 msgstr "氏名フィールド設定"
 
-#: admin/views/form-edit.php:1913 admin/views/form-edit.php:1959
+#: admin/views/form-edit.php:1906 admin/views/form-edit.php:1952
 msgid "Number of Inputs"
 msgstr "入力欄の数"
 
-#: admin/views/form-edit.php:1915 admin/views/form-edit.php:1961
+#: admin/views/form-edit.php:1908 admin/views/form-edit.php:1954
 msgid "1 input"
 msgstr "1 つ"
 
-#: admin/views/form-edit.php:1916 admin/views/form-edit.php:1962
+#: admin/views/form-edit.php:1909 admin/views/form-edit.php:1955
 msgid "2 inputs (First / Last)"
 msgstr "2 つ (姓・名)"
 
-#: admin/views/form-edit.php:1917 admin/views/form-edit.php:1963
+#: admin/views/form-edit.php:1910 admin/views/form-edit.php:1956
 msgid "3 inputs (First / Middle / Last)"
 msgstr "3 つ (姓・ミドルネーム・名)"
 
-#: admin/views/form-edit.php:1922 includes/class-field-manager.php:492
+#: admin/views/form-edit.php:1915 includes/class-field-manager.php:492
 #: includes/class-validator.php:133
 msgid "Last Name"
 msgstr "姓"
 
-#: admin/views/form-edit.php:1923 includes/class-field-manager.php:493
+#: admin/views/form-edit.php:1916 includes/class-field-manager.php:493
 #: includes/class-validator.php:134
 msgid "First Name"
 msgstr "名"
 
-#: admin/views/form-edit.php:1924 includes/class-field-manager.php:494
+#: admin/views/form-edit.php:1917 includes/class-field-manager.php:494
 #: includes/class-validator.php:135
 msgid "Middle Name"
 msgstr "ミドルネーム"
 
-#: admin/views/form-edit.php:1937 admin/views/form-edit.php:2305
+#: admin/views/form-edit.php:1930 admin/views/form-edit.php:2298
 msgid "Full Name"
 msgstr "氏名"
 
-#: admin/views/form-edit.php:1942 admin/views/form-edit.php:1987
+#: admin/views/form-edit.php:1935 admin/views/form-edit.php:1980
 msgid "Sub-label"
 msgstr "サブラベル"
 
-#: admin/views/form-edit.php:1957
+#: admin/views/form-edit.php:1950
 msgid "Kana Field Settings"
 msgstr "フリガナフィールド設定"
 
-#: admin/views/form-edit.php:1968 includes/class-field-manager.php:506
+#: admin/views/form-edit.php:1961 includes/class-field-manager.php:506
 #: includes/class-validator.php:128
 msgid "Last Name (Kana)"
 msgstr "姓 (カナ)"
 
-#: admin/views/form-edit.php:1969 includes/class-field-manager.php:507
+#: admin/views/form-edit.php:1962 includes/class-field-manager.php:507
 #: includes/class-validator.php:129
 msgid "First Name (Kana)"
 msgstr "名 (カナ)"
 
-#: admin/views/form-edit.php:1970 includes/class-field-manager.php:508
+#: admin/views/form-edit.php:1963 includes/class-field-manager.php:508
 #: includes/class-validator.php:130
 msgid "Middle Name (Kana)"
 msgstr "ミドルネーム (カナ)"
 
-#: admin/views/form-edit.php:1982 admin/views/form-edit.php:2325
+#: admin/views/form-edit.php:1975 admin/views/form-edit.php:2318
 msgid "Full Name (Kana)"
 msgstr "フリガナ"
 
-#: admin/views/form-edit.php:2002
+#: admin/views/form-edit.php:1995
 msgid "Password Field Settings"
 msgstr "パスワードフィールド設定"
 
-#: admin/views/form-edit.php:2008
+#: admin/views/form-edit.php:2001
 msgid "Mask value in email notifications"
 msgstr "メール通知で入力値を伏せる"
 
-#: admin/views/form-edit.php:2012
+#: admin/views/form-edit.php:2005
 msgid ""
 "Replace the password value with masked characters in email notifications"
 msgstr "メール通知でパスワードの値をマスク文字に置き換えます"
 
-#: admin/views/form-edit.php:2020
+#: admin/views/form-edit.php:2013
 msgid "Mask value when saving data"
 msgstr "データ保存時に入力値を伏せる"
 
-#: admin/views/form-edit.php:2024
+#: admin/views/form-edit.php:2017
 msgid ""
 "Replace the password value with masked characters before saving to database "
 "(irreversible)"
 msgstr ""
 "データベース保存前にパスワードの値をマスク文字に置き換えます (元に戻せません)"
 
-#: admin/views/form-edit.php:2031
+#: admin/views/form-edit.php:2024
 msgid "HTML Content"
 msgstr "HTML コンテンツ"
 
-#: admin/views/form-edit.php:2033
+#: admin/views/form-edit.php:2026
 msgid "<p>Enter your HTML content here...</p>"
 msgstr "<p>HTML コンテンツをここに入力してください...</p>"
 
-#: admin/views/form-edit.php:2034
+#: admin/views/form-edit.php:2027
 msgid ""
 "Enter the HTML content to display. This field is for display only and will "
 "not be submitted."
@@ -1501,11 +1513,11 @@ msgstr ""
 "表示する HTML コンテンツを入力してください。このフィールドは表示専用で、送信"
 "データには含まれません。"
 
-#: admin/views/form-edit.php:2039
+#: admin/views/form-edit.php:2032
 msgid "Custom Mail Tag Settings"
 msgstr "カスタムメールタグ設定"
 
-#: admin/views/form-edit.php:2041
+#: admin/views/form-edit.php:2034
 msgid ""
 "Value is supplied by the `fplant_custom_mail_tag_value_{name}` PHP filter "
 "and included in the submission data / email body."
@@ -1513,64 +1525,64 @@ msgstr ""
 "値は `fplant_custom_mail_tag_value_{name}` PHP フィルターで提供され、送信デー"
 "タ / メール本文に含まれます。"
 
-#: admin/views/form-edit.php:2046
+#: admin/views/form-edit.php:2039
 msgid "Display the resolved value in the form"
 msgstr "解決した値をフォームに表示する"
 
-#: admin/views/form-edit.php:2050
+#: admin/views/form-edit.php:2043
 msgid "Wrapper element (when displayed)"
 msgstr "ラッパー要素 (表示する場合)"
 
-#: admin/views/form-edit.php:2052
+#: admin/views/form-edit.php:2045
 msgid "Inline (span)"
 msgstr "インライン (span)"
 
-#: admin/views/form-edit.php:2053
+#: admin/views/form-edit.php:2046
 msgid "Block (div)"
 msgstr "ブロック (div)"
 
-#: admin/views/form-edit.php:2054
+#: admin/views/form-edit.php:2047
 msgid "Hidden input only (no visible element)"
 msgstr "入力タイプが hidden のみ (表示要素なし)"
 
-#: admin/views/form-edit.php:2061
+#: admin/views/form-edit.php:2054
 msgid "Phone Number Settings"
 msgstr "電話番号設定"
 
-#: admin/views/form-edit.php:2063 admin/views/form-edit.php:2075
+#: admin/views/form-edit.php:2056 admin/views/form-edit.php:2068
 msgid "Input Format"
 msgstr "入力形式"
 
-#: admin/views/form-edit.php:2065 admin/views/form-edit.php:2077
-#: admin/views/form-edit.php:2157
+#: admin/views/form-edit.php:2058 admin/views/form-edit.php:2070
+#: admin/views/form-edit.php:2150
 msgid "Single input"
 msgstr "1 枠入力"
 
-#: admin/views/form-edit.php:2066
+#: admin/views/form-edit.php:2059
 msgid "Split input (3 fields)"
 msgstr "3 枠入力"
 
-#: admin/views/form-edit.php:2073
+#: admin/views/form-edit.php:2066
 msgid "Postal Code Settings"
 msgstr "郵便番号設定"
 
-#: admin/views/form-edit.php:2078 admin/views/form-edit.php:2158
+#: admin/views/form-edit.php:2071 admin/views/form-edit.php:2151
 msgid "Split input (3 + 4 digits)"
 msgstr "2 枠入力 (3 桁 + 4 桁)"
 
-#: admin/views/form-edit.php:2084 admin/views/form-edit.php:2165
+#: admin/views/form-edit.php:2077 admin/views/form-edit.php:2158
 msgid "Show search button"
 msgstr "検索ボタンを表示"
 
-#: admin/views/form-edit.php:2086 admin/views/form-edit.php:2167
+#: admin/views/form-edit.php:2079 admin/views/form-edit.php:2160
 msgid "Display a search button next to the postal code input."
 msgstr "郵便番号入力の横に検索ボタンを表示します。"
 
-#: admin/views/form-edit.php:2091
+#: admin/views/form-edit.php:2084
 msgid "Enable auto-fill from postal code"
 msgstr "郵便番号から住所を自動入力する"
 
-#: admin/views/form-edit.php:2093
+#: admin/views/form-edit.php:2086
 msgid ""
 "Automatically fills address fields when a valid postal code is entered. "
 "Available for Japanese locale only."
@@ -1578,7 +1590,7 @@ msgstr ""
 "有効な郵便番号が入力されると、住所フィールドに自動入力します。日本語ロケール"
 "でのみ利用可能です。"
 
-#: admin/views/form-edit.php:2097
+#: admin/views/form-edit.php:2090
 msgid ""
 "Field 1 only (text): all address info. Field 1 only (select): prefecture "
 "only. Fields 1+2: prefecture + remaining. Fields 1+2+3: prefecture, city, "
@@ -1588,145 +1600,145 @@ msgstr ""
 "県のみ。フィールド 1+2: 都道府県 + 残り全情報。フィールド 1+2+3: 都道府県、市"
 "区町村、町域。"
 
-#: admin/views/form-edit.php:2100
+#: admin/views/form-edit.php:2093
 msgid "Auto-fill field 1"
 msgstr "住所自動入力フィールド 1"
 
-#: admin/views/form-edit.php:2102 admin/views/form-edit.php:2108
-#: admin/views/form-edit.php:2114
+#: admin/views/form-edit.php:2095 admin/views/form-edit.php:2101
+#: admin/views/form-edit.php:2107
 msgid "-- Not set --"
 msgstr "-- 未設定 --"
 
-#: admin/views/form-edit.php:2106
+#: admin/views/form-edit.php:2099
 msgid "Auto-fill field 2"
 msgstr "住所自動入力フィールド 2"
 
-#: admin/views/form-edit.php:2112
+#: admin/views/form-edit.php:2105
 msgid "Auto-fill field 3"
 msgstr "住所自動入力フィールド 3"
 
-#: admin/views/form-edit.php:2122
+#: admin/views/form-edit.php:2115
 msgid "Prefecture Settings"
 msgstr "都道府県設定"
 
-#: admin/views/form-edit.php:2124
+#: admin/views/form-edit.php:2117
 msgid "Display Type"
 msgstr "表示タイプ"
 
-#: admin/views/form-edit.php:2126 admin/views/form-edit.php:2172
+#: admin/views/form-edit.php:2119 admin/views/form-edit.php:2165
 msgid "Dropdown"
 msgstr "ドロップダウン"
 
-#: admin/views/form-edit.php:2127
+#: admin/views/form-edit.php:2120
 msgid "Radio Button"
 msgstr "ラジオボタン"
 
-#: admin/views/form-edit.php:2128 includes/class-field-manager.php:346
+#: admin/views/form-edit.php:2121 includes/class-field-manager.php:346
 msgid "Checkbox"
 msgstr "チェックボックス"
 
-#: admin/views/form-edit.php:2147
+#: admin/views/form-edit.php:2140
 msgid "Enter one option per line. You can change the order or edit choices."
 msgstr "1 行に 1 つの選択肢を入力してください。順序や選択肢を変更できます。"
 
-#: admin/views/form-edit.php:2153
+#: admin/views/form-edit.php:2146
 msgid "Address Settings"
 msgstr "住所設定"
 
-#: admin/views/form-edit.php:2155
+#: admin/views/form-edit.php:2148
 msgid "Postal Code Format"
 msgstr "郵便番号の形式"
 
-#: admin/views/form-edit.php:2160 admin/views/form-edit.php:2175
+#: admin/views/form-edit.php:2153 admin/views/form-edit.php:2168
 msgid "Japanese locale only."
 msgstr "日本語ロケールでのみ有効です。"
 
-#: admin/views/form-edit.php:2170
+#: admin/views/form-edit.php:2163
 msgid "Prefecture Display Type"
 msgstr "都道府県の表示タイプ"
 
-#: admin/views/form-edit.php:2173 includes/class-field-manager.php:291
+#: admin/views/form-edit.php:2166 includes/class-field-manager.php:291
 msgid "Text"
 msgstr "テキスト"
 
-#: admin/views/form-edit.php:2178
+#: admin/views/form-edit.php:2171
 msgid "Sub-field Labels"
 msgstr "サブフィールドのラベル"
 
-#: admin/views/form-edit.php:2181 admin/views/form-edit.php:2192
+#: admin/views/form-edit.php:2174 admin/views/form-edit.php:2185
 #: includes/class-field-manager.php:384 includes/class-field-manager.php:578
 #: includes/class-validator.php:432 templates/form-fields/address-ja.php:58
 #: templates/form-fields/address.php:57
 msgid "Postal Code"
 msgstr "郵便番号"
 
-#: admin/views/form-edit.php:2182 includes/class-field-manager.php:392
+#: admin/views/form-edit.php:2175 includes/class-field-manager.php:392
 #: includes/class-field-manager.php:579 templates/form-fields/address-ja.php:59
 msgid "Prefecture"
 msgstr "都道府県"
 
-#: admin/views/form-edit.php:2183 admin/views/form-edit.php:2190
+#: admin/views/form-edit.php:2176 admin/views/form-edit.php:2183
 #: includes/class-field-manager.php:580 templates/form-fields/address-ja.php:60
 #: templates/form-fields/address.php:58
 msgid "City"
 msgstr "市区町村"
 
-#: admin/views/form-edit.php:2184 admin/views/form-edit.php:2188
+#: admin/views/form-edit.php:2177 admin/views/form-edit.php:2181
 #: includes/class-field-manager.php:581 templates/form-fields/address-ja.php:61
 #: templates/form-fields/address.php:59
 msgid "Street Address"
 msgstr "番地"
 
-#: admin/views/form-edit.php:2185 includes/class-field-manager.php:582
+#: admin/views/form-edit.php:2178 includes/class-field-manager.php:582
 #: templates/form-fields/address-ja.php:62
 msgid "Building / Apartment"
 msgstr "建物名"
 
-#: admin/views/form-edit.php:2189 includes/class-field-manager.php:585
+#: admin/views/form-edit.php:2182 includes/class-field-manager.php:585
 #: templates/form-fields/address.php:62
 msgid "Address Line 2"
 msgstr "住所 2"
 
-#: admin/views/form-edit.php:2191 includes/class-field-manager.php:584
+#: admin/views/form-edit.php:2184 includes/class-field-manager.php:584
 #: templates/form-fields/address.php:61
 msgid "State / Province"
 msgstr "都道府県 / 州"
 
-#: admin/views/form-edit.php:2193 includes/class-field-manager.php:583
+#: admin/views/form-edit.php:2186 includes/class-field-manager.php:583
 #: templates/form-fields/address.php:60
 msgid "Country"
 msgstr "国"
 
-#: admin/views/form-edit.php:2210 includes/class-form-plant.php:769
+#: admin/views/form-edit.php:2203 includes/class-form-plant.php:769
 msgid "Label"
 msgstr "ラベル"
 
-#: admin/views/form-edit.php:2225
+#: admin/views/form-edit.php:2218
 msgid "Default Value"
 msgstr "デフォルト値"
 
-#: admin/views/form-edit.php:2229
+#: admin/views/form-edit.php:2222
 msgid "Default value for the field"
 msgstr "フィールドのデフォルト値"
 
-#: admin/views/form-edit.php:2236
+#: admin/views/form-edit.php:2229
 msgid "Required Field"
 msgstr "必須フィールド"
 
-#: admin/views/form-edit.php:2238
+#: admin/views/form-edit.php:2231
 msgid "Acceptance fields are always required."
 msgstr "同意フィールドは常に必須です。"
 
-#: admin/views/form-edit.php:2242
+#: admin/views/form-edit.php:2235
 msgid "Validation Message"
 msgstr "バリデーションメッセージ"
 
-#: admin/views/form-edit.php:2243 includes/class-embed.php:361
+#: admin/views/form-edit.php:2236 includes/class-embed.php:361
 #: includes/class-form-plant.php:507 includes/class-form-plant.php:826
 msgid "This field is required. Please enter a value."
 msgstr "この項目は必須です。値を入力してください。"
 
-#: admin/views/form-edit.php:2244
+#: admin/views/form-edit.php:2237
 msgid ""
 "Message to display when required field is empty (default message used if "
 "blank)"
@@ -1734,11 +1746,11 @@ msgstr ""
 "必須フィールドが空の場合に表示するメッセージ (空白の場合はデフォルトメッセー"
 "ジを使用)"
 
-#: admin/views/form-edit.php:2249
+#: admin/views/form-edit.php:2242
 msgid "Format Error Message"
 msgstr "形式エラーメッセージ"
 
-#: admin/views/form-edit.php:2251
+#: admin/views/form-edit.php:2244
 msgid ""
 "Message to display when the value is not in the expected format (default "
 "message used if blank)"
@@ -1746,19 +1758,19 @@ msgstr ""
 "入力値の形式が正しくない場合に表示するメッセージ (空白の場合はデフォルトメッ"
 "セージを使用)"
 
-#: admin/views/form-edit.php:2256
+#: admin/views/form-edit.php:2249
 msgid "Min Length"
 msgstr "最小文字数"
 
-#: admin/views/form-edit.php:2264
+#: admin/views/form-edit.php:2257
 msgid "Minimum number of characters required"
 msgstr "入力に必要な最小文字数"
 
-#: admin/views/form-edit.php:2266
+#: admin/views/form-edit.php:2259
 msgid "Min Length Error Message"
 msgstr "最小文字数の不足エラーメッセージ"
 
-#: admin/views/form-edit.php:2268
+#: admin/views/form-edit.php:2261
 msgid ""
 "Message to display when the value is shorter than the minimum length "
 "(default message used if blank)"
@@ -1766,19 +1778,19 @@ msgstr ""
 "最小文字数に満たない場合に表示するメッセージ (空白の場合はデフォルトメッセー"
 "ジを使用)"
 
-#: admin/views/form-edit.php:2273 admin/views/form-edit.php:2290
+#: admin/views/form-edit.php:2266 admin/views/form-edit.php:2283
 msgid "Max Length"
 msgstr "最大文字数"
 
-#: admin/views/form-edit.php:2281 admin/views/form-edit.php:2292
+#: admin/views/form-edit.php:2274 admin/views/form-edit.php:2285
 msgid "Maximum number of characters allowed"
 msgstr "入力可能な最大文字数"
 
-#: admin/views/form-edit.php:2283
+#: admin/views/form-edit.php:2276
 msgid "Max Length Error Message"
 msgstr "最大文字数の超過エラーメッセージ"
 
-#: admin/views/form-edit.php:2285
+#: admin/views/form-edit.php:2278
 msgid ""
 "Message to display when the maximum length is exceeded (default message used "
 "if blank)"
@@ -1786,103 +1798,103 @@ msgstr ""
 "最大文字数を超えた場合に表示するメッセージ (空白の場合はデフォルトメッセージ"
 "を使用)"
 
-#: admin/views/form-edit.php:2297 admin/views/form-edit.php:2317
-#: admin/views/form-edit.php:2357
+#: admin/views/form-edit.php:2290 admin/views/form-edit.php:2310
+#: admin/views/form-edit.php:2350
 msgid "Validation Messages"
 msgstr "バリデーションメッセージ"
 
-#: admin/views/form-edit.php:2309 admin/views/form-edit.php:2329
-#: admin/views/form-edit.php:2365
+#: admin/views/form-edit.php:2302 admin/views/form-edit.php:2322
+#: admin/views/form-edit.php:2358
 msgid "Default message used if blank"
 msgstr "空欄の場合はデフォルトメッセージを使用"
 
-#: admin/views/form-edit.php:2334
+#: admin/views/form-edit.php:2327
 msgid "Kana Validation"
 msgstr "カナバリデーション"
 
-#: admin/views/form-edit.php:2337
+#: admin/views/form-edit.php:2330
 msgid "Katakana only"
 msgstr "カタカナのみ"
 
-#: admin/views/form-edit.php:2341
+#: admin/views/form-edit.php:2334
 msgid "Hiragana only"
 msgstr "ひらがなのみ"
 
-#: admin/views/form-edit.php:2345
+#: admin/views/form-edit.php:2338
 msgid "No validation"
 msgstr "チェックしない"
 
-#: admin/views/form-edit.php:2349
+#: admin/views/form-edit.php:2342
 msgid "Kana Validation Error Message"
 msgstr "カナバリデーションエラーメッセージ"
 
-#: admin/views/form-edit.php:2350 includes/class-form-plant.php:513
+#: admin/views/form-edit.php:2343 includes/class-form-plant.php:513
 msgid "Please enter in katakana."
 msgstr "カタカナで入力してください。"
 
-#: admin/views/form-edit.php:2351
+#: admin/views/form-edit.php:2344
 msgid ""
 "Custom error message for kana validation (default message used if blank)"
 msgstr ""
 "カナバリデーションのカスタムエラーメッセージ (空欄の場合はデフォルトメッセー"
 "ジを使用)"
 
-#: admin/views/form-edit.php:2375
+#: admin/views/form-edit.php:2368
 msgid "Minimum Character Length"
 msgstr "最小文字数"
 
-#: admin/views/form-edit.php:2386
+#: admin/views/form-edit.php:2379
 msgid "Minimum number of characters required (leave blank for no limit)"
 msgstr "必要な最小文字数 (空欄で制限なし)"
 
-#: admin/views/form-edit.php:2394
+#: admin/views/form-edit.php:2387
 msgid "Show password strength meter"
 msgstr "パスワード強度メーターを表示"
 
-#: admin/views/form-edit.php:2400
+#: admin/views/form-edit.php:2393
 msgid "Required Strength Level"
 msgstr "要求する強度レベル"
 
-#: admin/views/form-edit.php:2408 includes/class-form-plant.php:527
+#: admin/views/form-edit.php:2401 includes/class-form-plant.php:527
 #: includes/class-validator.php:1026
 msgid "Weak"
 msgstr "脆弱"
 
-#: admin/views/form-edit.php:2412 includes/class-form-plant.php:528
+#: admin/views/form-edit.php:2405 includes/class-form-plant.php:528
 #: includes/class-validator.php:1028
 msgid "Fair"
 msgstr "普通"
 
-#: admin/views/form-edit.php:2416 includes/class-form-plant.php:529
+#: admin/views/form-edit.php:2409 includes/class-form-plant.php:529
 #: includes/class-validator.php:1030
 msgid "Strong"
 msgstr "強力"
 
-#: admin/views/form-edit.php:2419
+#: admin/views/form-edit.php:2412
 msgid "Set the minimum password strength required for submission"
 msgstr "送信に必要な最小パスワード強度を設定します"
 
-#: admin/views/form-edit.php:2428
+#: admin/views/form-edit.php:2421
 msgid "Description below label"
 msgstr "項目名の下の説明文"
 
-#: admin/views/form-edit.php:2430
+#: admin/views/form-edit.php:2423
 msgid "Shown directly below the field label. HTML tags are allowed."
 msgstr "項目名のすぐ下に表示されます。 HTML タグを使用できます。"
 
-#: admin/views/form-edit.php:2434
+#: admin/views/form-edit.php:2427
 msgid "Description above input"
 msgstr "入力欄の上の説明文"
 
-#: admin/views/form-edit.php:2436
+#: admin/views/form-edit.php:2429
 msgid "Shown directly above the input. HTML tags are allowed."
 msgstr "入力欄のすぐ上に表示されます。 HTML タグを使用できます。"
 
-#: admin/views/form-edit.php:2440
+#: admin/views/form-edit.php:2433
 msgid "Description below input"
 msgstr "入力欄の下の説明文"
 
-#: admin/views/form-edit.php:2442
+#: admin/views/form-edit.php:2435
 msgid ""
 "Shown below the input (below the error message if any). HTML tags are "
 "allowed."
@@ -1890,91 +1902,91 @@ msgstr ""
 "入力欄の下 (エラーメッセージがある場合はその下) に表示されます。 HTML タグを"
 "使用できます。"
 
-#: admin/views/form-edit.php:2446
+#: admin/views/form-edit.php:2439
 msgid "Custom ID"
 msgstr "カスタム ID"
 
-#: admin/views/form-edit.php:2447
+#: admin/views/form-edit.php:2440
 msgid "e.g., my-custom-field"
 msgstr "例: my-custom-field"
 
-#: admin/views/form-edit.php:2448
+#: admin/views/form-edit.php:2441
 msgid "Set a custom ID for the field (auto-generated if blank)"
 msgstr "フィールドのカスタム ID を設定 (空白の場合は自動生成)"
 
-#: admin/views/form-edit.php:2452
+#: admin/views/form-edit.php:2445
 msgid "Custom Class"
 msgstr "カスタムクラス"
 
-#: admin/views/form-edit.php:2453
+#: admin/views/form-edit.php:2446
 msgid "e.g., my-class another-class"
 msgstr "例: my-class another-class"
 
-#: admin/views/form-edit.php:2454
+#: admin/views/form-edit.php:2447
 msgid "CSS classes to add to the field (separate multiple with spaces)"
 msgstr "フィールドに追加する CSS クラス (複数の場合はスペースで区切る)"
 
-#: admin/views/form-edit.php:2459 admin/views/migration-page.php:109
+#: admin/views/form-edit.php:2452 admin/views/migration-page.php:109
 #: admin/views/submission-list.php:245 includes/class-form-plant.php:669
 msgid "Close"
 msgstr "閉じる"
 
-#: admin/views/form-edit.php:2468
+#: admin/views/form-edit.php:2461
 msgid "Select Field Type"
 msgstr "フィールドタイプを選択"
 
-#: admin/views/form-edit.php:2499 admin/views/form-edit.php:2545
-#: admin/views/form-edit.php:2591
+#: admin/views/form-edit.php:2492 admin/views/form-edit.php:2538
+#: admin/views/form-edit.php:2584
 msgid "Button Text"
 msgstr "ボタンテキスト"
 
-#: admin/views/form-edit.php:2514 admin/views/form-edit.php:2606
+#: admin/views/form-edit.php:2507 admin/views/form-edit.php:2599
 msgid "e.g., btn btn-primary"
 msgstr "例: btn btn-primary"
 
-#: admin/views/form-edit.php:2516
+#: admin/views/form-edit.php:2509
 msgid "Added to the default fplant-submit-button class"
 msgstr "デフォルトの fplant-submit-button クラスに追加されます"
 
-#: admin/views/form-edit.php:2525
+#: admin/views/form-edit.php:2518
 msgid "e.g., my-submit-button"
 msgstr "例: my-submit-button"
 
-#: admin/views/form-edit.php:2530 admin/views/form-edit.php:2576
-#: admin/views/form-edit.php:2622 includes/class-form-list-table.php:843
+#: admin/views/form-edit.php:2523 admin/views/form-edit.php:2569
+#: admin/views/form-edit.php:2615 includes/class-form-list-table.php:842
 msgid "Cancel"
 msgstr "キャンセル"
 
-#: admin/views/form-edit.php:2531 admin/views/form-edit.php:2577
-#: admin/views/form-edit.php:2623
+#: admin/views/form-edit.php:2524 admin/views/form-edit.php:2570
+#: admin/views/form-edit.php:2616
 msgid "OK"
 msgstr "OK"
 
-#: admin/views/form-edit.php:2560
+#: admin/views/form-edit.php:2553
 msgid "e.g., btn btn-secondary"
 msgstr "例: btn btn-secondary"
 
-#: admin/views/form-edit.php:2562
+#: admin/views/form-edit.php:2555
 msgid "Added to the default fplant-back-button class"
 msgstr "デフォルトの fplant-back-button クラスに追加されます"
 
-#: admin/views/form-edit.php:2571
+#: admin/views/form-edit.php:2564
 msgid "e.g., my-back-button"
 msgstr "例: my-back-button"
 
-#: admin/views/form-edit.php:2608
+#: admin/views/form-edit.php:2601
 msgid "Added to the default fplant-confirm-submit-button class"
 msgstr "デフォルトの fplant-confirm-submit-button クラスに追加されます"
 
-#: admin/views/form-edit.php:2617
+#: admin/views/form-edit.php:2610
 msgid "e.g., my-confirm-submit-button"
 msgstr "例: my-confirm-submit-button"
 
-#: admin/views/form-edit.php:2633 admin/views/form-edit.php:2663
+#: admin/views/form-edit.php:2626 admin/views/form-edit.php:2656
 msgid "Form Preview"
 msgstr "フォームプレビュー"
 
-#: admin/views/form-edit.php:2637
+#: admin/views/form-edit.php:2630
 msgid ""
 "This preview shows the saved form as it appears on your site. Save the form "
 "to reflect the latest changes."
@@ -1982,23 +1994,23 @@ msgstr ""
 "このプレビューは、保存済みのフォームをサイト上での表示で示します。最新の変更"
 "を反映するにはフォームを保存してください。"
 
-#: admin/views/form-edit.php:2639
+#: admin/views/form-edit.php:2632
 msgid "Preview device"
 msgstr "プレビューのデバイス"
 
-#: admin/views/form-edit.php:2641
+#: admin/views/form-edit.php:2634
 msgid "Desktop"
 msgstr "PC"
 
-#: admin/views/form-edit.php:2644
+#: admin/views/form-edit.php:2637
 msgid "Tablet"
 msgstr "タブレット"
 
-#: admin/views/form-edit.php:2647
+#: admin/views/form-edit.php:2640
 msgid "Mobile"
 msgstr "モバイル"
 
-#: admin/views/form-edit.php:2651
+#: admin/views/form-edit.php:2644
 msgid "Zoom"
 msgstr "ズーム"
 
@@ -2371,7 +2383,7 @@ msgstr "すべてのフォーム"
 msgid "Selected forms"
 msgstr "選択したフォーム"
 
-#: admin/views/tools-general-tab.php:45 includes/class-form-list-table.php:803
+#: admin/views/tools-general-tab.php:45 includes/class-form-list-table.php:802
 msgid "No forms found."
 msgstr "フォームが見つかりません。"
 
@@ -2504,7 +2516,7 @@ msgstr "送信データが見つかりません"
 #: includes/class-rest-api.php:299 includes/class-rest-api.php:529
 #: includes/class-rest-api.php:665 includes/class-shortcode.php:61
 #: includes/class-submission-manager.php:76
-#: includes/class-submission-manager.php:569
+#: includes/class-submission-manager.php:557
 msgid "Form not found"
 msgstr "フォームが見つかりません"
 
@@ -2615,10 +2627,10 @@ msgstr "アクセスが拒否されました"
 #: includes/class-admin.php:1378 includes/class-admin.php:1387
 #: includes/class-admin.php:1396 includes/class-admin.php:1406
 #: includes/class-rest-api.php:511 includes/class-rest-api.php:583
-#: includes/class-rest-api.php:647 includes/class-submission-manager.php:361
-#: includes/class-submission-manager.php:400
-#: includes/class-submission-manager.php:550
-#: includes/class-submission-manager.php:593
+#: includes/class-rest-api.php:647 includes/class-submission-manager.php:349
+#: includes/class-submission-manager.php:388
+#: includes/class-submission-manager.php:538
+#: includes/class-submission-manager.php:581
 msgid "Invalid request"
 msgstr "無効なリクエスト"
 
@@ -2627,7 +2639,7 @@ msgid "Form updated"
 msgstr "フォームを更新しました"
 
 #: includes/class-admin.php:1527 includes/class-admin.php:1579
-#: includes/class-form-plant.php:1014 includes/class-form-plant.php:1118
+#: includes/class-form-plant.php:1014 includes/class-form-plant.php:1120
 msgid "Permission denied."
 msgstr "権限がありません。"
 
@@ -2663,27 +2675,27 @@ msgstr "このフォームは現在ご利用いただけません。"
 msgid "[%s] New Inquiry"
 msgstr "[%s] 新しいお問い合わせ"
 
-#: includes/class-email-handler.php:286
+#: includes/class-email-handler.php:283
 msgid "Your inquiry has been received"
 msgstr "お問い合わせを受け付けました"
 
-#: includes/class-email-handler.php:580
+#: includes/class-email-handler.php:678
 msgid "The following submission was received:"
 msgstr "以下のお問い合わせを受け付けました："
 
 #. translators: %s: submission date and time
-#: includes/class-email-handler.php:618
+#: includes/class-email-handler.php:716
 #, php-format
 msgid "Submitted at: %s"
 msgstr "送信日時: %s"
 
 #. translators: %s: IP address
-#: includes/class-email-handler.php:620
+#: includes/class-email-handler.php:718
 #, php-format
 msgid "IP Address: %s"
 msgstr "IP アドレス: %s"
 
-#: includes/class-email-handler.php:635
+#: includes/class-email-handler.php:733
 msgid "We have received the following:"
 msgstr "以下の内容を受け付けました："
 
@@ -2702,7 +2714,7 @@ msgstr "エラー"
 #: includes/class-embed.php:354 includes/class-form-plant.php:500
 #: includes/class-rest-api.php:602 includes/class-rest-api.php:854
 #: includes/class-submission-manager.php:108
-#: includes/class-submission-manager.php:668 includes/class-validator.php:512
+#: includes/class-submission-manager.php:656 includes/class-validator.php:512
 msgid "There are errors in your input"
 msgstr "入力内容にエラーがあります"
 
@@ -2775,7 +2787,7 @@ msgstr "テキストエリア"
 msgid "Multi-line text input field"
 msgstr "複数行テキスト入力フィールド"
 
-#: includes/class-field-manager.php:301 includes/class-form-plant.php:1216
+#: includes/class-field-manager.php:301 includes/class-form-plant.php:1218
 msgid "Email"
 msgstr "メール"
 
@@ -2847,7 +2859,7 @@ msgstr "単一選択フィールド"
 msgid "Multiple selection field"
 msgstr "複数選択フィールド"
 
-#: includes/class-field-manager.php:351 includes/class-form-plant.php:1209
+#: includes/class-field-manager.php:351 includes/class-form-plant.php:1211
 msgid "Name"
 msgstr "氏名"
 
@@ -2945,14 +2957,14 @@ msgid "Unsupported field type"
 msgstr "サポートされていないフィールドタイプ"
 
 #: includes/class-field-manager.php:1371 includes/class-field-manager.php:1416
-#: includes/class-submission-manager.php:1911
-#: includes/class-submission-manager.php:1958
+#: includes/class-submission-manager.php:1905
+#: includes/class-submission-manager.php:1952
 msgid "Please confirm your input"
 msgstr "入力内容をご確認ください"
 
 #: includes/class-field-manager.php:1374 includes/class-field-manager.php:1422
-#: includes/class-submission-manager.php:1914
-#: includes/class-submission-manager.php:1964
+#: includes/class-submission-manager.php:1908
+#: includes/class-submission-manager.php:1958
 msgid "Please review your input below and click submit to complete."
 msgstr "以下の内容をご確認のうえ、送信ボタンを押してください。"
 
@@ -3770,7 +3782,7 @@ msgid ""
 msgstr "これを完全に削除してもよろしいですか？この操作は取り消せません。"
 
 #: includes/class-form-list-table.php:417
-#: includes/class-form-list-table.php:821
+#: includes/class-form-list-table.php:820
 msgid "Quick Edit"
 msgstr "クイック編集"
 
@@ -3812,27 +3824,27 @@ msgstr "リダイレクト"
 msgid "Custom Page"
 msgstr "カスタムページ"
 
-#: includes/class-form-list-table.php:625
+#: includes/class-form-list-table.php:624
 msgid "Metadata Only"
 msgstr "メタデータのみ"
 
-#: includes/class-form-list-table.php:626
+#: includes/class-form-list-table.php:625
 msgid "Full"
 msgstr "すべて"
 
-#: includes/class-form-list-table.php:687
+#: includes/class-form-list-table.php:686
 msgid "Rate Limit"
 msgstr "レート制限"
 
-#: includes/class-form-list-table.php:691
+#: includes/class-form-list-table.php:690
 msgid "Time Check"
 msgstr "時間チェック"
 
-#: includes/class-form-list-table.php:801
+#: includes/class-form-list-table.php:800
 msgid "No forms found in Trash."
 msgstr "ゴミ箱にフォームがありません。"
 
-#: includes/class-form-list-table.php:832 includes/class-form-plant.php:674
+#: includes/class-form-list-table.php:831 includes/class-form-plant.php:674
 msgid "Status"
 msgstr "ステータス"
 
@@ -4226,7 +4238,7 @@ msgstr "選択した"
 msgid "submissions?"
 msgstr "件の送信データを削除してもよろしいですか？"
 
-#: includes/class-form-plant.php:1019 includes/class-form-plant.php:1123
+#: includes/class-form-plant.php:1019 includes/class-form-plant.php:1125
 msgid "Invalid nonce."
 msgstr "不正なリクエストです。"
 
@@ -4238,51 +4250,51 @@ msgstr "ファイルがアップロードされていません。"
 msgid "Only .css files are allowed."
 msgstr ".css ファイルのみ許可されています。"
 
-#: includes/class-form-plant.php:1044 includes/class-form-plant.php:1143
+#: includes/class-form-plant.php:1046 includes/class-form-plant.php:1145
 msgid "Invalid file type."
 msgstr "無効なファイルタイプです。"
 
-#: includes/class-form-plant.php:1049
+#: includes/class-form-plant.php:1051
 msgid "Failed to create upload directory."
 msgstr "アップロードディレクトリの作成に失敗しました。"
 
-#: includes/class-form-plant.php:1099
+#: includes/class-form-plant.php:1101
 msgid "Failed to upload custom CSS file"
 msgstr "カスタム CSS ファイルのアップロードに失敗しました"
 
-#: includes/class-form-plant.php:1129
+#: includes/class-form-plant.php:1131
 msgid "No file specified."
 msgstr "ファイルが指定されていません。"
 
-#: includes/class-form-plant.php:1138
+#: includes/class-form-plant.php:1140
 msgid "Invalid filename."
 msgstr "無効なファイル名です。"
 
-#: includes/class-form-plant.php:1151 includes/class-form-plant.php:1170
+#: includes/class-form-plant.php:1153 includes/class-form-plant.php:1172
 msgid "File deleted."
 msgstr "ファイルを削除しました。"
 
-#: includes/class-form-plant.php:1161
+#: includes/class-form-plant.php:1163
 msgid "Invalid file path."
 msgstr "無効なファイルパスです。"
 
-#: includes/class-form-plant.php:1167
+#: includes/class-form-plant.php:1169
 msgid "Failed to delete file."
 msgstr "ファイルの削除に失敗しました。"
 
-#: includes/class-form-plant.php:1256
+#: includes/class-form-plant.php:1258
 msgid "Contact Form"
 msgstr "お問い合わせフォーム"
 
-#: includes/class-form-plant.php:1272
+#: includes/class-form-plant.php:1274
 msgid "Thank you for your message. We will get back to you shortly."
 msgstr "お問い合わせいただきありがとうございます。折り返しご連絡いたします。"
 
-#: includes/class-form-plant.php:1280
+#: includes/class-form-plant.php:1282
 msgid "[{site_name}] New contact form submission"
 msgstr "[{site_name}] 新しいお問い合わせ"
 
-#: includes/class-form-plant.php:1281
+#: includes/class-form-plant.php:1283
 msgid ""
 "You have received a new message.\n"
 "\n"
@@ -4298,7 +4310,7 @@ msgstr ""
 "メッセージ:\n"
 "{message}"
 
-#: includes/class-form-plant.php:1289
+#: includes/class-form-plant.php:1291
 msgid ""
 "Thank you for contacting us.\n"
 "\n"
@@ -4341,8 +4353,8 @@ msgid "JS embedding is not allowed for this form"
 msgstr "このフォームでは JavaScript 埋め込みが許可されていません"
 
 #: includes/class-rest-api.php:519 includes/class-rest-api.php:655
-#: includes/class-submission-manager.php:371
-#: includes/class-submission-manager.php:560
+#: includes/class-submission-manager.php:359
+#: includes/class-submission-manager.php:548
 msgid "Invalid data format"
 msgstr "無効なデータ形式です"
 
@@ -4351,17 +4363,17 @@ msgid "Submissions from this domain are not allowed"
 msgstr "このドメインからの送信は許可されていません"
 
 #: includes/class-rest-api.php:728 includes/class-rest-api.php:737
-#: includes/class-submission-manager.php:462
-#: includes/class-submission-manager.php:471
+#: includes/class-submission-manager.php:450
+#: includes/class-submission-manager.php:459
 msgid "Submission was blocked. Please try again later."
 msgstr "送信がブロックされました。しばらくしてから再度お試しください。"
 
 #. translators: %s: field label
 #: includes/class-rest-api.php:808 includes/class-rest-api.php:830
-#: includes/class-submission-manager.php:416
-#: includes/class-submission-manager.php:438
-#: includes/class-submission-manager.php:610
-#: includes/class-submission-manager.php:632
+#: includes/class-submission-manager.php:404
+#: includes/class-submission-manager.php:426
+#: includes/class-submission-manager.php:598
+#: includes/class-submission-manager.php:620
 #, php-format
 msgid "%s: This email address cannot be used"
 msgstr "%s: このメールアドレスは使用できません"
@@ -4371,7 +4383,7 @@ msgid "Submission processing failed"
 msgstr "送信処理に失敗しました"
 
 #: includes/class-rest-api.php:881 includes/class-shortcode.php:167
-#: includes/class-submission-manager.php:245
+#: includes/class-submission-manager.php:233
 msgid "Submission completed"
 msgstr "送信が完了しました"
 
@@ -4383,8 +4395,8 @@ msgstr "reCAPTCHA 認証が必要です"
 msgid "An error occurred during reCAPTCHA verification"
 msgstr "reCAPTCHA 認証中にエラーが発生しました"
 
-#: includes/class-rest-api.php:957 includes/class-submission-manager.php:1136
-#: includes/class-submission-manager.php:1159
+#: includes/class-rest-api.php:957 includes/class-submission-manager.php:1128
+#: includes/class-submission-manager.php:1151
 msgid "reCAPTCHA verification failed"
 msgstr "reCAPTCHA 認証に失敗しました"
 
@@ -4400,7 +4412,7 @@ msgstr "Cloudflare Turnstile 認証が必要です"
 msgid "An error occurred during Cloudflare Turnstile verification"
 msgstr "Cloudflare Turnstile 認証中にエラーが発生しました"
 
-#: includes/class-rest-api.php:1027 includes/class-submission-manager.php:1191
+#: includes/class-rest-api.php:1027 includes/class-submission-manager.php:1183
 msgid "Cloudflare Turnstile verification failed"
 msgstr "Cloudflare Turnstile 認証に失敗しました"
 
@@ -4499,83 +4511,83 @@ msgstr ""
 "これはプレビューです。フォームは正常に動作しましたが、送信データの保存とメー"
 "ル送信は行われていません。"
 
-#: includes/class-submission-manager.php:216
+#: includes/class-submission-manager.php:204
 msgid "Failed to save data"
 msgstr "データの保存に失敗しました"
 
-#: includes/class-submission-manager.php:679
+#: includes/class-submission-manager.php:667
 msgid "Validation successful"
 msgstr "バリデーション成功"
 
-#: includes/class-submission-manager.php:1095
+#: includes/class-submission-manager.php:1087
 msgid "Invalid CAPTCHA type"
 msgstr "無効な CAPTCHA タイプです"
 
-#: includes/class-submission-manager.php:1130
+#: includes/class-submission-manager.php:1122
 msgid "reCAPTCHA configuration is incomplete"
 msgstr "reCAPTCHA の設定が不完全です"
 
-#: includes/class-submission-manager.php:1153
+#: includes/class-submission-manager.php:1145
 msgid "Failed to communicate with reCAPTCHA server"
 msgstr "reCAPTCHA サーバーとの通信に失敗しました"
 
-#: includes/class-submission-manager.php:1168
+#: includes/class-submission-manager.php:1160
 msgid "Suspected spam detected"
 msgstr "スパムの疑いを検出しました"
 
-#: includes/class-submission-manager.php:1185
+#: includes/class-submission-manager.php:1177
 msgid "Cloudflare Turnstile configuration is incomplete"
 msgstr "Cloudflare Turnstile の設定が不完全です"
 
-#: includes/class-submission-manager.php:1208
+#: includes/class-submission-manager.php:1200
 msgid "Failed to communicate with Cloudflare Turnstile server"
 msgstr "Cloudflare Turnstile サーバーとの通信に失敗しました"
 
 #. translators: %s: error code from Cloudflare Turnstile
-#: includes/class-submission-manager.php:1219
+#: includes/class-submission-manager.php:1211
 #, php-format
 msgid "Cloudflare Turnstile verification failed: %s"
 msgstr "Cloudflare Turnstile 認証に失敗しました: %s"
 
 #. translators: %s: field name
-#: includes/class-submission-manager.php:1355
-#: includes/class-submission-manager.php:1485
-#: includes/class-submission-manager.php:2113
+#: includes/class-submission-manager.php:1347
+#: includes/class-submission-manager.php:1479
+#: includes/class-submission-manager.php:2107
 #, php-format
 msgid "Failed to upload %s"
 msgstr "%s のアップロードに失敗しました"
 
-#: includes/class-submission-manager.php:1373
-#: includes/class-submission-manager.php:1422
+#: includes/class-submission-manager.php:1365
+#: includes/class-submission-manager.php:1416
 msgid "This file type cannot be uploaded"
 msgstr "このファイルタイプはアップロードできません"
 
-#: includes/class-submission-manager.php:1382
-#: includes/class-submission-manager.php:1447
+#: includes/class-submission-manager.php:1374
+#: includes/class-submission-manager.php:1441
 msgid "Invalid filename"
 msgstr "無効なファイル名"
 
-#: includes/class-submission-manager.php:1766
-#: includes/class-submission-manager.php:1817
+#: includes/class-submission-manager.php:1760
+#: includes/class-submission-manager.php:1811
 msgid "Failed to create upload directory"
 msgstr "アップロードディレクトリの作成に失敗しました"
 
-#: includes/class-submission-manager.php:1793
+#: includes/class-submission-manager.php:1787
 msgid "Invalid upload directory"
 msgstr "アップロードディレクトリが不正です"
 
-#: includes/class-submission-manager.php:1812
+#: includes/class-submission-manager.php:1806
 msgid "Upload directory must be inside the uploads folder"
 msgstr "アップロードディレクトリは uploads フォルダ内である必要があります"
 
 #. translators: 1: field label, 2: max file size
-#: includes/class-submission-manager.php:2126 includes/class-validator.php:762
+#: includes/class-submission-manager.php:2120 includes/class-validator.php:762
 #, php-format
 msgid "%1$s file size must be %2$sMB or less"
 msgstr "%1$s のファイルサイズは %2$sMB 以下でなければなりません"
 
 #. translators: 1: field label, 2: allowed file types
-#: includes/class-submission-manager.php:2144 includes/class-validator.php:776
+#: includes/class-submission-manager.php:2138 includes/class-validator.php:776
 #, php-format
 msgid "%1$s only accepts %2$s files"
 msgstr "%1$s は %2$s ファイルのみ受け付けます"
@@ -4678,8 +4690,30 @@ msgstr ""
 "管理者メールの Return-Path は移行されません。 Form Plant は WordPress 標準の "
 "Return-Path に従います。"
 
+#. translators: %s: sender email address setting from MW WP Form.
+#: includes/migration/class-mwwpform-email-mapper.php:186
+#, php-format
+msgid ""
+"The sender email address \"%s\" is not an email address (Form Plant does not "
+"replace tags in it). It was left empty, so the WordPress default sender will "
+"be used. Please set a fixed address after migration."
+msgstr ""
+"送信元メールアドレス \"%s\" はメールアドレスではありません。Form Plant はこの"
+"欄のタグを置き換えないため、空にしました。WordPress 標準の送信元が使われるの"
+"で、移行後に固定のアドレスを設定してください。"
+
+#. translators: %s: Reply-To setting from MW WP Form.
+#: includes/migration/class-mwwpform-email-mapper.php:201
+#, php-format
+msgid ""
+"The Reply-To \"%s\" is neither an email address nor a tag, so no Reply-To "
+"header will be added. Please correct it after migration."
+msgstr ""
+"Reply-To の \"%s\" はメールアドレスでもタグでもないため、Reply-To ヘッダーは"
+"付きません。移行後に修正してください。"
+
 #. translators: %s: tag name.
-#: includes/migration/class-mwwpform-email-mapper.php:181
+#: includes/migration/class-mwwpform-email-mapper.php:246
 #, php-format
 msgid ""
 "The email body contains the \"{%s}\" tag. Please enable the URL parameter "
@@ -4689,15 +4723,15 @@ msgstr ""
 "化し、対応する hidden フィールドを作成してください。"
 
 #. translators: %s: tag name.
-#: includes/migration/class-mwwpform-email-mapper.php:239
+#: includes/migration/class-mwwpform-email-mapper.php:304
 #, php-format
 msgid ""
-"The email body contains the tag \"{%s}\", which does not match any field. It "
-"will be left unchanged in the sent email; please remove it or point it at a "
-"field."
+"The email settings contain the tag \"{%s}\", which does not match any field. "
+"It will be left unchanged in the sent email; please remove it or point it at "
+"a field."
 msgstr ""
-"メール本文に、どのフィールドにも一致しないタグ \"{%s}\" が含まれています。送"
-"信されるメールにはそのまま残るため、削除するかフィールドに対応付けてくださ"
+"メールの設定に、どのフィールドにも一致しないタグ \"{%s}\" が含まれています。"
+"送信されるメールにはそのまま残るため、削除するかフィールドに対応付けてくださ"
 "い。"
 
 #. translators: %s: field name.

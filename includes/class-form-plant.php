@@ -1037,7 +1037,9 @@ class FPLANT_Form_Plant {
 		// MIME type check
 		$finfo = finfo_open( FILEINFO_MIME_TYPE );
 		$mime  = finfo_file( $finfo, $file['tmp_name'] );
-		finfo_close( $finfo );
+		if ( PHP_VERSION_ID < 80100 ) { // finfo_close() has no effect as of PHP 8.1 and is deprecated as of PHP 8.5.
+			finfo_close( $finfo );
+		}
 
 		// CSS files are detected as text/plain or text/css
 		if ( ! in_array( $mime, array( 'text/plain', 'text/css', 'text/x-css' ), true ) ) {

@@ -3,7 +3,7 @@ Contributors: reiji-sato
 Tags: contact form, confirmation, mw wp form, csv export, recaptcha
 Requires at least: 6.0
 Tested up to: 7.1
-Stable tag: 1.6.0
+Stable tag: 1.6.1
 Requires PHP: 8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -162,6 +162,9 @@ Yes, the File Upload field type allows users to upload files with configurable s
 
 == Upgrade Notice ==
 
+= 1.6.1 =
+Tags such as {name} now work in the sender name and Reply-To. Emails whose sender address is not an address are sent again. Forms migrated from MW WP Form before 1.6.0 show their real "Submission Data" setting; please review it. Fixes PHP 8.4/8.5 notices.
+
 = 1.6.0 =
 Format errors now appear under the field, not in a browser balloon. Fixes scrolling after errors, required messages in HTML-template forms, split, date, name and address values lost in JavaScript embeds, and addresses missing from emails, CSV and webhooks. Empty number fields are now sent as empty.
 
@@ -175,6 +178,13 @@ Fixes HTML fields not rendering in iframe / JavaScript embeds and hidden fields 
 Security fix for forms with a file upload field: a crafted submission could attach an arbitrary server-side file to the admin notification email. Also restores date (dropdown) fields, which lost their value, and the per-field file size limit. Updating is recommended.
 
 == Changelog ==
+
+= 1.6.1 =
+* Fixed: Tags in the "Sender Name" and "Reply-To" of the admin email and the auto-reply were not replaced. A sender name of `{name}` arrived as "{name}", and a Reply-To of `{email}` was dropped, so replying to an admin email went to the sender address instead of the visitor. Both now take the same tags as the subject and body. Line breaks and the characters `<`, `>` and `"` are removed from the resulting sender name, an empty result falls back to the site name, and a Reply-To that is not an email address is left out. If you add a Reply-To header with the `fplant_admin_email_headers` or `fplant_user_email_headers` filter, check that it is not added twice.
+* Fixed: When the "Sender Email Address" was not an email address (for example a `{mail}` tag carried over from MW WP Form), the email was not sent at all. It is now sent from the WordPress default sender address.
+* Fixed: In forms that had no stored "Submission Data" setting — forms migrated from MW WP Form before 1.6.0, and copies or exports of them — the form editor showed "Do not save anything" while every submission was saved, and saving the form in the editor then turned saving off. The editor now shows what the form actually does ("Save submission data including input data"). If you migrated forms from MW WP Form before 1.6.0, please review this setting: MW WP Form's own setting was not carried over then.
+* Fixed: PHP 8.4 and 8.5 deprecation notices from file uploads and the CSV export. In the CSV export, a value containing a backslash followed by a double quote is now quoted the way Excel reads it (RFC 4180); other values are output as before.
+* MW WP Form migration: Tags in the sender name and Reply-To are converted like those in the subject and body. A sender email address that contains a tag or is not an email address is left empty, so the WordPress default sender is used, and this and a Reply-To that is neither an email address nor a tag are reported in the migration log.
 
 = 1.6.0 =
 * Changed: Forms are now output with the `novalidate` attribute, so format errors — an invalid email address or URL, a number outside its minimum / maximum, a password that is too short — are shown under the field in the same style as the other messages, instead of in the browser's own balloon. The rules themselves are the same. Two checks that only the browser used to make are now made by Form Plant: the step of a number field (whole numbers when no step is set) and the year range of a calendar-type date field. Text the browser cannot read as a value (letters in a number field, a half-typed date or time) is reported under the field as well.

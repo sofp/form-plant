@@ -618,8 +618,7 @@ class FPLANT_Form_List_Table extends WP_List_Table {
 			return '&mdash;';
 		}
 
-		$settings  = isset( $form['settings'] ) ? $form['settings'] : array();
-		$save_type = isset( $settings['save_submission'] ) ? $settings['save_submission'] : 'full';
+		$save_type = FPLANT_Form_Manager::get_save_submission_mode( isset( $form['settings'] ) ? $form['settings'] : array() );
 		$labels    = array(
 			'none'          => __( 'None', 'form-plant' ),
 			'metadata_only' => __( 'Metadata Only', 'form-plant' ),

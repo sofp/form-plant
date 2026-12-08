@@ -128,10 +128,9 @@ class FPLANT_Email_Handler {
 		$headers = array( 'Content-Type: text/plain; charset=UTF-8' );
 
 		// Set sender
-		if ( ! empty( $email_settings['from_email'] ) ) {
-			$from_name  = ! empty( $email_settings['from_name'] ) ? $email_settings['from_name'] : get_bloginfo( 'name' );
-			$from_email = $email_settings['from_email'];
-			$headers[]  = 'From: ' . $from_name . ' <' . $from_email . '>';
+		$from_header = self::build_from_header( $email_settings, $data, $form, $submission_id, 'Admin' );
+		if ( '' !== $from_header ) {
+			$headers[] = $from_header;
 		}
 
 		// Set CC
@@ -151,11 +150,9 @@ class FPLANT_Email_Handler {
 		}
 
 		// Set Reply-To
-		if ( ! empty( $email_settings['reply_to'] ) ) {
-			$reply_to = sanitize_email( $email_settings['reply_to'] );
-			if ( is_email( $reply_to ) ) {
-				$headers[] = 'Reply-To: ' . $reply_to;
-			}
+		$reply_to_header = self::build_reply_to_header( $email_settings, $data, $form, $submission_id );
+		if ( '' !== $reply_to_header ) {
+			$headers[] = $reply_to_header;
 		}
 
 		/**
@@ -308,10 +305,9 @@ class FPLANT_Email_Handler {
 		$headers = array( 'Content-Type: text/plain; charset=UTF-8' );
 
 		// Set sender
-		if ( ! empty( $email_settings['from_email'] ) ) {
-			$from_name  = ! empty( $email_settings['from_name'] ) ? $email_settings['from_name'] : get_bloginfo( 'name' );
-			$from_email = $email_settings['from_email'];
-			$headers[]  = 'From: ' . $from_name . ' <' . $from_email . '>';
+		$from_header = self::build_from_header( $email_settings, $data, $form, $submission_id, 'User' );
+		if ( '' !== $from_header ) {
+			$headers[] = $from_header;
 		}
 
 		// Set CC
@@ -331,11 +327,9 @@ class FPLANT_Email_Handler {
 		}
 
 		// Set Reply-To
-		if ( ! empty( $email_settings['reply_to'] ) ) {
-			$reply_to = sanitize_email( $email_settings['reply_to'] );
-			if ( is_email( $reply_to ) ) {
-				$headers[] = 'Reply-To: ' . $reply_to;
-			}
+		$reply_to_header = self::build_reply_to_header( $email_settings, $data, $form, $submission_id );
+		if ( '' !== $reply_to_header ) {
+			$headers[] = $reply_to_header;
 		}
 
 		/**
@@ -368,6 +362,110 @@ class FPLANT_Email_Handler {
 		do_action( 'fplant_after_user_email_send', $email_settings, $form['id'], $result );
 
 		return $result;
+	}
+
+	/**
+	 * Builds the From header of an email.
+	 *
+	 * The sender name takes the same tags as the subject and body (MW WP Form
+	 * allows them too), so visitor input can reach the header: line breaks
+	 * would let it add headers, and wp_mail() reads everything after the first
+	 * "<" as the address. Both are replaced with spaces, along with the other
+	 * control characters, ">" and '"'.
+	 *
+	 * The sender address is used only if it is an email address. wp_mail()
+	 * drops the whole email when PHPMailer rejects the From address, so an
+	 * unusable one (e.g. a "{mail}" tag carried over from MW WP Form) falls back
+	 * to the WordPress default sender instead.
+	 *
+	 * @since 1.6.1
+	 * @param array  $email_settings email_admin or email_user settings.
+	 * @param array  $data           Submission data (after fplant_before_send_email_data).
+	 * @param array  $form           Form data.
+	 * @param int    $submission_id  Submission ID.
+	 * @param string $label          'Admin' or 'User', for the debug log.
+	 * @return string The header line, or '' to leave the sender to WordPress.
+	 */
+	private static function build_from_header( $email_settings, $data, $form, $submission_id, $label ) {
+		if ( empty( $email_settings['from_email'] ) ) {
+			return '';
+		}
+
+		$from_email = trim( (string) $email_settings['from_email'] );
+		if ( ! is_email( $from_email ) ) {
+			if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
+				// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Debug logging
+				error_log( 'Form Plant - ' . $label . ' email: Sender address is not an email address, using the WordPress default sender' );
+			}
+			return '';
+		}
+
+		$from_name = '';
+		if ( ! empty( $email_settings['from_name'] ) ) {
+			$from_name = self::replace_header_tags( $email_settings['from_name'], $data, $form, $submission_id );
+			// Byte-wise on purpose: these bytes never occur inside a UTF-8 multibyte sequence.
+			$from_name = preg_replace( '/[\x00-\x1F\x7F<>"]/', ' ', $from_name );
+			$from_name = trim( preg_replace( '/ {2,}/', ' ', $from_name ) );
+		}
+		if ( '' === $from_name ) {
+			$from_name = get_bloginfo( 'name' );
+		}
+
+		return 'From: ' . $from_name . ' <' . $from_email . '>';
+	}
+
+	/**
+	 * Builds the Reply-To header of an email.
+	 *
+	 * Takes the same tags as the subject and body, so it can point at the
+	 * address the visitor entered (e.g. "{email}"). The header is added only if
+	 * the result is an email address.
+	 *
+	 * @since 1.6.1
+	 * @param array $email_settings email_admin or email_user settings.
+	 * @param array $data           Submission data (after fplant_before_send_email_data).
+	 * @param array $form           Form data.
+	 * @param int   $submission_id  Submission ID.
+	 * @return string The header line, or '' for none.
+	 */
+	private static function build_reply_to_header( $email_settings, $data, $form, $submission_id ) {
+		if ( empty( $email_settings['reply_to'] ) ) {
+			return '';
+		}
+
+		$reply_to = self::replace_header_tags( $email_settings['reply_to'], $data, $form, $submission_id );
+		$reply_to = sanitize_email( trim( $reply_to ) );
+
+		return is_email( $reply_to ) ? 'Reply-To: ' . $reply_to : '';
+	}
+
+	/**
+	 * Replaces tags in a header value (sender name, Reply-To).
+	 *
+	 * Same as replace_tags(), except that a tag naming one of the form's own
+	 * fields becomes empty when the submission has no value for it (an unticked
+	 * checkbox, for example), so a header never shows the raw "{name}".
+	 * Tags that match no field are left as they are, as in the subject and body.
+	 *
+	 * @since 1.6.1
+	 * @param string $text          Setting value.
+	 * @param array  $data          Submission data.
+	 * @param array  $form          Form data.
+	 * @param int    $submission_id Submission ID.
+	 * @return string
+	 */
+	private static function replace_header_tags( $text, $data, $form, $submission_id ) {
+		$text = self::replace_tags( (string) $text, $data, $form, $submission_id );
+
+		if ( false !== strpos( $text, '{' ) && ! empty( $form['fields'] ) && is_array( $form['fields'] ) ) {
+			foreach ( $form['fields'] as $field ) {
+				if ( ! empty( $field['name'] ) && is_string( $field['name'] ) ) {
+					$text = str_replace( '{' . $field['name'] . '}', '', $text );
+				}
+			}
+		}
+
+		return $text;
 	}
 
 	/**
