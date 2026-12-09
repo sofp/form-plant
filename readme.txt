@@ -2,8 +2,8 @@
 Contributors: reiji-sato
 Tags: contact form, confirmation, mw wp form, csv export, recaptcha
 Requires at least: 6.0
-Tested up to: 7.1
-Stable tag: 1.6.1
+Tested up to: 7.2
+Stable tag: 1.6.2
 Requires PHP: 8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -162,6 +162,9 @@ Yes, the File Upload field type allows users to upload files with configurable s
 
 == Upgrade Notice ==
 
+= 1.6.2 =
+Full-width digits typed with Japanese input on are no longer dropped from postal code and phone number fields; they are saved half-width. Phones show the number keypad for these fields, and the kana field is no longer autofilled with the name in kanji.
+
 = 1.6.1 =
 Tags such as {name} now work in the sender name and Reply-To. Emails whose sender address is not an address are sent again. Forms migrated from MW WP Form before 1.6.0 show their real "Submission Data" setting; please review it. Fixes PHP 8.4/8.5 notices.
 
@@ -178,6 +181,11 @@ Fixes HTML fields not rendering in iframe / JavaScript embeds and hidden fields 
 Security fix for forms with a file upload field: a crafted submission could attach an arbitrary server-side file to the admin notification email. Also restores date (dropdown) fields, which lost their value, and the per-field file size limit. Updating is recommended.
 
 == Changelog ==
+
+= 1.6.2 =
+* Fixed: Digits typed in full width — as they are with Japanese input on — were dropped from the split boxes of a postal code or phone number field. An optional postal code was lost without an error, a required one was reported as missing, and the address lookup did not run; in a single box, the value was rejected as invalid. Full-width digits are now read as digits in every postal code and phone number field and in the postal code of an address field, also in forms embedded with JavaScript, and the characters Japanese input types for a hyphen (such as "ー" and "－") are read as "-". The box shows the half-width value once you leave it, and the value is saved, emailed and exported half-width. This needs no setting. In the split boxes, the cursor now moves on to the next box only after Japanese input has committed the text.
+* Fixed: The `inputmode="numeric"` of the postal code and phone number boxes and the `autocomplete` of the prefecture and country dropdowns were removed from the output. Phones now show the number keypad for these boxes.
+* Fixed: The kana name field had the same `autocomplete` values as the name field (`name`, `family-name` and so on), which asks the browser to fill in the name itself, in kanji. The kana field no longer has an `autocomplete` attribute.
 
 = 1.6.1 =
 * Fixed: Tags in the "Sender Name" and "Reply-To" of the admin email and the auto-reply were not replaced. A sender name of `{name}` arrived as "{name}", and a Reply-To of `{email}` was dropped, so replying to an admin email went to the sender address instead of the visitor. Both now take the same tags as the subject and body. Line breaks and the characters `<`, `>` and `"` are removed from the resulting sender name, an empty result falls back to the site name, and a Reply-To that is not an email address is left out. If you add a Reply-To header with the `fplant_admin_email_headers` or `fplant_user_email_headers` filter, check that it is not added twice.

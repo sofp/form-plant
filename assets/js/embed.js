@@ -1183,8 +1183,15 @@
 			var each = function(root, selector, callback) {
 				Array.prototype.forEach.call(root.querySelectorAll(selector), callback);
 			};
+			// Full-width digits (typed with Japanese input on) count as digits,
+			// as in form.js (WPFPLANTFormHandler.toDigits()). (Since 1.6.2)
 			var digits = function(input) {
-				return input ? String(input.value).replace(/[^0-9]/g, '') : '';
+				if (!input) return '';
+				return String(input.value)
+					.replace(/[\uFF10-\uFF19]/g, function(ch) {
+						return String.fromCharCode(ch.charCodeAt(0) - 0xFEE0);
+					})
+					.replace(/[^0-9]/g, '');
 			};
 
 			// Phone number in three boxes: part1-part2-part3

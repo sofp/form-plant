@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Form Plant 1.6.1\n"
+"Project-Id-Version: Form Plant 1.6.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/form-plant\n"
 "POT-Creation-Date: 2026-12-08T02:30:47+00:00\n"
 "PO-Revision-Date: 2026-09-19 06:13:36+0000\n"

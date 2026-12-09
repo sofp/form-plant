@@ -32,12 +32,10 @@ $fplant_kana_error_message = isset( $field['kana_error_message'] ) ? $field['kan
 // Determine display order based on locale.
 $fplant_is_ja = ( 0 === strpos( get_locale(), 'ja' ) );
 
-// Autocomplete attribute mapping.
-$fplant_autocomplete_map = array(
-	'family' => 'family-name',
-	'given'  => 'given-name',
-	'middle' => 'additional-name',
-);
+// No autocomplete attribute on the kana inputs: HTML has no token for the
+// reading of a name, and the name tokens (name, family-name, ...) would have
+// the browser fill in the name in kanji. Left out, the browser guesses from
+// the label and the name attribute.
 
 if ( '3' === $fplant_name_format ) {
 	$fplant_parts_order = $fplant_is_ja
@@ -80,7 +78,6 @@ if ( ! empty( $value ) && '1' !== $fplant_name_format ) {
 			name="<?php echo esc_attr( $fplant_field_name ); ?>"
 			class="fplant-name-input"
 			value="<?php echo esc_attr( $value ); ?>"
-			autocomplete="name"
 			<?php if ( ! empty( $fplant_name_placeholders['family'] ) ) : ?>
 				placeholder="<?php echo esc_attr( $fplant_name_placeholders['family'] ); ?>"
 			<?php endif; ?>
@@ -102,7 +99,6 @@ if ( ! empty( $value ) && '1' !== $fplant_name_format ) {
 				class="fplant-name-input fplant-name-part-<?php echo esc_attr( $fplant_part_key ); ?>"
 				data-field-name="<?php echo esc_attr( $fplant_field_name ); ?>"
 				value="<?php echo esc_attr( $fplant_part_values[ $fplant_part_key ] ); ?>"
-				autocomplete="<?php echo esc_attr( $fplant_autocomplete_map[ $fplant_part_key ] ); ?>"
 				<?php if ( ! empty( $fplant_name_placeholders[ $fplant_part_key ] ) ) : ?>
 					placeholder="<?php echo esc_attr( $fplant_name_placeholders[ $fplant_part_key ] ); ?>"
 				<?php endif; ?>

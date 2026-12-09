@@ -71,7 +71,7 @@
 	// null when the code is not 7 digits or matches nothing. Rejects when the
 	// request fails. (Since 1.5.3)
 	window.fplant.lookupAddress = function(postalCode) {
-		const zipcode = String(postalCode === null || postalCode === undefined ? '' : postalCode).replace(/[^0-9]/g, '');
+		const zipcode = WPFPLANTFormHandler.toDigits(postalCode);
 		if (zipcode.length !== 7) {
 			return Promise.resolve(null);
 		}
@@ -198,6 +198,17 @@
 						e.target.value = converted;
 					}
 				}
+				// Phone numbers and postal codes: what Japanese input types
+				// (full-width digits, "ー" for a hyphen) → half-width, whatever the
+				// field settings. Only on change, as rewriting the value while it is
+				// typed would break the text being converted. The hidden value of
+				// split boxes already holds the digits (toDigits()).
+				if (this.isTelPostalInput(e.target)) {
+					const normalized = WPFPLANTFormHandler.normalizeTelPostal(e.target.value);
+					if (normalized !== e.target.value) {
+						e.target.value = normalized;
+					}
+				}
 				if (e.target.matches('input[type="checkbox"], input[type="radio"], input[type="file"]')) {
 					this.handleFieldChange(e);
 				}
@@ -240,40 +251,38 @@
 				}
 			});
 
-			// Auto-search when 7 digits entered
+			// Postal code: auto-search when the digits are complete, and move on
+			// from a split box once it is full. With Japanese input on, a box fills
+			// up while the text is still being converted; moving the focus then can
+			// drop or double characters, so both wait for the text to be committed
+			// (compositionend, which some browsers fire after their last input
+			// event and others before it).
+			this.compositionEndTarget = null;
 			this.form.addEventListener('input', (e) => {
-				if (e.target.matches('.fplant-postal-code-full')) {
-					this.handlePostalCodeAutoSearch(e);
+				if (e.isComposing) return;
+				// Already handled at compositionend (see below)
+				if (this.compositionEndTarget === e.target) {
+					this.compositionEndTarget = null;
+					return;
 				}
-				if (e.target.matches('.fplant-postal-code-part2')) {
-					this.handlePostalCodeSplitAutoSearch(e);
-				}
+				this.handlePostalCodeAutoSearchInput(e);
+				this.handleSplitAutoFocus(e);
 			});
-
-			// Auto-focus from part1 to part2
-			this.form.addEventListener('input', (e) => {
-				if (e.target.matches('.fplant-postal-code-part1') && e.target.value.length >= 3) {
-					const container = e.target.closest('.fplant-postal-code-split');
-					if (container) {
-						const part2 = container.querySelector('.fplant-postal-code-part2');
-						if (part2) part2.focus();
+			this.form.addEventListener('compositionend', (e) => {
+				if (!e.target.matches('input')) return;
+				this.handlePostalCodeAutoSearchInput(e);
+				this.handleSplitAutoFocus(e);
+				// Browsers that fire compositionend before their last input event
+				// (Safari, Firefox in some cases) would run the checks again on that
+				// event and look the address up twice: skip it once. Cleared after
+				// this task for browsers whose last input event came first.
+				const target = e.target;
+				this.compositionEndTarget = target;
+				setTimeout(() => {
+					if (this.compositionEndTarget === target) {
+						this.compositionEndTarget = null;
 					}
-				}
-			});
-
-			// Auto-focus between tel split boxes when a box is filled to its maxlength
-			this.form.addEventListener('input', (e) => {
-				const container = e.target.closest('.fplant-tel-split');
-				if (!container) return;
-				const maxlength = parseInt(e.target.getAttribute('maxlength'), 10);
-				if (!maxlength || e.target.value.length < maxlength) return;
-				if (e.target.matches('.fplant-tel-part1')) {
-					const part2 = container.querySelector('.fplant-tel-part2');
-					if (part2) part2.focus();
-				} else if (e.target.matches('.fplant-tel-part2')) {
-					const part3 = container.querySelector('.fplant-tel-part3');
-					if (part3) part3.focus();
-				}
+				}, 0);
 			});
 
 			// Set timestamp for time-based spam check
@@ -421,8 +430,8 @@
 			const hidden = wrapper.querySelector('.fplant-postal-code-value, .fplant-address-postal-code-value');
 			if (!hidden) return;
 
-			const v1 = (part1 ? part1.value : '').replace(/[^0-9]/g, '');
-			const v2 = (part2 ? part2.value : '').replace(/[^0-9]/g, '');
+			const v1 = WPFPLANTFormHandler.toDigits(part1 ? part1.value : '');
+			const v2 = WPFPLANTFormHandler.toDigits(part2 ? part2.value : '');
 
 			if (v1 && v2) {
 				hidden.value = v1 + '-' + v2;
@@ -453,9 +462,9 @@
 			const hidden = wrapper.querySelector('.fplant-tel-value');
 			if (!hidden) return;
 
-			const v1 = (part1 ? part1.value : '').replace(/[^0-9]/g, '');
-			const v2 = (part2 ? part2.value : '').replace(/[^0-9]/g, '');
-			const v3 = (part3 ? part3.value : '').replace(/[^0-9]/g, '');
+			const v1 = WPFPLANTFormHandler.toDigits(part1 ? part1.value : '');
+			const v2 = WPFPLANTFormHandler.toDigits(part2 ? part2.value : '');
+			const v3 = WPFPLANTFormHandler.toDigits(part3 ? part3.value : '');
 
 			if (v1 || v2 || v3) {
 				hidden.value = [v1, v2, v3].join('-');
@@ -496,11 +505,48 @@
 		}
 
 		/**
+		 * Auto-search for the input / compositionend listener (see init())
+		 */
+		handlePostalCodeAutoSearchInput(e) {
+			if (e.target.matches('.fplant-postal-code-full')) {
+				this.handlePostalCodeAutoSearch(e);
+			}
+			if (e.target.matches('.fplant-postal-code-part2')) {
+				this.handlePostalCodeSplitAutoSearch(e);
+			}
+		}
+
+		/**
+		 * Move the focus on from a split postal code / phone number box once it
+		 * is full (for the input / compositionend listener, see init())
+		 */
+		handleSplitAutoFocus(e) {
+			const input = e.target;
+			if (input.matches('.fplant-postal-code-part1') && input.value.length >= 3) {
+				const container = input.closest('.fplant-postal-code-split');
+				const part2 = container ? container.querySelector('.fplant-postal-code-part2') : null;
+				if (part2) part2.focus();
+				return;
+			}
+			const container = input.closest('.fplant-tel-split');
+			if (!container) return;
+			const maxlength = parseInt(input.getAttribute('maxlength'), 10);
+			if (!maxlength || input.value.length < maxlength) return;
+			if (input.matches('.fplant-tel-part1')) {
+				const part2 = container.querySelector('.fplant-tel-part2');
+				if (part2) part2.focus();
+			} else if (input.matches('.fplant-tel-part2')) {
+				const part3 = container.querySelector('.fplant-tel-part3');
+				if (part3) part3.focus();
+			}
+		}
+
+		/**
 		 * Auto-search when single input reaches 7 digits
 		 */
 		handlePostalCodeAutoSearch(e) {
 			const input = e.target;
-			const clean = input.value.replace(/[^0-9]/g, '');
+			const clean = WPFPLANTFormHandler.toDigits(input.value);
 			if (clean.length === 7) {
 				const wrapper = input.closest('.fplant-field-postal-code, .fplant-address-postal-code');
 				if (wrapper && this.hasPostalCodeAutofill(wrapper)) {
@@ -514,10 +560,10 @@
 		 */
 		handlePostalCodeSplitAutoSearch(e) {
 			const input = e.target;
-			if (input.value.length === 4) {
+			if (WPFPLANTFormHandler.toDigits(input.value).length === 4) {
 				const container = input.closest('.fplant-postal-code-split');
 				const part1 = container ? container.querySelector('.fplant-postal-code-part1') : null;
-				if (part1 && part1.value.length === 3) {
+				if (part1 && WPFPLANTFormHandler.toDigits(part1.value).length === 3) {
 					const wrapper = container.closest('.fplant-field-postal-code, .fplant-address-postal-code');
 					if (wrapper && this.hasPostalCodeAutofill(wrapper)) {
 						this.searchPostalCode(wrapper);
@@ -543,7 +589,7 @@
 				zipcode = fullInput.value;
 			}
 
-			zipcode = zipcode.replace(/[^0-9]/g, '');
+			zipcode = WPFPLANTFormHandler.toDigits(zipcode);
 			if (zipcode.length !== 7) return;
 
 			const msgEl = wrapper.querySelector('.fplant-postal-code-message');
@@ -832,7 +878,7 @@
 			if (!hasError && addressField.dataset.addressLocale === 'ja') {
 				const postalInput = addressField.querySelector('.fplant-address-postal-code-value');
 				if (postalInput && postalInput.value) {
-					const cleaned = postalInput.value.replace(/[^0-9]/g, '');
+					const cleaned = WPFPLANTFormHandler.toDigits(postalInput.value);
 					if (cleaned.length !== 7) {
 						hasError = true;
 						const formId = this.form.dataset.formId;
@@ -2425,6 +2471,48 @@
 			return String(text).replace(/[\uFF10-\uFF19\uFF21-\uFF3A\uFF41-\uFF5A]/g, (ch) => {
 				return String.fromCharCode(ch.charCodeAt(0) - 0xFEE0);
 			});
+		}
+
+		// Phone number or postal code typed with Japanese input on: full-width
+		// alphanumerics → half-width, and the characters that look like a hyphen
+		// (ー ｰ － − ‐ ‑ ‒ – — ― ﹣) → "-". Same rule as the server-side
+		// FPLANT_Submission_Manager::normalize_tel_postal(). (Since 1.6.2)
+		static normalizeTelPostal(text) {
+			return WPFPLANTFormHandler.toHalfwidthAlphanumeric(text)
+				.replace(/[\u30FC\uFF70\uFF0D\u2212\u2010-\u2015\uFE63]/g, '-');
+		}
+
+		// The digits of a phone number or postal code, full-width digits included.
+		static toDigits(text) {
+			const value = (text === null || text === undefined) ? '' : text;
+			return WPFPLANTFormHandler.normalizeTelPostal(value).replace(/[^0-9]/g, '');
+		}
+
+		// True for an input of a phone number or postal code (the standalone
+		// fields and the postal code of an address field). The classes come from
+		// the bundled field templates; the config lookup covers themes that
+		// override a field template.
+		isTelPostalInput(input) {
+			if (!input.matches('input') || input.type === 'hidden') {
+				return false;
+			}
+			if (input.matches('.fplant-postal-code-input, .fplant-tel-input, input.fplant-field-tel')) {
+				return true;
+			}
+			const name = input.getAttribute('name');
+			const cfg = window.fplantFieldsConfig && window.fplantFieldsConfig[this.formId];
+			if (!name || !Array.isArray(cfg)) {
+				return false;
+			}
+			const base = name.replace(/\[.*$/, '');
+			const field = cfg.find(f => f && f.name === base);
+			if (!field) {
+				return false;
+			}
+			if (field.type === 'tel' || field.type === 'postal_code') {
+				return true;
+			}
+			return field.type === 'address' && /\[postal_code(_part[12])?\]$/.test(name);
 		}
 
 		scrollToMessage(element) {

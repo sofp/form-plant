@@ -81,4 +81,4 @@ See [LICENSE.txt](LICENSE.txt) for details.
 ## Developer Information
 
 - **Author**: SOFPLANT
-- **Version**: 1.6.1
+- **Version**: 1.6.2

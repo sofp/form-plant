@@ -2347,8 +2347,8 @@ class FPLANT_Submission_Manager {
 
 				// Handle split postal code
 				if ( isset( $sub_data['postal_code_part1'] ) || isset( $sub_data['postal_code_part2'] ) ) {
-					$part1 = isset( $sub_data['postal_code_part1'] ) ? preg_replace( '/[^0-9]/', '', $sub_data['postal_code_part1'] ) : '';
-					$part2 = isset( $sub_data['postal_code_part2'] ) ? preg_replace( '/[^0-9]/', '', $sub_data['postal_code_part2'] ) : '';
+					$part1 = isset( $sub_data['postal_code_part1'] ) ? self::postal_part_digits( $sub_data['postal_code_part1'] ) : '';
+					$part2 = isset( $sub_data['postal_code_part2'] ) ? self::postal_part_digits( $sub_data['postal_code_part2'] ) : '';
 					if ( $part1 && $part2 ) {
 						$sub_data['postal_code'] = $part1 . '-' . $part2;
 					}
@@ -2367,8 +2367,8 @@ class FPLANT_Submission_Manager {
 			// Handle standalone postal_code split fields
 			if ( 'postal_code' === $field['type'] && isset( $data[ $field_name ] ) && is_array( $data[ $field_name ] ) ) {
 				$pc_data = $data[ $field_name ];
-				$part1   = isset( $pc_data['part1'] ) ? preg_replace( '/[^0-9]/', '', $pc_data['part1'] ) : '';
-				$part2   = isset( $pc_data['part2'] ) ? preg_replace( '/[^0-9]/', '', $pc_data['part2'] ) : '';
+				$part1   = isset( $pc_data['part1'] ) ? self::postal_part_digits( $pc_data['part1'] ) : '';
+				$part2   = isset( $pc_data['part2'] ) ? self::postal_part_digits( $pc_data['part2'] ) : '';
 				if ( $part1 && $part2 ) {
 					$data[ $field_name ] = $part1 . '-' . $part2;
 				} else {
@@ -2399,6 +2399,11 @@ class FPLANT_Submission_Manager {
 	 * runs before validation so a full-width email address is judged after the
 	 * conversion. Only A-Z, a-z and 0-9 are converted, as MW WP Form does.
 	 *
+	 * Phone numbers, postal codes and the postal code of an address field are
+	 * normalized with normalize_tel_postal() whatever the setting (since 1.6.2):
+	 * they take digits only, so a full-width value was either lost or rejected.
+	 * Address fields must already be expanded (expand_address_fields()).
+	 *
 	 * @since 1.6.0
 	 * @param array $data   Submitted form data.
 	 * @param array $fields Form field definitions.
@@ -2406,19 +2411,82 @@ class FPLANT_Submission_Manager {
 	 */
 	public static function convert_halfwidth_fields( $data, $fields ) {
 		foreach ( $fields as $field ) {
-			if ( empty( $field['convert_halfwidth'] ) || ! isset( $field['name'], $field['type'] ) ) {
+			if ( ! isset( $field['name'], $field['type'] ) ) {
+				continue;
+			}
+			$name = $field['name'];
+
+			$tel_postal_key = null;
+			if ( in_array( $field['type'], array( 'tel', 'postal_code' ), true ) ) {
+				$tel_postal_key = $name;
+			} elseif ( 'address' === $field['type'] ) {
+				$tel_postal_key = $name . '_postal_code';
+			}
+			if ( null !== $tel_postal_key ) {
+				if ( isset( $data[ $tel_postal_key ] ) && is_string( $data[ $tel_postal_key ] ) && '' !== $data[ $tel_postal_key ] ) {
+					$data[ $tel_postal_key ] = self::normalize_tel_postal( $data[ $tel_postal_key ] );
+				}
+				continue;
+			}
+
+			if ( empty( $field['convert_halfwidth'] ) ) {
 				continue;
 			}
 			if ( ! in_array( $field['type'], self::get_halfwidth_field_types(), true ) ) {
 				continue;
 			}
-			$name = $field['name'];
 			if ( isset( $data[ $name ] ) && is_string( $data[ $name ] ) && '' !== $data[ $name ] ) {
 				$data[ $name ] = self::to_halfwidth_alphanumeric( $data[ $name ] );
 			}
 		}
 
 		return $data;
+	}
+
+	/**
+	 * Normalize a phone number or postal code typed with Japanese input on.
+	 *
+	 * Full-width alphanumerics become half-width (to_halfwidth_alphanumeric())
+	 * and the characters that look like a hyphen become "-": with Japanese input
+	 * on, digits come out full-width and the minus key types "ー". Every other
+	 * character is left as it is. The form script uses the same rule
+	 * (WPFPLANTFormHandler.normalizeTelPostal() in form.js, and embed.js).
+	 *
+	 * @since 1.6.2
+	 * @param string $value Phone number or postal code.
+	 * @return string
+	 */
+	public static function normalize_tel_postal( $value ) {
+		$dashes = array(
+			"\u{30FC}", // ー katakana-hiragana prolonged sound mark
+			"\u{FF70}", // ｰ half-width prolonged sound mark
+			"\u{FF0D}", // － full-width hyphen-minus
+			"\u{2212}", // − minus sign
+			"\u{2010}", // ‐ hyphen
+			"\u{2011}", // ‑ non-breaking hyphen
+			"\u{2012}", // ‒ figure dash
+			"\u{2013}", // – en dash
+			"\u{2014}", // — em dash
+			"\u{2015}", // ― horizontal bar
+			"\u{FE63}", // ﹣ small hyphen-minus
+		);
+
+		return str_replace( $dashes, '-', self::to_halfwidth_alphanumeric( $value ) );
+	}
+
+	/**
+	 * Digits of one box of a split postal code, full-width digits included.
+	 *
+	 * @since 1.6.2
+	 * @param mixed $value Submitted value of the box.
+	 * @return string
+	 */
+	private static function postal_part_digits( $value ) {
+		if ( ! is_scalar( $value ) ) {
+			return '';
+		}
+
+		return preg_replace( '/[^0-9]/', '', self::normalize_tel_postal( (string) $value ) );
 	}
 
 	/**
